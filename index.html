@@ -1,230 +1,553 @@
 <!DOCTYPE html>
-<html lang="si" class="dark">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>අවධිය | awadhiya.online — Liquid Glass Edition</title>
-  <meta name="description" content="බුද්ධ ශාසනය, ලංකාවේ ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, සංස්කෘතික උරුමය, සහජීවනය සහ නූතන දේශපාලනය." />
-  <meta property="og:title" content="අවධිය | awadhiya.online" />
-  <meta property="og:image" content="https://awadhiya.online/assets/sigiriya.jpg" />
+  <title>අවධිය — Awadhiya.online | ශ්‍රී ලංකා අභිමානය, දර්ශනය හා සහජීවනය</title>
   <link rel="manifest" href="manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/liquid.css" />
   <style>
-    :root {
-      --lg-blur: 28px;
-      --lg-sat: 195%;
-      --lg-bg: rgba(20, 20, 26, 0.48);
-      --lg-bg-strong: rgba(14, 14, 19, 0.66);
-      --lg-border: rgba(255, 255, 255, 0.18);
-      --lg-spec: rgba(255, 245, 214, 0.34);
-    }
-    body.frosted {
-      --lg-blur: 36px;
-      --lg-bg: rgba(18, 18, 24, 0.80);
-      --lg-bg-strong: rgba(14, 14, 19, 0.90);
-    }
-    html, body {
-      background: #050507;
-      color: #f5f5f7;
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Sinhala', sans-serif;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 45% at 20% 8%, rgba(245, 183, 49, 0.16), transparent 65%),
-        radial-gradient(ellipse 55% 42% at 85% 22%, rgba(226, 84, 32, 0.13), transparent 60%),
-        radial-gradient(ellipse 55% 45% at 50% 92%, rgba(245, 183, 49, 0.10), transparent 65%);
-      z-index: 0;
-    }
-    .liquid-glass {
+    /* Reflect-style Cosmic Hero with Horizon Arc */
+    .hero-center {
       position: relative;
-      background: var(--lg-bg);
-      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
-      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
-      border: 1px solid var(--lg-border);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 var(--lg-spec),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      text-align: center;
+      padding: 46px 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .liquid-dock {
-      background: var(--lg-bg-strong);
-      backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
-      -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    .hero-title {
+      margin: 18px 0 14px;
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1.4px;
+      max-width: 960px;
+      animation: heroRise 0.8s var(--ease) both;
     }
-    .liquid-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: rgba(255, 214, 112, 0.48);
-      box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.62),
-        0 0 0 1px rgba(245, 183, 49, 0.14),
-        inset 0 1px 0 rgba(255, 240, 195, 0.46);
-    }
-    .liquid-btn {
-      background: linear-gradient(135deg, rgba(255, 224, 130, 0.92), rgba(245, 183, 49, 0.92), rgba(226, 84, 32, 0.90));
-      color: #090705;
-      box-shadow: 0 12px 30px rgba(245, 183, 49, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-    .liquid-btn:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 16px 36px rgba(245, 183, 49, 0.42); }
-    .gold-text {
-      background: linear-gradient(110deg, #fff0b8 0%, #f5b731 48%, #ff7638 100%);
+    .hero-grad {
+      background: linear-gradient(120deg, #fff8e6 0%, #f0be63 36%, #d8b4fe 72%, #38bdf8 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
+      color: transparent;
     }
-</style>
+    .hero-sub {
+      max-width: 680px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.72;
+      color: var(--muted);
+      margin: 0 0 26px;
+      animation: heroRise 0.95s var(--ease) both;
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 34px; z-index: 3; }
+
+    /* Glowing Reflect Solar Horizon Arc */
+    .horizon-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 10px;
+      padding-top: 48px;
+    }
+    .horizon-arc {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(860px, 96vw);
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(168,85,247,0.68) 0%, rgba(240,190,99,0.42) 34%, rgba(99,102,241,0.18) 58%, transparent 72%);
+      filter: blur(26px);
+      z-index: 0;
+      animation: arcPulse 5s ease-in-out infinite alternate;
+    }
+    .horizon-ring {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 84vw);
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 225, 175, 0.72);
+      box-shadow: 0 0 50px rgba(168,85,247,0.75), 0 0 100px rgba(240,190,99,0.38), inset 0 0 36px rgba(192,132,252,0.55);
+      clip-path: inset(0 0 54% 0);
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes arcPulse {
+      from { opacity: 0.78; transform: translateX(-50%) scale(0.97); }
+      to { opacity: 1; transform: translateX(-50%) scale(1.04); }
+    }
+
+    /* Floating Glass Preview Console inside Hero */
+    .console-frame {
+      position: relative;
+      z-index: 2;
+      border-radius: 30px;
+      padding: 18px;
+      background: rgba(11, 8, 24, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 32px 96px rgba(0,0,0,0.75), 0 0 70px rgba(147,51,234,0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+      text-align: left;
+    }
+    .console-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .console-hero-pic {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 290px;
+    }
+    .console-hero-pic img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+      filter: brightness(0.76);
+    }
+    @keyframes kenBurns { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+    .console-pic-cap {
+      position: absolute; inset: auto 14px 14px 14px;
+      padding: 14px 16px; border-radius: 16px;
+      background: rgba(10, 7, 22, 0.56);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .console-side { display: flex; flex-direction: column; gap: 10px; }
+    .mini-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 18px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.11);
+      transition: all 0.28s var(--spring);
+    }
+    .mini-row:hover {
+      background: rgba(168,85,247,0.16);
+      border-color: rgba(192,132,252,0.48);
+      transform: translateX(4px);
+    }
+
+    /* Ribbed Neon Glass Vision & Mission Cards (Ref #1) */
+    .mv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .mv-card {
+      padding: 28px 24px;
+      border-radius: 28px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .mv-v { background: linear-gradient(155deg, rgba(168,85,247,0.34), rgba(14,10,30,0.82) 60%, rgba(240,190,99,0.22)); }
+    .mv-m { background: linear-gradient(155deg, rgba(251,113,133,0.28), rgba(14,10,30,0.84) 55%, rgba(147,51,234,0.28)); }
+    .mv-p { background: linear-gradient(155deg, rgba(240,190,99,0.3), rgba(14,10,30,0.84) 58%, rgba(56,189,248,0.24)); }
+    .mv-card h3 { margin: 12px 0 8px; font-size: 22px; font-weight: 800; }
+    .mv-card p { margin: 0; font-size: 14px; line-height: 1.72; color: rgba(245,242,255,0.86); }
+
+    /* Bento Portals */
+    .portal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .portal-card { padding: 22px; min-height: 182px; display: flex; flex-direction: column; justify-content: space-between; }
+    .portal-ico {
+      width: 46px; height: 46px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.26), rgba(240,190,99,0.18));
+      border: 1px solid rgba(192,132,252,0.38); margin-bottom: 14px;
+    }
+    .portal-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .portal-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Category Photo Cards */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .cat-card { height: 280px; display: flex; align-items: flex-end; }
+    .cat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: transform 0.8s var(--ease); }
+    .cat-card:hover img { transform: scale(1.09); }
+    .cat-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,3,13,0.1) 0%, rgba(16,8,34,0.52) 55%, rgba(5,3,13,0.94) 100%); }
+    .cat-body { position: relative; z-index: 2; padding: 20px; width: 100%; }
+    .cat-body h3 { margin: 8px 0 4px; font-size: 20px; }
+    .cat-body p { margin: 0; font-size: 13px; color: rgba(245,242,255,0.8); line-height: 1.5; }
+
+    /* YouTube Strip */
+    .yt-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .yt-card { overflow: hidden; }
+    .yt-thumb { position: relative; height: 180px; overflow: hidden; }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .yt-card:hover .yt-thumb img { transform: scale(1.07); }
+    .yt-play {
+      position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(14,10,30,0.72); border: 1px solid rgba(255,255,255,0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold-bright);
+    }
+
+    /* Comments & Suggestions Wall */
+    .fb-grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+    .fb-form { padding: 22px; border-radius: 26px; display: flex; flex-direction: column; gap: 10px; }
+    .fb-list { display: flex; flex-direction: column; gap: 12px; }
+    .fb-item { padding: 16px 18px; border-radius: 22px; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+    .upvote-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 52px; padding: 8px; border-radius: 14px;
+      border: 1px solid rgba(192,132,252,0.34); background: rgba(168,85,247,0.12);
+      color: var(--text); cursor: pointer; font-weight: 700; transition: all 0.2s var(--spring);
+    }
+    .upvote-btn:hover { background: rgba(240,190,99,0.22); border-color: var(--gold); transform: translateY(-2px); }
+
+    @media (max-width: 980px) {
+      .console-grid, .mv-grid, .yt-strip, .fb-grid { grid-template-columns: 1fr; }
+      .portal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .portal-grid { grid-template-columns: 1fr; }
+      .hero-center { padding-top: 24px; }
+    }
+  </style>
 </head>
-<body class="min-h-screen pb-28">
+<body>
+  <main class="container">
+    <!-- Reflect-Style Cosmic Hero -->
+    <section class="hero-center">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <span class="badge violet"><span class="pulse-dot"></span> <span data-si="ශ්‍රී ලාංකේය අභිමානයේ ඩිජිටල් වේදිකාව" data-en="Sri Lanka's Digital Heritage Platform" data-ta="இலங்கையின் டிஜிட்டல் பாரம்பரிய தளம்">ශ්‍රී ලාංකේය අභිමානයේ ඩිජිටල් වේදිකාව</span></span>
+        <button class="pill-btn" id="overviewBtn">✨ <span data-si="සජීවී සංඛ්‍යා" data-en="Live Stats" data-ta="நேரலை புள்ளிவிவரம்">සජීවී සංඛ්‍යා</span></button>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-grad" data-si="අවධිය" data-en="Awadhiya" data-ta="அவதிய">අවධිය</span> — <span data-si="උරුමය, දර්ශනය හා සහජීවනයේ අනාගතය" data-en="Where Heritage, Wisdom & Unity Meet" data-ta="பாரம்பரியம், ஞானம் மற்றும் ஒற்றுமையின் தளம்">උරුමය, දර්ශනය හා සහජීවනයේ අනාගතය</span>
+      </h1>
+      <p class="hero-sub" data-si="බුද්ධ ශාසනයේ ගැඹුර, ශ්‍රී ලාංකේය ශිෂ්ටාචාරයේ අභිමානය, ජාතික වීරයන්ගේ ඉතිහාසය, සජීවී ආර්ථික දත්ත, දිස්ත්‍රික් සිතියම සහ ප්‍රජා සංවාදය — එකම world-class වේදිකාවක." data-en="Deep Buddhist philosophy, proud Sri Lankan history, conflict defense heritage, live economy charts, 25-district map, and community chat rooms — unified in one world-class experience." data-ta="ஆழமான பௌத்த தத்துவம், இலங்கை வரலாறு, பொருளாதார தரவுகள், 25 மாவட்ட வரைபடம் மற்றும் சமூக உரையாடல்கள் ஒரே தளத்தில்.">
+        බුද්ධ ශාසනයේ ගැඹුර, ශ්‍රී ලාංකේය ශිෂ්ටාචාරයේ අභිමානය, ජාතික වීරයන්ගේ ඉතිහාසය, සජීවී ආර්ථික දත්ත, දිස්ත්‍රික් සිතියම සහ ප්‍රජා සංවාදය — එකම world-class වේදිකාවක.
+      </p>
+      <div class="hero-ctas">
+        <a class="pill-btn primary" href="category.html?cat=buddhism">🚀 <span data-si="ලිපි 700 ගවේෂණය" data-en="Explore 700 Roadmap" data-ta="700 கட்டுரைகள்">ලිපි 700 ගවේෂණය</span></a>
+        <a class="pill-btn gold" href="chat.html">💬 <span data-si="Chat Rooms වලට යන්න" data-en="Join Chat Rooms" data-ta="உரையாடல் அறைகள்">Chat Rooms වලට යන්න</span></a>
+        <a class="pill-btn" href="map.html">🗺️ <span data-si="දිස්ත්‍රික් සිතියම" data-en="District Map" data-ta="மாவட்ட வரைபடம்">දිස්ත්‍රික් සිතියම</span></a>
+        <a class="pill-btn" href="#community">💡 <span data-si="යෝජනා / Comments" data-en="Suggestions" data-ta="கருத்துகள்">යෝජනා / Comments</span></a>
+      </div>
 
-  <!-- Transparent iOS 27 Top Floating Bar -->
-  <header class="sticky top-3 z-40 px-4">
-    <div class="max-w-5xl mx-auto liquid-dock rounded-full px-3 py-2 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5 pl-1">
-        <img src="assets/logo.jpg" alt="Awadhiya" class="w-9 h-9 object-contain rounded-full border border-amber-300/40 bg-black" />
-        <div class="leading-tight">
-          <div class="font-bold text-sm gold-text">අවධිය</div>
-          <div class="text-[10px] text-zinc-300/80 tracking-wider uppercase">awadhiya.online</div>
+      <!-- Horizon Arc + Floating Glass Preview Console -->
+      <div class="horizon-stage">
+        <div class="horizon-arc"></div>
+        <div class="horizon-ring"></div>
+        <div class="glass console-frame">
+          <div class="console-grid">
+            <div class="console-hero-pic">
+              <img src="assets/sigiriya.jpg" alt="සිගිරිය" />
+              <div class="console-pic-cap">
+                <span class="badge gold">FEATURED HERITAGE</span>
+                <div style="font-size:19px;font-weight:700;margin-top:8px;">සීගිරිය — පුරාණ ශ්‍රී ලාංකේය ඉංජිනේරු විශ්මය</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">නාගරික සැලසුම්, ජල තාක්ෂණය සහ ලෝක උරුම කලාව</div>
+              </div>
+            </div>
+            <div class="console-side">
+              <a class="mini-row" href="category.html?cat=buddhism">
+                <div><div style="font-weight:700;font-size:14px;">☸️ බුද්ධ ශාසනය හා දර්ශනය</div><div style="font-size:12px;color:var(--muted);">අලුවිහාර ත්‍රිපිටකය & මිහින්තලේ</div></div>
+                <span class="badge gold">100</span>
+              </a>
+              <a class="mini-row" href="heritage-map.html">
+                <div><div style="font-weight:700;font-size:14px;">🧭 සංචාරක & උරුම (Google Maps)</div><div style="font-size:12px;color:var(--muted);">සීගිරිය • අනුරාධපුර • මහනුවර • ගාල්ල • නල්ලූර්</div></div>
+                <span class="badge gold">GMaps →</span>
+              </a>
+              <a class="mini-row" href="map.html">
+                <div><div style="font-weight:700;font-size:14px;">🗺️ ශ්‍රී ලංකා දිස්ත්‍රික් සිතියම</div><div style="font-size:12px;color:var(--muted);">දිස්ත්‍රික්ක 25 • Check-in Live</div></div>
+                <span class="badge violet">Map →</span>
+              </a>
+              <a class="mini-row" href="chat.html">
+                <div><div style="font-weight:700;font-size:14px;">💬 ප්‍රජා සංවාද කුටි 5ක්</div><div style="font-size:12px;color:var(--muted);">පොදු • දර්ශනය • ඉතිහාසය • සහජීවනය</div></div>
+                <span class="badge violet">Chat →</span>
+              </a>
+              <a class="mini-row" href="economy.html">
+                <div><div style="font-weight:700;font-size:14px;">📊 ආර්ථික දර්ශක 2022–2025</div><div style="font-size:12px;color:var(--muted);">ADB • CBSL • SLTDA දත්ත ප්‍රස්තාර</div></div>
+                <span class="badge">Live →</span>
+              </a>
+              <a class="mini-row" href="media.html">
+                <div><div style="font-weight:700;font-size:14px;">🎬 YouTube & වාර්තාමය මාධ්‍ය</div><div style="font-size:12px;color:var(--muted);">වීඩියෝ, දේශන හා ඡායාරූප</div></div>
+                <span class="badge">Watch →</span>
+              </a>
+            </div>
+          </div>
         </div>
-      </a>
+      </div>
+    </section>
 
-      <div class="flex items-center gap-2">
-        <!-- Clear vs Frosted Liquid Glass Switch (iOS 27 style!) -->
-        <button id="glassModeBtn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-zinc-100 transition" title="Toggle Clear / Frosted Liquid Glass">
-          Clear Glass
-        </button>
-        <a href="rti.html" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold transition">RTI</a>
-        <a href="about.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold transition">අප ගැන</a>
+    <!-- Ticker -->
+    <div class="glass ticker-wrap reveal">
+      <div class="ticker">
+        <span>🇱🇰 <b>ශ්‍රී ලාංකේය අභිමානය:</b> වසර 2,500+ ලිඛිත ඉතිහාසය සහ වාරි ශිෂ්ටාචාරය</span>
+        <span>☸️ <b>බුද්ධ ශාසනය:</b> අලුවිහාර ත්‍රිපිටක සංගායනාව & ගැඹුරු දර්ශනය</span>
+        <span>🤝 <b>සහජීවනය:</b> සිංහල, දෙමළ, මුස්ලිම්, බර්ගර් සියලු ප්‍රජාවන්ගේ එකමුතුව</span>
+        <span>💬 <b>Chat Rooms & Comments:</b> ලියාපදිංචි වී ඔබේ අදහස් සහ යෝජනා බෙදාගන්න</span>
+        <span>🇱🇰 <b>ශ්‍රී ලාංකේය අභිමානය:</b> වසර 2,500+ ලිඛිත ඉතිහාසය සහ වාරි ශිෂ්ටාචාරය</span>
+        <span>☸️ <b>බුද්ධ ශාසනය:</b> අලුවිහාර ත්‍රිපිටක සංගායනාව & ගැඹුරු දර්ශනය</span>
+        <span>🤝 <b>සහජීවනය:</b> සිංහල, දෙමළ, මුස්ලිම්, බර්ගර් සියලු ප්‍රජාවන්ගේ එකමුතුව</span>
+        <span>💬 <b>Chat Rooms & Comments:</b> ලියාපදිංචි වී ඔබේ අදහස් සහ යෝජනා බෙදාගන්න</span>
       </div>
     </div>
-  </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 pt-6 space-y-8">
-    <!-- Edge-to-Edge Concentric Liquid Glass Hero -->
-    <section class="relative rounded-[34px] overflow-hidden border border-white/20 shadow-2xl">
-      <img src="assets/sigiriya.jpg" alt="Sigiriya Sri Lanka" class="w-full h-[430px] sm:h-[500px] object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/15"></div>
+    <!-- Vision, Mission & Sri Lankan Pride (Fluted / Ribbed Neon Glass Cards) -->
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">✨ VISION, MISSION & IDENTITY</div>
+        <h2 data-si="අපේ දැක්ම, මෙහෙවර හා අභිමානය" data-en="Our Vision, Mission & Heritage Pride" data-ta="எங்கள் நோக்கம், பணி மற்றும் பெருமை">අපේ දැක්ම, මෙහෙවර හා අභිමානය</h2>
+        <p data-si="සත්‍යය, ප්‍රඥාව, ඓතිහාසික ගෞරවය සහ සියලු ප්‍රජාවන් අතර සාමකාමී අවබෝධය මත ගොඩනැගුණු ජාතික දැනුම් වේදිකාව." data-en="Built on truth, wisdom, historical dignity, and peaceful unity across every community in Sri Lanka." data-ta="உண்மை, ஞானம், வரலாற்று கௌரவம் மற்றும் அமைதியான ஒற்றுமையின் மீது கட்டப்பட்ட தளம்.">සත්‍යය, ප්‍රඥාව, ඓතිහාසික ගෞරවය සහ සියලු ප්‍රජාවන් අතර සාමකාමී අවබෝධය මත ගොඩනැගුණු ජාතික දැනුම් වේදිකාව.</p>
+      </div>
+    </div>
 
-      <div class="absolute inset-x-4 bottom-4 sm:inset-x-8 sm:bottom-8">
-        <div class="liquid-glass rounded-[28px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-semibold text-amber-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
-              iOS 27 Liquid Glass • ශ්‍රී ලංකාවේ උරුමය
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-              අතීතයේ අභිමානයෙන්,<br /><span class="gold-text">අනාගතය දකින අවධිය</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-zinc-200/90 leading-relaxed">
-              බුද්ධ ශාසනය, ලංකාවේ ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, සංස්කෘතික උරුමය, සහජීවනය සහ නූතන දේශපාලනය එකම ස්වාධීන වේදිකාවකින්.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <a href="category.html?cat=buddhism" class="liquid-btn px-5 py-2.5 rounded-full text-xs font-bold">ලේඛනාගාරය විවෘත කරන්න</a>
-            <button id="openOverviewBtn" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold backdrop-blur-xl transition">සාරාංශය</button>
-          </div>
+    <section class="mv-grid">
+      <div class="glass card ribbed mv-card mv-v reveal">
+        <div>
+          <span class="badge violet">VISION • දැක්ම</span>
+          <h3 data-si="ප්‍රඥාවන්ත හා අභිමානවත් ශ්‍රී ලංකාවක්" data-en="An Enlightened & Proud Sri Lanka" data-ta="ஞானமும் பெருமையும் கொண்ட இலங்கை">ප්‍රඥාවන්ත හා අභිමානවත් ශ්‍රී ලංකාවක්</h3>
+          <p>තම සැබෑ ඉතිහාසය, දර්ශනය සහ සංස්කෘතික ගැඹුර නිවැරදිව හඳුනාගත්, විද්‍යාත්මක චින්තනයෙන් යුත්, සියලු ජාතීන්ට සාමයෙන් ජීවත් විය හැකි බුද්ධිමත් සමාජයක් බිහිකිරීම.</p>
         </div>
+        <div style="margin-top:16px;font-size:12px;color:var(--gold-bright);">✦ Truth • Wisdom • Dignity</div>
+      </div>
+
+      <div class="glass card ribbed mv-card mv-m reveal">
+        <div>
+          <span class="badge gold">MISSION • මෙහෙවර</span>
+          <h3 data-si="විවෘත දැනුම හා සංවාදය" data-en="Open Knowledge & Dialogue" data-ta="திறந்த அறிவும் உரையாடலும்">විවෘත දැනුම හා සංවාදය</h3>
+          <p>පිළිගත් මූලාශ්‍ර ඇසුරින් සිංහල, ඉංග්‍රීසි හා දෙමළ භාෂාවලින් ඉතිහාසය, බුද්ධ දර්ශනය, ආර්ථිකය හා මානව හිමිකම් පිළිබඳ නිවැරදි තොරතුරු නොමිලේ ලොවට විවෘත කිරීම.</p>
+        </div>
+        <div style="margin-top:16px;font-size:12px;color:#fbcfe8;">✦ 700+ Articles Roadmap</div>
+      </div>
+
+      <div class="glass card ribbed mv-card mv-p reveal">
+        <div>
+          <span class="badge">UNITY • සහජීවනය</span>
+          <h3 data-si="එකම රටක් — පොදු උරුමයක්" data-en="One Island — Shared Heritage" data-ta="ஒரே நாடு — பொதுப் பாரம்பரியம்">එකම රටක් — පොදු උරුමයක්</h3>
+          <p>විදේශ ආක්‍රමණවලට එරෙහිව නැගී සිටි ජාතික වීරයන් ගෞරවයෙන් සිහිපත් කරමින්, නූතන ශ්‍රී ලංකාවේ සියලු ප්‍රජාවන් අතර අන්‍යෝන්‍ය ගෞරවය හා සමගිය ශක්තිමත් කිරීම.</p>
+        </div>
+        <div style="margin-top:16px;font-size:12px;color:#bae6fd;">✦ Respect Across All Communities</div>
       </div>
     </section>
 
-    <!-- Concentric Liquid Glass Category Cards -->
-    <section class="space-y-4">
-      <h2 class="text-xl sm:text-2xl font-bold px-1">විෂය ක්ෂේත්‍ර ගවේෂණය කරන්න</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="catGrid"></div>
+    <!-- 7 Categories -->
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">📚 ARCHIVE • 7 CATEGORIES × 100 TITLES</div>
+        <h2 data-si="ප්‍රධාන දැනුම් ප්‍රවර්ග 7" data-en="7 Knowledge Categories" data-ta="7 அறிவுப் பிரிவுகள்">ප්‍රධාන දැනුම් ප්‍රවර්ග 7</h2>
+        <p data-si="සෑම ප්‍රවර්ගයක් ඇතුළේම ප්‍රකාශිත සම්පූර්ණ ලිපි මෙන්ම මාතෘකා 100ක roadmap ලැයිස්තුව බලන්න." data-en="Open any category to read full published articles and browse its 100-title roadmap." data-ta="ஒவ்வொரு பிரிவிலும் கட்டுரைகளையும் 100 தலைப்புகளையும் பார்க்கலாம்.">සෑම ප්‍රවර්ගයක් ඇතුළේම ප්‍රකාශිත සම්පූර්ණ ලිපි මෙන්ම මාතෘකා 100ක roadmap ලැයිස්තුව බලන්න.</p>
+      </div>
+      <a class="pill-btn" href="category.html?cat=buddhism&tab=roadmap">📋 මාතෘකා 700ම</a>
+    </div>
+    <section class="cat-grid" id="catGrid"></section>
+
+    <!-- Featured YouTube & Documentaries Strip -->
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">🎬 YOUTUBE & MEDIA HUB</div>
+        <h2 data-si="තෝරාගත් වාර්තාමය වීඩියෝ" data-en="Featured Documentaries" data-ta="தேர்ந்தெடுக்கப்பட்ட காணொளிகள்">තෝරාගත් වාර්තාමය වීඩියෝ</h2>
+      </div>
+      <a class="pill-btn gold" href="media.html">සියලු වීඩියෝ →</a>
+    </div>
+    <section class="yt-strip">
+      <a class="glass card yt-card reveal" href="media.html">
+        <div class="yt-thumb"><img src="assets/ola-manuscript.jpg" alt="ත්‍රිපිටකය" /><div class="yt-play">▶</div></div>
+        <div style="padding:16px;"><span class="badge gold">බුද්ධ ශාසනය</span><h3 style="margin:8px 0 4px;font-size:16px;">අලුවිහාර ත්‍රිපිටක සංගායනාව</h3><div style="font-size:12px;color:var(--muted);">පුස්කොළපොත් උරුමයේ ඉතිහාසය</div></div>
+      </a>
+      <a class="glass card yt-card reveal" href="media.html">
+        <div class="yt-thumb"><img src="assets/ruwanwelisaya.jpg" alt="රුවන්වැලිසෑය" /><div class="yt-play">▶</div></div>
+        <div style="padding:16px;"><span class="badge violet">උරුමය</span><h3 style="margin:8px 0 4px;font-size:16px;">රුවන්වැලි මහා සෑයේ තාක්ෂණය</h3><div style="font-size:12px;color:var(--muted);">පුරාණ චෛත්‍ය වාස්තු විද්‍යාව</div></div>
+      </a>
+      <a class="glass card yt-card reveal" href="media.html">
+        <div class="yt-thumb"><img src="assets/temple.jpg" alt="මිහින්තලේ" /><div class="yt-play">▶</div></div>
+        <div style="padding:16px;"><span class="badge">දර්ශනය</span><h3 style="margin:8px 0 4px;font-size:16px;">මිහින්තලේ හා චින්තන පෙරළිය</h3><div style="font-size:12px;color:var(--muted);">ශ්‍රී ලාංකේය සදාචාර පදනම</div></div>
+      </a>
     </section>
+
+    <!-- Comments, Feedback & Suggestions Wall -->
+    <div id="community" class="section-head reveal">
+      <div>
+        <div class="kicker">💡 COMMENTS & SUGGESTIONS</div>
+        <h2 data-si="ඔබේ අදහස්, Comments සහ නව ලිපි යෝජනා" data-en="Comments & Topic Suggestions" data-ta="கருத்துகள் மற்றும் பரிந்துரைகள்">ඔබේ අදහස්, Comments සහ නව ලිපි යෝජනා</h2>
+        <p data-si="ඊළඟට ලියන්න ඕනේ ලිපි මාතෘකා යෝජනා කරන්න, අන් අයගේ අදහස් වලට ▲ vote කරන්න." data-en="Suggest the next articles we should write and upvote ideas from the community." data-ta="அடுத்த கட்டுரை தலைப்புகளைப் பரிந்துரைக்கவும்.">ඊළඟට ලියන්න ඕනේ ලිපි මාතෘකා යෝජනා කරන්න, අන් අයගේ අදහස් වලට ▲ vote කරන්න.</p>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="pill-btn gold" data-fbfilter="all">සියල්ල</button>
+        <button class="pill-btn" data-fbfilter="suggestion">යෝජනා</button>
+        <button class="pill-btn" data-fbfilter="comment">අදහස්</button>
+      </div>
+    </div>
+
+    <section class="fb-grid reveal">
+      <div class="glass ribbed fb-form">
+        <div style="font-weight:700;font-size:15px;">✍️ අදහසක් හෝ යෝජනාවක් ලියන්න</div>
+        <select class="search-input" id="fbType">
+          <option value="suggestion">💡 නව ලිපි යෝජනාවක් (Suggestion)</option>
+          <option value="comment">💬 ප්‍රතිචාරයක් / අදහසක් (Comment)</option>
+        </select>
+        <input class="search-input" id="fbAuthor" placeholder="ඔබේ නම (ලියාපදිංචි වුණොත් ඉබේම එයි)" />
+        <textarea class="search-input" id="fbText" rows="4" placeholder="උදා: 'දුටුගැමුණු රජුගේ වාරි ව්‍යාපෘති ගැන දිග ලිපියක් දාන්න'"></textarea>
+        <button class="pill-btn primary" id="fbSubmitBtn" style="justify-content:center;padding:12px;">🚀 පළ කරන්න</button>
+      </div>
+      <div class="fb-list" id="fbList"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass ribbed footer reveal">
+      <div>
+        <div style="font-weight:800;font-size:17px;color:var(--gold-bright);">අවධිය — awadhiya.online</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">නිදහස් දැනුම, ශ්‍රී ලාංකේය අභිමානය සහ සියලු ප්‍රජාවන් අතර සහජීවනය වෙනුවෙන්.</div>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">අප ගැන</a>
+        <a href="rti.html">RTI පනත</a>
+        <a href="heritage-map.html">Google Maps</a>
+        <a href="map.html">සිතියම</a>
+        <a href="chat.html">සංවාදය</a>
+        <a href="economy.html">ආර්ථිකය</a>
+        <a href="media.html">මාධ්‍ය</a>
+      </div>
+    </footer>
   </main>
 
-  <!-- iOS 27 Floating Liquid Glass Bottom Dock -->
-  <nav class="fixed bottom-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
-    <div class="pointer-events-auto liquid-dock rounded-full px-2.5 py-2 flex items-center gap-1.5 text-[11px] font-semibold">
-      <a href="index.html" class="px-3.5 py-1.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/40">මුල් පිටුව</a>
-      <a href="category.html?cat=buddhism" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">බුද්ධ ශාසනය</a>
-      <a href="category.html?cat=heroes" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">වීරයෝ</a>
-      <a href="category.html?cat=coexistence" class="hidden sm:inline-block px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">සහජීවනය</a>
-      <a href="category.html?cat=politics" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">දේශපාලනය</a>
-    </div>
-  </nav>
-
-  <!-- Sleek Liquid Glass Overview Modal -->
-  <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xl flex items-center justify-center p-4">
-    <div class="liquid-dock rounded-[32px] max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base gold-text">අවධිය — සාරාංශය</h3>
-        <button id="closeOverviewBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm">✕</button>
+  <!-- Live Stats Modal -->
+  <div class="modal-bg" id="overviewModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;">✨ awadhiya.online — සජීවී පද්ධති තත්ත්වය</h3>
+        <button class="pill-btn" id="overviewClose">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-3 text-center">
-        <div class="liquid-glass rounded-2xl p-4">
-          <div class="text-2xl font-extrabold text-white" id="totalArticlesCount">8</div>
-          <div class="text-[11px] text-zinc-300 mt-1">සම්පූර්ණ ලිපි</div>
-        </div>
-        <div class="liquid-glass rounded-2xl p-4">
-          <div class="text-2xl font-extrabold text-amber-300">7</div>
-          <div class="text-[11px] text-zinc-300 mt-1">ප්‍රධාන අංශ</div>
-        </div>
-        <div class="liquid-glass rounded-2xl p-4 col-span-2">
-          <div class="text-xl font-extrabold text-emerald-300">700 මාතෘකා සැලැස්ම</div>
-          <div class="text-[11px] text-zinc-300 mt-1">content-plan-700-titles.md</div>
-        </div>
-      </div>
+      <div id="overviewBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;"></div>
     </div>
   </div>
 
+  <script src="assets/supa.js"></script>
+  <script src="assets/app.js"></script>
   <script>
-    // Clear vs Frosted Liquid Glass toggle (mirrors iOS 26/27 setting)
-    const gBtn = document.getElementById('glassModeBtn');
-    gBtn.addEventListener('click', () => {
-      const frosted = document.body.classList.toggle('frosted');
-      gBtn.textContent = frosted ? 'Frosted Glass' : 'Clear Glass';
-    });
-
-    const om = document.getElementById('overviewModal');
-    document.getElementById('openOverviewBtn').addEventListener('click', () => om.classList.remove('hidden'));
-    document.getElementById('closeOverviewBtn').addEventListener('click', () => om.classList.add('hidden'));
-    om.addEventListener('click', e => { if (e.target === om) om.classList.add('hidden'); });
-
-    const cats = [
-      { id:'buddhism', si:'බුද්ධ ශාසනය හා දර්ශනය', img:'assets/temple.jpg' },
-      { id:'history', si:'ලංකාවේ ඉතිහාසය', img:'assets/ruwanwelisaya.jpg' },
-      { id:'war', si:'යුද ඉතිහාසය', img:'assets/sigiriya.jpg' },
-      { id:'heroes', si:'ජාතික වීරයෝ', img:'assets/kandyan-lamp.jpg' },
-      { id:'heritage', si:'සංස්කෘතික උරුමය', img:'assets/ola-manuscript.jpg' },
-      { id:'coexistence', si:'සහජීවනය හා සමගිය', img:'assets/temple.jpg' },
-      { id:'politics', si:'දේශපාලන ඉතිහාසය හා ආර්ථිකය', img:'assets/parliament.jpg' }
+    const CATS = [
+      { key: 'buddhism', si: 'බුද්ධ ශාසනය හා දර්ශනය', en: 'Buddhism & Philosophy', desc: 'මිහින්තලේ සිට අලුවිහාර ත්‍රිපිටක සංගායනාව දක්වා ගැඹුරු දාර්ශනික ලිපි.', img: 'assets/temple.jpg' },
+      { key: 'history', si: 'ශ්‍රී ලංකා ඉතිහාසය', en: 'Sri Lankan History', desc: 'අනුරාධපුර, පොළොන්නරු, මහනුවර රාජධානි සහ වාරි ශිෂ්ටාචාරය.', img: 'assets/sigiriya.jpg' },
+      { key: 'war', si: 'යුද ඉතිහාසය', en: 'War & Defense History', desc: 'විදේශ ආක්‍රමණවලට එරෙහිව ශ්‍රී ලාංකේය රාජධානි දැක්වූ ඓතිහාසික ප්‍රතිරෝධය.', img: 'assets/ola-manuscript.jpg' },
+      { key: 'heroes', si: 'ජාතික වීරයෝ', en: 'National Heroes', desc: 'මව්බිමේ නිදහස හා ස්වාධීනත්වය වෙනුවෙන් කැප වූ විරුවන්ගේ චරිතාපදාන.', img: 'assets/kandyan-lamp.jpg' },
+      { key: 'heritage', si: 'සංස්කෘතික උරුමය', en: 'Cultural Heritage', desc: 'වාස්තු විද්‍යාව, කැටයම්, චිත්‍ර, සාහිත්‍යය සහ පාරම්පරික කලා ශිල්ප.', img: 'assets/ruwanwelisaya.jpg' },
+      { key: 'coexistence', si: 'සහජීවනය හා සමගිය', en: 'Coexistence & Harmony', desc: 'සියලු ජන කොටස් අතර අන්‍යෝන්‍ය ගෞරවය, පොදු උරුමය සහ සාමකාමී අනාගතය.', img: 'assets/colombo.jpg' },
+      { key: 'politics', si: 'දේශපාලනය හා ආර්ථිකය', en: 'Politics & Economy', desc: 'ආණ්ඩුක්‍රම ව්‍යවස්ථා, මානව හිමිකම්, පාලන ක්‍රම සහ ආර්ථික විශ්ලේෂණ.', img: 'assets/parliament.jpg' }
     ];
+
     const grid = document.getElementById('catGrid');
-    Promise.all(cats.map(async c => {
+    grid.innerHTML = CATS.map(c => `
+      <a class="glass card cat-card reveal" href="category.html?cat=${c.key}">
+        <img src="${c.img}" alt="${c.si}" loading="lazy" />
+        <div class="cat-shade"></div>
+        <div class="cat-body">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge gold" id="cnt-${c.key}">ලිපි පූරණය...</span>
+            <span class="badge violet">මාතෘකා 100</span>
+          </div>
+          <h3>${c.si}</h3>
+          <p>${c.desc}</p>
+        </div>
+      </a>`).join('');
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      }), { threshold: 0.08 });
+      grid.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    const counts = {};
+    Promise.all(CATS.map(async c => {
       try {
-        const res = await fetch(`data/${c.id}.json`);
-        const d = await res.json();
-        return { ...c, count: d.articles.length };
-      } catch { return { ...c, count: 0 }; }
-    })).then(list => {
-      const sum = list.reduce((acc, x) => acc + x.count, 0);
-      document.getElementById('totalArticlesCount').textContent = sum;
-      grid.innerHTML = list.map(c => `
-        <a href="category.html?cat=${c.id}" class="liquid-glass liquid-card rounded-[28px] overflow-hidden block group">
-          <div class="relative h-44 overflow-hidden">
-            <img src="${c.img}" alt="${c.si}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/45 backdrop-blur-xl border border-white/25 text-[11px] font-bold text-amber-200">${c.count} ලිපි</span>
-          </div>
-          <div class="p-5 flex items-center justify-between gap-2">
-            <span class="font-bold text-sm sm:text-base">${c.si}</span>
-            <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-amber-400 group-hover:text-black flex items-center justify-center text-xs font-bold transition">→</span>
-          </div>
-        </a>`).join('');
+        const r = await fetch(`data/${c.key}.json`);
+        const raw = r.ok ? await r.json() : {};
+        const arr = Array.isArray(raw) ? raw : (raw.articles || []);
+        counts[c.key] = arr.length;
+        const el = document.getElementById(`cnt-${c.key}`);
+        if (el) el.textContent = `සම්පූර්ණ ලිපි ${arr.length}`;
+      } catch (_) { counts[c.key] = 0; }
+    }));
+
+    const modal = document.getElementById('overviewModal');
+    document.getElementById('overviewBtn').addEventListener('click', () => {
+      const totalArt = Object.values(counts).reduce((a, b) => a + b, 0);
+      document.getElementById('overviewBody').innerHTML = `
+        <div class="glass" style="padding:16px;border-radius:18px;"><div style="font-size:12px;color:var(--muted);">ප්‍රකාශිත ලිපි</div><div style="font-size:28px;font-weight:800;color:var(--gold-bright);margin-top:4px;">${totalArt}</div></div>
+        <div class="glass" style="padding:16px;border-radius:18px;"><div style="font-size:12px;color:var(--muted);">Roadmap මාතෘකා</div><div style="font-size:28px;font-weight:800;margin-top:4px;">700</div></div>
+        <div class="glass" style="padding:16px;border-radius:18px;"><div style="font-size:12px;color:var(--muted);">සිතියම් දිස්ත්‍රික්ක</div><div style="font-size:28px;font-weight:800;color:var(--cyan);margin-top:4px;">25</div></div>
+        <div class="glass" style="padding:16px;border-radius:18px;"><div style="font-size:12px;color:var(--muted);">Chat Rooms</div><div style="font-size:28px;font-weight:800;color:var(--emerald);margin-top:4px;">5</div></div>
+      `;
+      modal.classList.add('open');
     });
+    document.getElementById('overviewClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Comments & Suggestions
+    const FB_KEY = 'aw_feedback_v1';
+    const FB_SEED = [
+      { id: 1, type: 'suggestion', author: 'පාඨකයෙක්', district: 'මහනුවර', text: 'වීර පුරන් අප්පු සහ ගොංගාලේගොඩ බණ්ඩා පිළිබඳ ගැඹුරු ඓතිහාසික ලිපි පෙළක් එකතු කරන්න.', votes: 14 },
+      { id: 2, type: 'comment', author: 'අවධිය කණ්ඩායම', district: 'ශ්‍රී ලංකාව', text: 'ඔබගේ යෝජනා වලට වැඩිම ▲ votes ලැබෙන මාතෘකා අපි මුලින්ම සම්පූර්ණ ලිපි ලෙස පළ කරමු!', votes: 9 }
+    ];
+    let fbFilter = 'all';
+    function getFb() {
+      try { const x = JSON.parse(localStorage.getItem(FB_KEY) || 'null'); return Array.isArray(x) && x.length ? x : FB_SEED; } catch (_) { return FB_SEED; }
+    }
+    function saveFb(a) { localStorage.setItem(FB_KEY, JSON.stringify(a)); }
+
+    function renderFb() {
+      const box = document.getElementById('fbList');
+      const list = getFb().filter(x => fbFilter === 'all' || x.type === fbFilter).sort((a, b) => b.votes - a.votes);
+      box.innerHTML = list.map(x => `
+        <div class="glass fb-item">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="badge ${x.type === 'suggestion' ? 'gold' : 'violet'}">${x.type === 'suggestion' ? '💡 යෝජනාව' : '💬 අදහස'}</span>
+              <b style="font-size:13px;">${x.author}</b>
+              <span style="font-size:11px;color:var(--soft);">${x.district || 'ශ්‍රී ලංකාව'}</span>
+            </div>
+            <div style="font-size:14px;line-height:1.65;color:rgba(245,242,255,0.9);">${x.text.replace(/</g, '&lt;')}</div>
+          </div>
+          <button class="upvote-btn" data-id="${x.id}"><span>▲</span><span>${x.votes}</span></button>
+        </div>`).join('');
+      box.querySelectorAll('.upvote-btn').forEach(b => b.addEventListener('click', () => {
+        const arr = getFb();
+        const item = arr.find(i => i.id == b.dataset.id);
+        if (item) { item.votes++; saveFb(arr); if (window.awDB) { window.awDB.upvoteFeedback(item.id, item.votes).catch(()=>{}); } renderFb(); }
+      }));
+    }
+
+    document.querySelectorAll('[data-fbfilter]').forEach(btn => btn.addEventListener('click', () => {
+      fbFilter = btn.dataset.fbfilter;
+      document.querySelectorAll('[data-fbfilter]').forEach(x => x.classList.toggle('gold', x === btn));
+      renderFb();
+    }));
+
+    document.getElementById('fbSubmitBtn').addEventListener('click', () => {
+      const txt = (document.getElementById('fbText').value || '').trim();
+      if (!txt) { awToast('කරුණාකර ඔබේ අදහස හෝ යෝජනාව ලියන්න'); return; }
+      let member = null;
+      try { member = JSON.parse(localStorage.getItem('aw_member') || 'null'); } catch (_) {}
+      const author = (document.getElementById('fbAuthor').value || '').trim() || (member ? member.name : 'පාඨකයෙක්');
+      const district = member ? member.district.split(' ')[0] : 'ශ්‍රී ලංකාව';
+      const arr = getFb();
+      arr.unshift({ id: Date.now(), type: document.getElementById('fbType').value, author, district, text: txt, votes: 1 });
+      if (window.awDB) { window.awDB.addFeedback(document.getElementById('fbType').value, author, district, txt).catch(()=>{}); }
+      saveFb(arr);
+      if (window.awDB && typeof b !== 'undefined' && b && b.dataset && item) { window.awDB.upvoteFeedback(item.id, item.votes).catch(()=>{}); }
+      document.getElementById('fbText').value = '';
+      renderFb();
+      awToast('ඔබේ අදහස සාර්ථකව පළ කළා!');
+    });
+
+    renderFb();
+    async function syncLiveFb() {
+      if (!window.awDB) return;
+      try {
+        const rows = await window.awDB.getFeedback();
+        if (Array.isArray(rows) && rows.length) {
+          saveFb(rows.map(r => ({ id: r.id, type: r.type, author: r.author, district: r.district, text: r.body, votes: r.votes })));
+          renderFb();
+        }
+      } catch (_) {}
+    }
+    syncLiveFb();
   </script>
 </body>
 </html>

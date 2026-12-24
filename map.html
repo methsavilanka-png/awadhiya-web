@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>දිස්ත්‍රික් සාමාජික සිතියම | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .map-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .side-panel {
+      border-radius: 30px;
+      padding: 18px;
+      max-height: 74vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #slMap {
+      height: 74vh;
+      min-height: 460px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+      background: #0d1016;
+    }
+    .dist-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .dist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .dist-item:hover, .dist-item.active {
+      background: rgba(229,184,92,0.16);
+      border-color: rgba(229,184,92,0.45);
+      transform: translateX(3px);
+    }
+    .checkin-box {
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .glow-pin {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #e5b85c;
+      border: 2px solid #fff6dc;
+      box-shadow: 0 0 12px rgba(229,184,92,0.9), 0 0 24px rgba(229,184,92,0.45);
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+    @keyframes pinPulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229,184,92,0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 12px rgba(229,184,92,0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229,184,92,0); }
+    }
+    .leaflet-popup-content-wrapper {
+      background: rgba(16,18,26,0.92);
+      color: #f5f5f7;
+      border: 1px solid rgba(229,184,92,0.45);
+      border-radius: 16px;
+      backdrop-filter: blur(18px);
+    }
+    .leaflet-popup-tip { background: rgba(16,18,26,0.92); }
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; }
+      #slMap { height: 420px; min-height: 360px; }
+      .side-panel { max-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> PRIVACY-FIRST DISTRICT MAP</div>
+        <h1 style="margin:0;font-size:clamp(24px,3.6vw,34px);" data-si="ශ්‍රී ලංකා දිස්ත්‍රික් සාමාජික සිතියම" data-en="Sri Lanka District Member Map">ශ්‍රී ලංකා දිස්ත්‍රික් සාමාජික සිතියම</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">නිවසේ GPS ස්ථානයක් ගබඩා නොකර, දිස්ත්‍රික්ක මට්ටමින් පමණක් ආරක්ෂිතව සම්බන්ධ වන්න.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge gold" id="totalMembersBadge">දිස්ත්‍රික්ක 25</span>
+        <button class="pill-btn" id="syncGuideBtn">☁️ Live Sync Setup</button>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <aside class="glass side-panel">
+        <div class="checkin-box">
+          <div style="font-weight:700;font-size:13px;">📍 මගේ දිස්ත්‍රික්කයට එකතු වන්න</div>
+          <input class="search-input" id="aliasInput" placeholder="ඔබේ නම හෝ Alias (උදා: කසුන්)" style="padding:10px 12px;font-size:13px;" />
+          <select class="search-input" id="districtSelect" style="padding:10px 12px;font-size:13px;"></select>
+          <button class="pill-btn gold" id="checkinBtn" style="justify-content:center;">✅ සිතියමට Check-in වන්න</button>
+        </div>
+        <input class="search-input" id="distFilter" placeholder="දිස්ත්‍රික්කය සොයන්න..." style="padding:10px 12px;font-size:13px;" />
+        <div class="dist-list" id="distList"></div>
+      </aside>
+
+      <div id="slMap"></div>
+    </div>
+  </main>
+
+  <div class="modal-bg" id="syncModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">☁️ සමස්ත රටේම Live Membersලා Sync කරන හැටි (නොමිලේ)</h3>
+        <button class="pill-btn" id="syncClose">✕</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;">
+        දැනට ඔබ Check-in වන නම් ආරක්ෂිතව ඔබේ browser එකේ (`localStorage`) save වෙනවා. රට පුරා ඉන්න සියලුම දෙනාට එකිනෙකාගේ district check-ins සජීවීව පේන්න නොමිලේ **Supabase** හෝ **Firebase Firestore** project එකක් සම්බන්ධ කළ හැක:
+      </p>
+      <ol style="font-size:13px;color:rgba(245,245,247,0.85);line-height:1.8;padding-left:20px;">
+        <li>`supabase.com` හි නොමිලේ account එකක් සාදා `district_checkins (alias, district, created_at)` table එකක් හදන්න.</li>
+        <li>`Project URL` සහ `anon public key` මට දුන්නොත්, මම `map.html` සහ `chat.html` දෙකම සැබෑ multi-user live database එකට wire කරලා දෙන්නම්.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/supa.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const SL_DISTRICTS = [
+      { name: 'Colombo', si: 'කොළඹ', lat: 6.9267, lng: 79.8606 },
+      { name: 'Gampaha', si: 'ගම්පහ', lat: 7.0917, lng: 79.9997 },
+      { name: 'Kalutara', si: 'කළුතර', lat: 6.5869, lng: 79.9603 },
+      { name: 'Kandy', si: 'මහනුවර', lat: 7.2931, lng: 80.6350 },
+      { name: 'Matale', si: 'මාතලේ', lat: 7.4667, lng: 80.6167 },
+      { name: 'Dambulla', si: 'දඹුල්ල', lat: 7.8742, lng: 80.6511 },
+      { name: 'Nuwara Eliya', si: 'නුවරඑළිය', lat: 6.9667, lng: 80.7667 },
+      { name: 'Galle', si: 'ගාල්ල', lat: 6.0328, lng: 80.2156 },
+      { name: 'Matara', si: 'මාතර', lat: 5.9500, lng: 80.5333 },
+      { name: 'Hambantota', si: 'හම්බන්තොට', lat: 6.1244, lng: 81.1253 },
+      { name: 'Kurunegala', si: 'කුරුණෑගල', lat: 7.4833, lng: 80.3667 },
+      { name: 'Puttalam', si: 'පුත්තලම', lat: 8.0342, lng: 79.8353 },
+      { name: 'Anuradhapura', si: 'අනුරාධපුර', lat: 8.3350, lng: 80.4108 },
+      { name: 'Jaffna', si: 'යාපනය', lat: 9.6647, lng: 80.0167 },
+      { name: 'Kilinochchi', si: 'කිලිනොච්චි', lat: 9.3833, lng: 80.4086 },
+      { name: 'Mannar', si: 'මන්නාරම', lat: 8.9772, lng: 79.9138 },
+      { name: 'Vavuniya', si: 'වවුනියාව', lat: 8.7500, lng: 80.4833 },
+      { name: 'Mullaitivu', si: 'මුලතිව්', lat: 9.2833, lng: 80.8000 },
+      { name: 'Batticaloa', si: 'මඩකලපුව', lat: 7.7167, lng: 81.7000 },
+      { name: 'Trincomalee', si: 'ත්‍රිකුණාමලය', lat: 8.5667, lng: 81.2333 },
+      { name: 'Ampara', si: 'අම්පාර', lat: 7.2978, lng: 81.6790 },
+      { name: 'Badulla', si: 'බදුල්ල', lat: 6.9847, lng: 81.0564 },
+      { name: 'Monaragala', si: 'මොණරාගල', lat: 6.8714, lng: 81.3486 },
+      { name: 'Ratnapura', si: 'රත්නපුර', lat: 6.6667, lng: 80.4003 },
+      { name: 'Kegalle', si: 'කෑගල්ල', lat: 7.2531, lng: 80.3453 }
+    ];
+
+    const STORE_KEY = 'aw_map_checkins';
+    function getCheckins() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function saveCheckins(arr) { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
+
+    const map = L.map('slMap', { zoomControl: true }).setView([7.8731, 80.7718], 7);
+    L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: '© Esri'
+    }).addTo(map);
+
+    const markers = {};
+    const pinIcon = L.divIcon({ className: '', html: '<div class="glow-pin"></div>', iconSize: [14, 14], iconAnchor: [7, 7] });
+
+    const sel = document.getElementById('districtSelect');
+    SL_DISTRICTS.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d.name;
+      opt.textContent = `${d.si} (${d.name})`;
+      sel.appendChild(opt);
+    });
+
+    function memberCountFor(distName) {
+      return getCheckins().filter(c => c.district === distName).length;
+    }
+
+    function popupHtml(d) {
+      const list = getCheckins().filter(c => c.district === d.name);
+      const names = list.length
+        ? list.slice(-5).map(x => `<span class="badge gold" style="margin:2px 2px 0 0;">${x.alias}</span>`).join('')
+        : '<span style="font-size:12px;color:rgba(245,245,247,0.65);">තවම ඔබේ local check-ins නැත — මුලින්ම එකතු වන්න!</span>';
+      return `<div style="min-width:190px;">
+        <div style="font-weight:700;font-size:15px;color:#ffd982;">${d.si}</div>
+        <div style="font-size:11px;color:rgba(245,245,247,0.65);margin-bottom:6px;">${d.name} • Local Check-ins: ${list.length}</div>
+        <div>${names}</div>
+      </div>`;
+    }
+
+    SL_DISTRICTS.forEach(d => {
+      const m = L.marker([d.lat, d.lng], { icon: pinIcon }).addTo(map).bindPopup(popupHtml(d));
+      markers[d.name] = m;
+    });
+
+    function renderList(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const box = document.getElementById('distList');
+      const items = SL_DISTRICTS.filter(d => (d.si + ' ' + d.name).toLowerCase().includes(q));
+      box.innerHTML = items.map(d => `
+        <div class="dist-item" data-dist="${d.name}">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${d.si}</div>
+            <div style="font-size:11px;color:var(--muted);">${d.name}</div>
+          </div>
+          <span class="badge ${memberCountFor(d.name) ? 'gold' : ''}">${memberCountFor(d.name)}</span>
+        </div>
+      `).join('');
+      box.querySelectorAll('.dist-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const d = SL_DISTRICTS.find(x => x.name === el.dataset.dist);
+          if (!d) return;
+          map.flyTo([d.lat, d.lng], 10, { duration: 0.9 });
+          markers[d.name].setPopupContent(popupHtml(d)).openPopup();
+          sel.value = d.name;
+        });
+      });
+      const total = getCheckins().length;
+      document.getElementById('totalMembersBadge').textContent = `දිස්ත්‍රික්ක 25 • Check-ins ${total}`;
+    }
+
+    document.getElementById('distFilter').addEventListener('input', e => renderList(e.target.value));
+    document.getElementById('checkinBtn').addEventListener('click', () => {
+      const alias = (document.getElementById('aliasInput').value || '').trim();
+      const district = sel.value;
+      if (!alias) { awToast('කරුණාකර ඔබේ නම හෝ Alias එකක් ලියන්න'); return; }
+      const arr = getCheckins();
+      arr.push({ alias: alias.slice(0, 24), district, ts: Date.now() });
+      saveCheckins(arr);
+      document.getElementById('aliasInput').value = '';
+      const d = SL_DISTRICTS.find(x => x.name === district);
+      if (d) {
+        markers[district].setPopupContent(popupHtml(d));
+        map.flyTo([d.lat, d.lng], 10, { duration: 0.9 });
+        markers[district].openPopup();
+      }
+      renderList(document.getElementById('distFilter').value);
+      awToast(`${d ? d.si : district} දිස්ත්‍රික්කයට Check-in වුණා!`);
+    });
+
+    const sm = document.getElementById('syncModal');
+    document.getElementById('syncGuideBtn').addEventListener('click', () => sm.classList.add('open'));
+    document.getElementById('syncClose').addEventListener('click', () => sm.classList.remove('open'));
+    sm.addEventListener('click', e => { if (e.target === sm) sm.classList.remove('open'); });
+
+    async function syncLiveMembers() {
+      if (!window.awDB) return;
+      try {
+        const rows = await window.awDB.getMembers();
+        if (Array.isArray(rows) && rows.length) {
+          const mapped = rows.map(r => ({ alias: r.name, district: r.district, ts: new Date(r.created_at).getTime() }));
+          saveCheckins(mapped);
+          SL_DISTRICTS.forEach(d => markers[d.name].setPopupContent(popupHtml(d)));
+          renderList(document.getElementById('distFilter').value);
+          document.getElementById('totalMembersBadge').textContent = `🟢 Live • සාමාජිකයින් ${rows.length}`;
+        }
+      } catch (_) {}
+    }
+    const origCheckinClick = document.getElementById('checkinBtn').onclick;
+    document.getElementById('checkinBtn').addEventListener('click', () => {
+      const a = (document.getElementById('aliasInput').value || '').trim();
+      if (window.awDB && a) {
+        window.awDB.addMember(a.slice(0,24), sel.value, 'සිතියම් සාමාජික').then(syncLiveMembers).catch(()=>{});
+      }
+    }, true);
+    renderList();
+    syncLiveMembers();
+    setInterval(syncLiveMembers, 12000);
+  </script>
+</body>
+</html>

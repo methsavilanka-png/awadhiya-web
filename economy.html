@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ආර්ථික දර්ශක | අවධිය — awadhiya.online</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .kpi { padding: 20px; border-radius: 24px; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--gold-bright); margin: 6px 0 4px; }
+    .chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 20px; }
+    .chart-card { padding: 22px; border-radius: 28px; }
+    .chart-card h3 { margin: 0 0 14px; font-size: 16px; }
+    @media (max-width: 860px) { .chart-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div>
+      <div class="kicker"><span class="pulse-dot"></span> VERIFIED MACRO INDICATORS (ADB / CBSL / SLTDA)</div>
+      <h1 style="margin:0;font-size:clamp(24px,3.6vw,34px);" data-si="ශ්‍රී ලංකා ආර්ථික දර්ශක (2022–2025)" data-en="Sri Lanka Economic Indicators (2022–2025)">ශ්‍රී ලංකා ආර්ථික දර්ශක (2022–2025)</h1>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">සත්‍යාපිත මූලාශ්‍ර ඇසුරින් සැකසූ ප්‍රධාන ආර්ථික ප්‍රවණතා ප්‍රස්තාර.</p>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="glass card kpi reveal">
+        <div style="font-size:12px;color:var(--muted);">GDP වර්ධනය (2024)</div>
+        <div class="kpi-val" style="color:var(--emerald);">+5.0%</div>
+        <div style="font-size:12px;color:var(--soft);">2022: -7.3% | 2023: -2.0%</div>
+      </div>
+      <div class="glass card kpi reveal">
+        <div style="font-size:12px;color:var(--muted);">ඒක පුද්ගල GDP (2025)</div>
+        <div class="kpi-val">$5,003.0</div>
+        <div style="font-size:12px;color:var(--soft);">2024: $4,516.3</div>
+      </div>
+      <div class="glass card kpi reveal">
+        <div style="font-size:12px;color:var(--muted);">නිල විදේශ සංචිත (2025)</div>
+        <div class="kpi-val" style="color:var(--cyan);">$6,838.1M</div>
+        <div style="font-size:12px;color:var(--soft);">2022: $1,897.6M</div>
+      </div>
+      <div class="glass card kpi reveal">
+        <div style="font-size:12px;color:var(--muted);">සංචාරක පැමිණීම් (2024)</div>
+        <div class="kpi-val">2,053,465</div>
+        <div style="font-size:12px;color:var(--soft);">+38.07% (2023 ට සාපේක්ෂව)</div>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <div class="glass chart-card reveal">
+        <h3>GDP වර්ධන වේගය (%) — 2022–2024</h3>
+        <canvas id="gdpChart"></canvas>
+      </div>
+      <div class="glass chart-card reveal">
+        <h3>නිල විදේශ සංචිත (USD Millions) — 2022–2025</h3>
+        <canvas id="resChart"></canvas>
+      </div>
+      <div class="glass chart-card reveal">
+        <h3>ඒක පුද්ගල GDP (USD) — 2022–2025</h3>
+        <canvas id="pcChart"></canvas>
+      </div>
+      <div class="glass chart-card reveal">
+        <h3>සාමාන්‍ය විනිමය අනුපාතය (LKR / USD)</h3>
+        <canvas id="fxChart"></canvas>
+      </div>
+    </section>
+
+    <div class="glass" style="margin-top:20px;padding:16px 20px;border-radius:20px;font-size:12px;color:var(--muted);line-height:1.7;">
+      <b>මූලාශ්‍ර:</b>
+      <a href="https://www.adb.org/sites/default/files/project-documents/59296/59296-001-ld-1192141-en_8.pdf" target="_blank" style="color:var(--gold-bright);">ADB Economic Data (2022–2025)</a> •
+      <a href="https://www.sltda.gov.lk/storage/common_media/Growth_Scenarios_2025_final_1.pdf" target="_blank" style="color:var(--gold-bright);">SLTDA Growth Scenarios Report</a> •
+      ජනගහනය (2025 ඇස්තමේන්තුව): 21.8M.
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const baseOpts = {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: 'rgba(245,245,247,0.72)' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+        y: { ticks: { color: 'rgba(245,245,247,0.72)' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+      }
+    };
+    new Chart(document.getElementById('gdpChart'), {
+      type: 'bar',
+      data: { labels: ['2022', '2023', '2024'], datasets: [{ data: [-7.3, -2.0, 5.0], backgroundColor: ['#fb7185', '#f59e0b', '#4ade80'], borderRadius: 10 }] },
+      options: baseOpts
+    });
+    new Chart(document.getElementById('resChart'), {
+      type: 'line',
+      data: { labels: ['2022', '2023', '2024', '2025'], datasets: [{ data: [1897.6, 4392.0, 6091.0, 6838.1], borderColor: '#5ed4f3', backgroundColor: 'rgba(94,212,243,0.16)', fill: true, tension: 0.36, borderWidth: 3 }] },
+      options: baseOpts
+    });
+    new Chart(document.getElementById('pcChart'), {
+      type: 'line',
+      data: { labels: ['2022', '2023', '2024', '2025'], datasets: [{ data: [3464.3, 3800.7, 4516.3, 5003.0], borderColor: '#e5b85c', backgroundColor: 'rgba(229,184,92,0.16)', fill: true, tension: 0.36, borderWidth: 3 }] },
+      options: baseOpts
+    });
+    new Chart(document.getElementById('fxChart'), {
+      type: 'bar',
+      data: { labels: ['2022', '2023', '2024', '2025'], datasets: [{ data: [324.6, 327.5, 302.1, 300.9], backgroundColor: 'rgba(229,184,92,0.72)', borderRadius: 10 }] },
+      options: baseOpts
+    });
+  </script>
+</body>
+</html>

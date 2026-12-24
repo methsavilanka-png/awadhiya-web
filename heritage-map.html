@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>සංචාරක හා උරුම ස්ථාන (Google Maps) | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .hm-layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 18px;
+      margin-top: 20px;
+      align-items: start;
+    }
+    .place-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 76vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .place-card {
+      padding: 15px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(18,13,36,0.52);
+      transition: all 0.25s var(--spring);
+    }
+    .place-card:hover, .place-card.active {
+      background: linear-gradient(135deg, rgba(168,85,247,0.24), rgba(240,190,99,0.14));
+      border-color: rgba(240,190,99,0.52);
+      transform: translateX(4px);
+    }
+    .place-card h3 { margin: 0; font-size: 16px; }
+    .place-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .viewer-panel {
+      border-radius: 30px;
+      overflow: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 90px;
+    }
+    .gmap-frame {
+      width: 100%;
+      height: 430px;
+      border: 0;
+      border-radius: 22px;
+      background: #0d1016;
+    }
+    .place-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 960px) {
+      .hm-layout { grid-template-columns: 1fr; }
+      .viewer-panel { position: static; }
+      .place-list { max-height: 420px; }
+      .gmap-frame { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> GOOGLE MAPS • HERITAGE & TOURISM</div>
+        <h1 style="margin:0;font-size:clamp(24px,3.6vw,36px);" data-si="ශ්‍රී ලංකාවේ සංචාරක හා උරුම ස්ථාන" data-en="Sri Lanka Heritage & Tourism Sites" data-ta="இலங்கை பாரம்பரிய & சுற்றுலா தளங்கள்">ශ්‍රී ලංකාවේ සංචාරක හා උරුම ස්ථාන</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">API key එකක් නැතිව නොමිලේම Google Maps හරහා ස්ථාන නරඹන්න සහ කෙලින්ම මඟපෙන්වීම් (Directions) ලබාගන්න.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="hmFilters"></div>
+    </div>
+
+    <div class="hm-layout">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input class="search-input" id="hmSearch" placeholder="ස්ථානයක් සොයන්න (උදා: සීගිරිය, මහනුවර, ගාල්ල)..." />
+        <div class="place-list" id="placeList"></div>
+      </div>
+
+      <section class="glass ribbed viewer-panel">
+        <div class="place-detail">
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;" id="vBadges"></div>
+            <h2 id="vTitle" style="margin:0;font-size:24px;"></h2>
+            <p id="vDesc" style="margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.65;max-width:620px;"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="pill-btn gold" id="vDirections" href="#" target="_blank" rel="noopener">🧭 Google Maps මඟපෙන්වීම</a>
+            <button class="pill-btn" id="vSatellite">🛰️ Satellite / Map</button>
+          </div>
+        </div>
+        <iframe id="gmapFrame" class="gmap-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const PLACES = [
+      { id: 'sigiriya', name: 'සීගිරිය රාජධානිය', en: 'Sigiriya Rock Fortress', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Sigiriya Lion Rock, Sri Lanka', desc: 'කාශ්‍යප රජුගේ සුප්‍රකට බලකොටුව, වාස්තු විද්‍යාත්මක ජල උද්‍යාන සහ ලෝක ප්‍රසිද්ධ බිතුසිතුවම් සහිත ඓතිහාසික ස්ථානය.' },
+      { id: 'anuradhapura', name: 'අනුරාධපුර පූජනීය නගරය', en: 'Sacred City of Anuradhapura', cat: 'UNESCO ලෝක උරුම', province: 'උතුරු මැද පළාත', query: 'Ruwanwelisaya, Anuradhapura, Sri Lanka', desc: 'ශ්‍රී මහා බෝධිය, රුවන්වැලි මහා සෑය, ජේතවනාරාමය සහ පුරාණ වාරි ශිෂ්ටාචාරයේ කේන්ද්‍රස්ථානය.' },
+      { id: 'kandy', name: 'ශ්‍රී දළදා මාලිගාව — මහනුවර', en: 'Temple of the Tooth, Kandy', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Temple of the Sacred Tooth Relic, Kandy, Sri Lanka', desc: 'ශ්‍රී ලංකාවේ අවසන් රාජධානිය, බුදුන් වහන්සේගේ දන්ත ධාතූන් වහන්සේ වැඩ සිටින පූජනීය උරුමය.' },
+      { id: 'polonnaruwa', name: 'පොළොන්නරුව පුරාණ නගරය', en: 'Ancient City of Polonnaruwa', cat: 'UNESCO ලෝක උරුම', province: 'උතුරු මැද පළාත', query: 'Gal Vihara, Polonnaruwa, Sri Lanka', desc: 'ගල් විහාරය, පරාක්‍රම සමුද්‍රය සහ මධ්‍යකාලීන ශ්‍රී ලාංකේය කලා විශිෂ්ටත්වයේ මධ්‍යස්ථානය.' },
+      { id: 'dambulla', name: 'රංගිරි දඹුල්ල රජමහා විහාරය', en: 'Dambulla Cave Temple', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Dambulla Cave Temple, Sri Lanka', desc: 'පුරාණ ගල් ලෙන් බිතුසිතුවම් සහ බුද්ධ ප්‍රතිමා 150කට අධික සංඛ්‍යාවක් ඇති විශාලතම ලෙන් විහාර සංකීර්ණය.' },
+      { id: 'galle', name: 'ගාල්ල කොටුව', en: 'Galle Dutch Fort', cat: 'UNESCO ලෝක උරුම', province: 'දකුණු පළාත', query: 'Galle Fort, Sri Lanka', desc: 'යුරෝපීය හා දකුණු ආසියානු වාස්තු විද්‍යාව මුසු වූ ඓතිහාසික වරාය නගරය සහ බලකොටුව.' },
+      { id: 'mihintale', name: 'මිහින්තලේ පූජා භූමිය', en: 'Mihintale', cat: 'බෞද්ධ උරුමය', province: 'උතුරු මැද පළාත', query: 'Mihintale, Sri Lanka', desc: 'අනුබුදු මිහිඳු මාහිමියන්ගේ ආගමනය සිදු වූ, ශ්‍රී ලාංකේය බෞද්ධ ශිෂ්ටාචාරයේ ආරම්භක පූජා භූමිය.' },
+      { id: 'adamspeak', name: 'ශ්‍රී පාදස්ථානය', en: 'Adam\'s Peak / Sri Pada', cat: 'සහජීවන & උරුමය', province: 'සබරගමුව පළාත', query: 'Sri Pada, Adam\'s Peak, Sri Lanka', desc: 'සියලු ආගමික හා ජන කොටස් ගෞරවයෙන් වන්දනා කරන, ස්වාභාවික සෞන්දර්යයෙන් අනූන පූජනීය කඳු මුදුන.' },
+      { id: 'nallur', name: 'නල්ලූර් කෝවිල — යාපනය', en: 'Nallur Kandaswamy Kovil', cat: 'සහජීවන & උරුමය', province: 'උතුරු පළාත', query: 'Nallur Kandaswamy Kovil, Jaffna, Sri Lanka', desc: 'උතුරු පළාතේ සංස්කෘතික හා ආගමික උරුමය විදහා දක්වන සුවිශේෂී කෝවිල් නිර්මාණය.' },
+      { id: 'aluvihara', name: 'අලුවිහාර රජමහා විහාරය', en: 'Aluvihara Rock Temple', cat: 'බෞද්ධ උරුමය', province: 'මධ්‍යම පළාත', query: 'Aluvihare Rock Temple, Matale, Sri Lanka', desc: 'බුදු දහම පළමු වරට පුස්කොළපොත්වල ලේඛනගත කළ සිව්වන ධර්ම සංගායනාව පැවති ඓතිහාසික ස්ථානය.' },
+      { id: 'koneswaram', name: 'කෝනේශ්වරම් — ත්‍රිකුණාමලය', en: 'Koneswaram Temple', cat: 'සහජීවන & උරුමය', province: 'නැගෙනහිර පළාත', query: 'Koneswaram Temple, Trincomalee, Sri Lanka', desc: 'ත්‍රිකුණාමල වෙරළ තීරයේ ස්වාමි රොක් මුදුනේ පිහිටි ඓතිහාසික හා සංස්කෘතික ස්ථානය.' },
+      { id: 'ella', name: 'ඇල්ල — නයි ආරුක්කු පාලම', en: 'Nine Arch Bridge, Ella', cat: 'සංචාරක ස්ථාන', province: 'ඌව පළාත', query: 'Nine Arch Bridge, Ella, Sri Lanka', desc: 'කඳුකර සුන්දරත්වය සහ ඓතිහාසික දුම්රිය ඉංජිනේරු නිර්මාණයක් එක් කළ ජනප්‍රිය සංචාරක ආකර්ෂණය.' }
+    ];
+
+    let activeCat = 'සියල්ල';
+    let selected = PLACES[0];
+    let mapMode = 'm'; // m = standard map, k = satellite
+
+    function renderFilters() {
+      const cats = ['සියල්ල', ...new Set(PLACES.map(p => p.cat))];
+      const box = document.getElementById('hmFilters');
+      box.innerHTML = cats.map(c => `<button class="pill-btn ${c === activeCat ? 'gold' : ''}" data-c="${c}">${c}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.c;
+        renderFilters();
+        renderList();
+      }));
+    }
+
+    function selectPlace(p) {
+      selected = p;
+      document.getElementById('vTitle').textContent = p.name;
+      document.getElementById('vDesc').textContent = p.desc;
+      document.getElementById('vBadges').innerHTML = `
+        <span class="badge gold">${p.cat}</span>
+        <span class="badge violet">${p.province}</span>
+        <span class="badge">${p.en}</span>
+      `;
+      document.getElementById('vDirections').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}`;
+      document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(p.query)}&t=${mapMode}&z=13&ie=UTF8&iwloc=&output=embed`;
+      document.querySelectorAll('.place-card').forEach(c => c.classList.toggle('active', c.dataset.id === p.id));
+    }
+
+    function renderList() {
+      const q = (document.getElementById('hmSearch').value || '').trim().toLowerCase();
+      const list = PLACES.filter(p => (activeCat === 'සියල්ල' || p.cat === activeCat) && (p.name + ' ' + p.en + ' ' + p.province + ' ' + p.desc).toLowerCase().includes(q));
+      const box = document.getElementById('placeList');
+      box.innerHTML = list.map(p => `
+        <article class="place-card ${p.id === selected.id ? 'active' : ''}" data-id="${p.id}">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge gold">${p.cat}</span>
+            <span style="font-size:11px;color:var(--soft);">${p.province}</span>
+          </div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+        </article>`).join('') || '<div class="glass" style="padding:18px;border-radius:18px;color:var(--muted);">ගැළපෙන ස්ථාන හමු නොවීය.</div>';
+      box.querySelectorAll('.place-card').forEach(el => el.addEventListener('click', () => {
+        const p = PLACES.find(x => x.id === el.dataset.id);
+        if (p) selectPlace(p);
+      }));
+    }
+
+    document.getElementById('hmSearch').addEventListener('input', renderList);
+    document.getElementById('vSatellite').addEventListener('click', () => {
+      mapMode = mapMode === 'm' ? 'k' : 'm';
+      selectPlace(selected);
+      awToast(mapMode === 'k' ? 'Google Maps Satellite View' : 'Google Maps Standard View');
+    });
+
+    renderFilters();
+    renderList();
+    selectPlace(selected);
+  </script>
+</body>
+</html>

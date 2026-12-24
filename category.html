@@ -1,150 +1,208 @@
 <!DOCTYPE html>
-<html lang="si" class="dark">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>අවධිය — ලේඛනාගාරය</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>ලිපි එකතුව | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
   <style>
-    :root {
-      --lg-blur: 28px;
-      --lg-sat: 195%;
-      --lg-bg: rgba(20, 20, 26, 0.48);
-      --lg-bg-strong: rgba(14, 14, 19, 0.66);
-      --lg-border: rgba(255, 255, 255, 0.18);
-      --lg-spec: rgba(255, 245, 214, 0.34);
-    }
-    body.frosted {
-      --lg-blur: 36px;
-      --lg-bg: rgba(18, 18, 24, 0.80);
-      --lg-bg-strong: rgba(14, 14, 19, 0.90);
-    }
-    html, body {
-      background: #050507;
-      color: #f5f5f7;
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Sinhala', sans-serif;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 60% 45% at 20% 8%, rgba(245, 183, 49, 0.16), transparent 65%),
-        radial-gradient(ellipse 55% 42% at 85% 22%, rgba(226, 84, 32, 0.13), transparent 60%),
-        radial-gradient(ellipse 55% 45% at 50% 92%, rgba(245, 183, 49, 0.10), transparent 65%);
-      z-index: 0;
-    }
-    .liquid-glass {
-      position: relative;
-      background: var(--lg-bg);
-      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
-      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
-      border: 1px solid var(--lg-border);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 var(--lg-spec),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
-    }
-    .liquid-dock {
-      background: var(--lg-bg-strong);
-      backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
-      -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .liquid-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: rgba(255, 214, 112, 0.48);
-      box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.62),
-        0 0 0 1px rgba(245, 183, 49, 0.14),
-        inset 0 1px 0 rgba(255, 240, 195, 0.46);
-    }
-    .liquid-btn {
-      background: linear-gradient(135deg, rgba(255, 224, 130, 0.92), rgba(245, 183, 49, 0.92), rgba(226, 84, 32, 0.90));
-      color: #090705;
-      box-shadow: 0 12px 30px rgba(245, 183, 49, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-    .liquid-btn:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 16px 36px rgba(245, 183, 49, 0.42); }
-    .gold-text {
-      background: linear-gradient(110deg, #fff0b8 0%, #f5b731 48%, #ff7638 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-</style>
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .tab-row { display: flex; gap: 8px; margin: 18px 0; flex-wrap: wrap; align-items: center; }
+    .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .art-card { cursor: pointer; display: flex; flex-direction: column; overflow: hidden; }
+    .art-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .art-card:hover img { transform: scale(1.06); }
+    .art-body { padding: 18px; }
+    .art-body h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.4; }
+    .art-body p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+    .rm-item { padding: 13px 15px; border-radius: 16px; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; }
+    .rm-num { color: var(--gold-bright); font-weight: 800; font-size: 12px; min-width: 28px; }
+    .reader-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 20px; margin-bottom: 16px; }
+    .reader-body { font-size: 15px; line-height: 1.88; color: rgba(245,245,247,0.9); white-space: pre-wrap; }
+  </style>
 </head>
-<body class="min-h-screen pb-20">
-  <header class="sticky top-3 z-40 px-4">
-    <div class="max-w-5xl mx-auto liquid-dock rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
-      <a href="index.html" class="text-xs sm:text-sm font-bold gold-text">← අවධිය මුල් පිටුව</a>
-      <span id="catBadge" class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] text-amber-200 font-semibold"></span>
+<body>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> KNOWLEDGE ARCHIVE</div>
+        <h1 id="catTitle" style="margin:0;font-size:clamp(24px,3.6vw,34px);">ලිපි එකතුව</h1>
+      </div>
+      <input class="search-input" id="filterInput" placeholder="මේ ප්‍රවර්ගය තුළ සොයන්න..." style="max-width:290px;padding:10px 14px;font-size:13px;" />
     </div>
-  </header>
 
-  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-8 space-y-6">
-    <div id="contentArea">Loading...</div>
+    <div class="cat-pills" id="catPills"></div>
+
+    <div class="tab-row">
+      <button class="pill-btn gold" id="tabPublished">📖 ප්‍රකාශිත සම්පූර්ණ ලිපි</button>
+      <button class="pill-btn" id="tabRoadmap">📋 මාතෘකා 100 Roadmap</button>
+    </div>
+
+    <section id="contentArea"></section>
   </main>
 
+  <div class="modal-bg" id="readerModal">
+    <div class="modal-card" style="max-width:780px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <h2 id="rTitle" style="margin:0;font-size:22px;line-height:1.35;"></h2>
+        <button class="pill-btn" id="rClose">✕</button>
+      </div>
+      <div id="rMeta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+      <img id="rImg" class="reader-img" src="" alt="" style="display:none;" />
+      <div id="rBody" class="reader-body"></div>
+      <div style="margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.14);">
+        <h4 style="margin:0 0 10px;">💬 මේ ලිපිය ගැන ඔබේ අදහස</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <input class="search-input" id="artCommentInput" placeholder="Comment එකක් ලියන්න..." style="flex:1;min-width:200px;padding:10px 12px;font-size:13px;" />
+          <button class="pill-btn primary" id="artCommentBtn">යවන්න</button>
+        </div>
+        <div id="artCommentsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
   <script>
+    const CATS = [
+      { key: 'buddhism', si: 'බුද්ධ ශාසනය', img: 'assets/temple.jpg' },
+      { key: 'history', si: 'ඉතිහාසය', img: 'assets/sigiriya.jpg' },
+      { key: 'war', si: 'යුද ඉතිහාසය', img: 'assets/ola-manuscript.jpg' },
+      { key: 'heroes', si: 'ජාතික වීරයෝ', img: 'assets/kandyan-lamp.jpg' },
+      { key: 'heritage', si: 'සංස්කෘතික උරුමය', img: 'assets/ruwanwelisaya.jpg' },
+      { key: 'coexistence', si: 'සහජීවනය', img: 'assets/colombo.jpg' },
+      { key: 'politics', si: 'දේශපාලනය & ආර්ථිකය', img: 'assets/parliament.jpg' }
+    ];
+
     const params = new URLSearchParams(location.search);
-    const cat = params.get('cat') || 'buddhism';
-    const artId = params.get('article');
-    const area = document.getElementById('contentArea');
+    let currentCat = params.get('cat') || 'buddhism';
+    if (!CATS.some(c => c.key === currentCat)) currentCat = 'buddhism';
+    let currentTab = params.get('tab') === 'roadmap' ? 'roadmap' : 'published';
+    let articles = [];
+    let roadmapTitles = [];
 
-    fetch(`data/${cat}.json`).then(r => r.json()).then(data => {
-      document.title = `අවධිය — ${data.title_si}`;
-      document.getElementById('catBadge').textContent = `${data.title_si} (${data.articles.length})`;
+    function renderPills() {
+      document.getElementById('catPills').innerHTML = CATS.map(c =>
+        `<a class="pill-btn ${c.key === currentCat ? 'gold' : ''}" href="category.html?cat=${c.key}">${c.si}</a>`
+      ).join('');
+      const meta = CATS.find(c => c.key === currentCat);
+      document.getElementById('catTitle').textContent = meta ? meta.si : 'ලිපි එකතුව';
+    }
 
-      if (artId) {
-        const a = data.articles.find(x => x.id === artId);
-        if (!a) { area.innerHTML = '<p>Article not found.</p>'; return; }
-        area.innerHTML = `
-          <a href="category.html?cat=${cat}" class="inline-flex items-center gap-1.5 mb-4 px-4 py-1.5 rounded-full liquid-glass text-xs font-semibold text-amber-200 hover:border-amber-300/50">← ${data.title_si} ලැයිස්තුවට ආපසු</a>
-          <article class="liquid-glass rounded-[32px] overflow-hidden">
-            <img src="${a.image}" alt="${a.title_si}" class="w-full h-64 sm:h-96 object-cover" />
-            <div class="p-6 sm:p-10 space-y-5">
-              <div class="flex flex-wrap items-center gap-2 text-xs text-amber-200 font-semibold">
-                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">${a.era}</span>
-                <span class="px-3 py-1 rounded-full bg-black/35 border border-white/15 text-zinc-200">${a.readMin} min read</span>
-              </div>
-              <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug">${a.title_si}</h1>
-              <p class="text-sm text-amber-200/85 leading-relaxed">${a.summary_si}</p>
-              <div class="space-y-4 text-sm sm:text-[15.5px] leading-[1.95] text-zinc-100 border-t border-white/15 pt-5">
-                ${a.paragraphs_si.map(p => `<p>${p}</p>`).join('')}
-              </div>
+    function updateTabs() {
+      document.getElementById('tabPublished').classList.toggle('gold', currentTab === 'published');
+      document.getElementById('tabRoadmap').classList.toggle('gold', currentTab === 'roadmap');
+      document.getElementById('tabPublished').textContent = `📖 ප්‍රකාශිත සම්පූර්ණ ලිපි (${articles.length})`;
+      document.getElementById('tabRoadmap').textContent = `📋 මාතෘකා 100 Roadmap (${roadmapTitles.length})`;
+    }
+
+    function openReader(art) {
+      document.getElementById('rTitle').textContent = art.title_si || art.title || '';
+      const meta = CATS.find(c => c.key === currentCat);
+      const imgEl = document.getElementById('rImg');
+      const imgSrc = art.image || (meta ? meta.img : '');
+      if (imgSrc) { imgEl.src = imgSrc; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
+      document.getElementById('rMeta').innerHTML = `
+        <span class="badge gold">${meta ? meta.si : currentCat}</span>
+        ${(art.readMin || art.read_time) ? `<span class="badge">⏱ ${art.readMin || art.read_time} මිනිත්තු</span>` : ''}
+        ${art.era ? `<span class="badge">${art.era}</span>` : ''}
+        ${art.date ? `<span class="badge">${art.date}</span>` : ''}
+      `;
+      const paras = Array.isArray(art.paragraphs_si) ? art.paragraphs_si.join('\n\n') : (art.body_si || art.content || art.summary_si || '');
+      document.getElementById('rBody').textContent = paras + (art.source_note ? '\n\n— ' + art.source_note : '');
+      window.__activeArtId = art.id || art.title_si || 'gen';
+      renderArtComments();
+      document.getElementById('readerModal').classList.add('open');
+    }
+
+    function renderArea() {
+      updateTabs();
+      const q = (document.getElementById('filterInput').value || '').trim().toLowerCase();
+      const area = document.getElementById('contentArea');
+      const catMeta = CATS.find(c => c.key === currentCat);
+
+      if (currentTab === 'published') {
+        const list = articles.filter(a => ((a.title_si || a.title || '') + ' ' + (a.summary_si || '')).toLowerCase().includes(q));
+        if (!list.length) {
+          area.innerHTML = `<div class="glass" style="padding:24px;border-radius:24px;color:var(--muted);">ගැළපෙන ප්‍රකාශිත ලිපි හමු නොවීය. "මාතෘකා 100 Roadmap" tab එකෙන් සැලසුම් කළ මාතෘකා 100 බලන්න.</div>`;
+          return;
+        }
+        area.innerHTML = `<div class="art-grid">${list.map((a, idx) => `
+          <article class="glass card art-card reveal in-view" data-idx="${idx}">
+            <img src="${a.image || (catMeta ? catMeta.img : 'assets/sigiriya.jpg')}" alt="${a.title_si || ''}" />
+            <div class="art-body">
+              <span class="badge gold">${catMeta ? catMeta.si : currentCat}</span>
+              <h3>${a.title_si || a.title || ''}</h3>
+              <p>${a.summary_si || a.summary || ''}</p>
             </div>
-          </article>`;
+          </article>`).join('')}</div>`;
+        area.querySelectorAll('.art-card').forEach(el => {
+          el.addEventListener('click', () => openReader(list[Number(el.dataset.idx)]));
+        });
       } else {
-        area.innerHTML = `
-          <div class="mb-6">
-            <h1 class="text-3xl sm:text-4xl font-extrabold">${data.title_si}</h1>
-            <p class="text-sm text-zinc-300 mt-1">${data.title_en} — ලිපි ${data.articles.length}</p>
-          </div>
-          <div class="grid sm:grid-cols-2 gap-5">
-            ${data.articles.map(a => `
-              <a href="category.html?cat=${cat}&article=${a.id}" class="liquid-glass liquid-card rounded-[28px] overflow-hidden block group">
-                <div class="relative h-48 overflow-hidden">
-                  <img src="${a.image}" alt="${a.title_si}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-                  <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-xl border border-white/20 text-[10px] text-amber-200 font-semibold">${a.era}</span>
-                </div>
-                <div class="p-5 space-y-2">
-                  <h2 class="text-base font-bold leading-snug group-hover:text-amber-200 transition">${a.title_si}</h2>
-                  <p class="text-xs text-zinc-300/90 line-clamp-2">${a.summary_si}</p>
-                </div>
-              </a>`).join('')}
-          </div>`;
+        const list = roadmapTitles.map((t, i) => ({ t, i: i + 1 })).filter(x => x.t.toLowerCase().includes(q));
+        area.innerHTML = `<div class="roadmap-grid">${list.map(x => `
+          <div class="glass rm-item reveal in-view">
+            <span class="rm-num">#${String(x.i).padStart(3, '0')}</span>
+            <span>${x.t}</span>
+          </div>`).join('')}</div>`;
       }
+    }
+
+    async function loadData() {
+      renderPills();
+      try {
+        const r = await fetch(`data/${currentCat}.json`);
+        const raw = r.ok ? await r.json() : {};
+        articles = Array.isArray(raw) ? raw : (raw.articles || []);
+      } catch (_) { articles = []; }
+      try {
+        const rr = await fetch('data/roadmap.json');
+        const all = rr.ok ? await rr.json() : {};
+        roadmapTitles = all[currentCat] || [];
+      } catch (_) { roadmapTitles = []; }
+      renderArea();
+      const targetId = params.get('id');
+      if (targetId) {
+        const found = articles.find(a => a.id === targetId);
+        if (found) openReader(found);
+      }
+    }
+
+    document.getElementById('tabPublished').addEventListener('click', () => { currentTab = 'published'; renderArea(); });
+    document.getElementById('tabRoadmap').addEventListener('click', () => { currentTab = 'roadmap'; renderArea(); });
+    document.getElementById('filterInput').addEventListener('input', renderArea);
+    const rm = document.getElementById('readerModal');
+    document.getElementById('rClose').addEventListener('click', () => rm.classList.remove('open'));
+    rm.addEventListener('click', e => { if (e.target === rm) rm.classList.remove('open'); });
+
+    function getArtComments(id) {
+      try { const all = JSON.parse(localStorage.getItem('aw_art_comments') || '{}'); return all[id] || []; } catch (_) { return []; }
+    }
+    function renderArtComments() {
+      const box = document.getElementById('artCommentsList');
+      if (!box) return;
+      const list = getArtComments(window.__activeArtId);
+      box.innerHTML = list.length ? list.map(c => `<div class="glass" style="padding:10px 12px;border-radius:14px;font-size:13px;"><b style="color:var(--gold-bright);">${c.author}</b>: ${c.text.replace(/</g,'&lt;')}</div>`).join('') : '<div style="font-size:12px;color:var(--muted);">මුලින්ම අදහසක් එක් කරන්න!</div>';
+    }
+    const acBtn = document.getElementById('artCommentBtn');
+    if (acBtn) acBtn.addEventListener('click', () => {
+      const inp = document.getElementById('artCommentInput');
+      const txt = (inp.value || '').trim();
+      if (!txt) return;
+      let author = 'පාඨකයෙක්';
+      try { const m = JSON.parse(localStorage.getItem('aw_member') || 'null'); if (m && m.name) author = m.name; } catch (_) {}
+      let all = {};
+      try { all = JSON.parse(localStorage.getItem('aw_art_comments') || '{}'); } catch (_) {}
+      if (!all[window.__activeArtId]) all[window.__activeArtId] = [];
+      all[window.__activeArtId].unshift({ author, text: txt, ts: Date.now() });
+      localStorage.setItem('aw_art_comments', JSON.stringify(all));
+      inp.value = '';
+      renderArtComments();
+      awToast('Comment එක එකතු කළා!');
     });
+
+    loadData();
   </script>
 </body>
 </html>

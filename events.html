@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>උත්සව හා සිදුවීම් දින දර්ශනය | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .cal-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 20px; align-items: start; }
+    .cal-card { padding: 22px; border-radius: 28px; }
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-dow { font-size: 11px; color: var(--soft); font-weight: 700; padding: 6px 0; }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: all 0.22s var(--spring);
+      position: relative;
+    }
+    .cal-day:hover { background: rgba(168,85,247,0.2); border-color: rgba(192,132,252,0.5); transform: scale(1.06); }
+    .cal-day.today { border-color: var(--gold); color: var(--gold-bright); box-shadow: 0 0 18px rgba(240,190,99,0.26); }
+    .cal-day.has-ev::after {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold-bright); position: absolute; bottom: 6px;
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .ev-list { display: flex; flex-direction: column; gap: 12px; }
+    .ev-item { padding: 16px 18px; border-radius: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .ev-item h4 { margin: 2px 0; font-size: 16px; }
+    .ev-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 900px) { .cal-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> EVENTS & CULTURAL CALENDAR</div>
+        <h1 style="margin:0;font-size:clamp(24px,3.6vw,36px);" data-si="උත්සව හා ප්‍රජා දින දර්ශනය" data-en="Events & Community Calendar" data-ta="நிகழ்வுகள் & சமூக நாட்காட்டி">උත්සව හා ප්‍රජා දින දර්ශනය</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">දේශන, උරුම උත්සව, පොහොය වැඩසටහන් සහ ප්‍රජා සේවා කටයුතු එකම දින දර්ශනයක.</p>
+      </div>
+      <button class="pill-btn primary" id="addEvBtn">＋ අලුත් Event එකක් එකතු කරන්න</button>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;" id="evFilters"></div>
+
+    <div class="cal-layout">
+      <div class="glass ribbed cal-card">
+        <div class="cal-head">
+          <button class="pill-btn" id="prevM">◀</button>
+          <h3 id="monthLabel" style="margin:0;font-size:19px;"></h3>
+          <button class="pill-btn" id="nextM">▶</button>
+        </div>
+        <div class="cal-grid" id="calDow"></div>
+        <div class="cal-grid" id="calDays" style="margin-top:6px;"></div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 12px;font-size:18px;">📅 ඉදිරි සිදුවීම්</h3>
+        <div class="ev-list" id="evList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Event Modal -->
+  <div class="modal-bg" id="evModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">＋ නව ප්‍රජා සිදුවීමක් එක් කරන්න</h3>
+        <button class="pill-btn" id="evClose">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input class="search-input" id="evTitle" placeholder="සිදුවීමේ නම (උදා: කුරුණෑගල ඉතිහාස දේශනය)" />
+        <input class="search-input" id="evDate" type="date" />
+        <select class="search-input" id="evCat">
+          <option value="ප්‍රජා වැඩසටහන්">🤝 ප්‍රජා වැඩසටහන්</option>
+          <option value="බුද්ධ ශාසනය">☸️ බුද්ධ ශාසනය</option>
+          <option value="උරුමය & සංස්කෘතිය">🏛️ උරුමය & සංස්කෘතිය</option>
+          <option value="සාකච්ඡා / Online">🎙️ සාකච්ඡා / Online</option>
+        </select>
+        <input class="search-input" id="evLoc" placeholder="ස්ථානය (උදා: මහනුවර / Online Zoom)" />
+        <textarea class="search-input" id="evDesc" rows="3" placeholder="කෙටි විස්තරයක්..."></textarea>
+        <button class="pill-btn gold" id="evSaveBtn" style="justify-content:center;padding:12px;">✅ දින දර්ශනයට එකතු කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/supa.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const EV_STORE = 'aw_events_v1';
+    const SEED_EV = [
+      { id: 1, title: 'අවධිය ඩිජිටල් උරුම සංවාදය — Online', date: '2026-12-28', cat: 'සාකච්ඡා / Online', loc: 'YouTube Live & Zoom', desc: 'මාතෘකා 700 සැලැස්ම සහ ඉදිරි ලිපි මාලාව ගැන විවෘත සාකච්ඡාව.' },
+      { id: 2, title: 'නව වසරේ සාමය හා සහජීවන දේශනය', date: '2027-01-03', cat: 'ප්‍රජා වැඩසටහන්', loc: 'කොළඹ / Live Stream', desc: 'සියලු ප්‍රජාවන් අතර අන්‍යෝන්‍ය ගෞරවය වර්ධනය කිරීමේ සංවාදය.' },
+      { id: 3, title: 'මිහින්තලේ හා අලුවිහාර ත්‍රිපිටක උරුමය', date: '2027-01-12', cat: 'බුද්ධ ශාසනය', loc: 'මාතලේ / YouTube', desc: 'බුදුදහමේ දාර්ශනික ගැඹුර සහ පුස්කොළපොත් ලේඛන ඉතිහාසය.' },
+      { id: 4, title: 'අනුරාධපුර වාරි ශිෂ්ටාචාර ගවේෂණය', date: '2027-01-24', cat: 'උරුමය & සංස්කෘතිය', loc: 'අනුරාධපුර', desc: 'පුරාණ වැව් තාක්ෂණය සහ පාරිසරික කළමනාකරණය පිළිබඳ ක්ෂේත්‍ර දේශනය.' }
+    ];
+    function getEvents() {
+      try { const x = JSON.parse(localStorage.getItem(EV_STORE) || 'null'); return Array.isArray(x) && x.length ? x : SEED_EV; } catch (_) { return SEED_EV; }
+    }
+    function saveEvents(a) { localStorage.setItem(EV_STORE, JSON.stringify(a)); }
+
+    const MONTHS_SI = ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'];
+    const DOW = ['ඉරි', 'සඳු', 'අඟ', 'බදා', 'බ්‍රහ', 'සිකු', 'සෙන'];
+    document.getElementById('calDow').innerHTML = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+    let viewDate = new Date(2026, 11, 1);
+    let activeCat = 'සියල්ල';
+
+    function renderFilters() {
+      const cats = ['සියල්ල', ...new Set(getEvents().map(e => e.cat))];
+      const box = document.getElementById('evFilters');
+      box.innerHTML = cats.map(c => `<button class="pill-btn ${c === activeCat ? 'gold' : ''}" data-c="${c}">${c}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.c; renderFilters(); renderCal(); renderList(); }));
+    }
+
+    function gcalLink(ev) {
+      const d = ev.date.replace(/-/g, '');
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${d}/${d}&details=${encodeURIComponent(ev.desc)}&location=${encodeURIComponent(ev.loc)}`;
+    }
+
+    function renderCal() {
+      const y = viewDate.getFullYear(), m = viewDate.getMonth();
+      document.getElementById('monthLabel').textContent = `${MONTHS_SI[m]} ${y}`;
+      const first = new Date(y, m, 1).getDay();
+      const total = new Date(y, m + 1, 0).getDate();
+      const evs = getEvents().filter(e => activeCat === 'සියල්ල' || e.cat === activeCat);
+      const evDates = new Set(evs.map(e => e.date));
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let html = '';
+      for (let i = 0; i < first; i++) html += '<div></div>';
+      for (let d = 1; d <= total; d++) {
+        const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        html += `<div class="cal-day ${ds === todayStr ? 'today' : ''} ${evDates.has(ds) ? 'has-ev' : ''}" data-d="${ds}">${d}</div>`;
+      }
+      document.getElementById('calDays').innerHTML = html;
+      document.querySelectorAll('.cal-day').forEach(el => el.addEventListener('click', () => {
+        const hit = evs.filter(e => e.date === el.dataset.d);
+        if (hit.length) awToast(`📅 ${el.dataset.d}: ${hit[0].title}`);
+      }));
+    }
+
+    function renderList() {
+      const list = getEvents().filter(e => activeCat === 'සියල්ල' || e.cat === activeCat).sort((a,b) => a.date.localeCompare(b.date));
+      document.getElementById('evList').innerHTML = list.map(ev => `
+        <div class="glass card ev-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge gold">${ev.cat}</span>
+            <span style="font-size:12px;color:var(--violet-soft);font-weight:700;">${ev.date}</span>
+          </div>
+          <h4>${ev.title}</h4>
+          <p>${ev.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:12px;color:var(--soft);">📍 ${ev.loc}</span>
+            <a class="pill-btn" href="${gcalLink(ev)}" target="_blank" style="padding:5px 10px;font-size:11px;">+ Google Calendar</a>
+          </div>
+        </div>`).join('');
+    }
+
+    document.getElementById('prevM').addEventListener('click', () => { viewDate.setMonth(viewDate.getMonth() - 1); renderCal(); });
+    document.getElementById('nextM').addEventListener('click', () => { viewDate.setMonth(viewDate.getMonth() + 1); renderCal(); });
+
+    const em = document.getElementById('evModal');
+    document.getElementById('addEvBtn').addEventListener('click', () => {
+      document.getElementById('evDate').value = new Date().toISOString().slice(0, 10);
+      em.classList.add('open');
+    });
+    document.getElementById('evClose').addEventListener('click', () => em.classList.remove('open'));
+    em.addEventListener('click', e => { if (e.target === em) em.classList.remove('open'); });
+    document.getElementById('evSaveBtn').addEventListener('click', () => {
+      const title = (document.getElementById('evTitle').value || '').trim();
+      const date = document.getElementById('evDate').value;
+      if (!title || !date) { awToast('සිදුවීමේ නම සහ දිනය ඇතුළත් කරන්න'); return; }
+      const arr = getEvents();
+      arr.push({
+        id: Date.now(), title, date,
+        cat: document.getElementById('evCat').value,
+        loc: (document.getElementById('evLoc').value || '').trim() || 'ශ්‍රී ලංකාව',
+        desc: (document.getElementById('evDesc').value || '').trim()
+      });
+      saveEvents(arr);
+      if (window.awDB) {
+        window.awDB.addEvent(title, date, document.getElementById('evCat').value, (document.getElementById('evLoc').value||'').trim()||'ශ්‍රී ලංකාව', (document.getElementById('evDesc').value||'').trim()).catch(()=>{});
+      }
+      em.classList.remove('open');
+      renderFilters(); renderCal(); renderList();
+      awToast('Event එක දින දර්ශනයට එකතු කළා!');
+    });
+
+    renderFilters(); renderCal(); renderList();
+    async function syncLiveEvents() {
+      if (!window.awDB) return;
+      try {
+        const rows = await window.awDB.getEvents();
+        if (Array.isArray(rows) && rows.length) {
+          const mapped = rows.map(r => ({ id: r.id, title: r.title, date: r.event_date, cat: r.category, loc: r.location, desc: r.description }));
+          saveEvents(mapped);
+          renderFilters(); renderCal(); renderList();
+        }
+      } catch (_) {}
+    }
+    syncLiveEvents();
+  </script>
+</body>
+</html>
