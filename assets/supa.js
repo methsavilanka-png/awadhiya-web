@@ -1,4 +1,4 @@
-/* awadhiya.online — Live Supabase REST Client (Public Publishable Key) */
+/* awadhiya.online — Live Supabase REST + Real Email OTP Auth Client */
 (function () {
   const SUPA_URL = 'https://uwdfroigkydasuixhykb.supabase.co';
   const SUPA_KEY = 'sb_publishable_ghMYsu88xdT2DcUus--CNw_A3VPpGjF';
@@ -20,8 +20,35 @@
     return txt ? JSON.parse(txt) : [];
   }
 
+  async function authReq(path, body) {
+    const res = await fetch(SUPA_URL + '/auth/v1/' + path, {
+      method: 'POST',
+      headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.msg || data.error_description || data.message || ('Auth Error ' + res.status));
+    return data;
+  }
+
   window.awDB = {
     online: true,
+
+    // Real Email OTP (6-Digit Code) via Supabase Auth
+    async sendEmailOtp(email, meta) {
+      return authReq('otp', {
+        email: email.trim(),
+        create_user: true,
+        data: meta || {}
+      });
+    },
+    async verifyEmailOtp(email, token) {
+      return authReq('verify', {
+        email: email.trim(),
+        token: String(token).trim(),
+        type: 'email'
+      });
+    },
 
     // Members & Auto Map Check-in
     async getMembers() {
@@ -34,7 +61,7 @@
       });
     },
 
-    // Chat Rooms
+    // Public & Private Chat Rooms
     async getMessages(room) {
       return req('messages?room=eq.' + encodeURIComponent(room) + '&select=*&order=created_at.asc&limit=200');
     },

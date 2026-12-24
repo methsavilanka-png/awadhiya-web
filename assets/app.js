@@ -1,4 +1,4 @@
-/* awadhiya.online — Flagship Navigation, Light/Dark Theme, Trilingual, Popup Calendar, WhatsApp & Registration */
+/* awadhiya.online — Flagship Navigation, Light/Dark Theme, Full-Site Trilingual, Real Email OTP Auth, Popup Calendar & WhatsApp */
 (function () {
   if (!document.querySelector('script[src*="supa.js"]')) {
     const s = document.createElement('script'); s.src = 'assets/supa.js'; document.head.appendChild(s);
@@ -24,7 +24,7 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(window.__awToastT);
-    window.__awToastT = setTimeout(() => t.classList.remove('show'), 2800);
+    window.__awToastT = setTimeout(() => t.classList.remove('show'), 3200);
   };
 
   function getTheme() { return localStorage.getItem('aw_theme') || 'dark'; }
@@ -36,14 +36,78 @@
     });
   }
 
+  // ===== FULL-SITE TRILINGUAL TRANSLATION (සිංහල / English / தமிழ்) =====
+  function setGoogTransCookie(val) {
+    const host = location.hostname;
+    if (!val) {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      if (host && host.includes('.')) {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host + ';';
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + host + ';';
+      }
+      return;
+    }
+    document.cookie = 'googtrans=' + val + '; path=/;';
+    if (host && host.includes('.')) {
+      document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host + ';';
+    }
+  }
+
+  window.awGoogleTranslateInit = function () {
+    if (window.google && window.google.translate) {
+      new window.google.translate.TranslateElement({
+        pageLanguage: 'si',
+        includedLanguages: 'si,en,ta',
+        autoDisplay: false
+      }, 'aw_gt_el');
+    }
+  };
+
+  function ensureGoogleTranslateLoaded() {
+    if (!document.getElementById('aw_gt_el')) {
+      const d = document.createElement('div');
+      d.id = 'aw_gt_el';
+      d.style.display = 'none';
+      document.body.appendChild(d);
+    }
+    if (!document.getElementById('aw_gt_script')) {
+      const sc = document.createElement('script');
+      sc.id = 'aw_gt_script';
+      sc.src = 'https://translate.google.com/translate_a/element.js?cb=awGoogleTranslateInit';
+      sc.async = true;
+      document.head.appendChild(sc);
+    }
+  }
+
   function getLang() { return localStorage.getItem('aw_lang') || 'si'; }
-  function applyLang(l) {
+
+  function applyLang(l, userTriggered) {
+    const prev = getLang();
     localStorage.setItem('aw_lang', l);
     document.querySelectorAll('[data-si]').forEach(el => {
       const val = el.getAttribute('data-' + l) || el.getAttribute('data-si');
       if (val) el.textContent = val;
     });
     document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+
+    if (l === 'en' || l === 'ta') {
+      setGoogTransCookie('/si/' + l);
+      ensureGoogleTranslateLoaded();
+      if (userTriggered) {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = l;
+          combo.dispatchEvent(new Event('change'));
+        } else {
+          setTimeout(() => location.reload(), 180);
+        }
+      }
+    } else {
+      setGoogTransCookie('');
+      if (userTriggered && prev !== 'si') {
+        location.reload();
+      }
+    }
   }
 
   function getUser() {
@@ -53,26 +117,26 @@
     const u = getUser();
     document.querySelectorAll('.auth-open-btn').forEach(btn => {
       if (u && u.name) {
-        btn.innerHTML = `👤 ${u.name}`;
+        btn.innerHTML = `${u.verified ? '✅' : '👤'} ${u.name}`;
         btn.classList.remove('primary');
         btn.classList.add('gold');
       } else {
-        btn.innerHTML = `✨ <span data-si="ලියාපදිංචි වන්න" data-en="Register Free" data-ta="இணையுங்கள்">ලියාපදිංචි වන්න</span>`;
+        btn.innerHTML = `✨ <span data-si="ලියාපදිංචි වන්න" data-en="Sign Up / Login" data-ta="பதிவு / உள்நுழைவு">ලියාපදිංචි වන්න</span>`;
         btn.classList.add('primary');
         btn.classList.remove('gold');
       }
     });
-    applyLang(getLang());
+    applyLang(getLang(), false);
   }
 
   function isActive(file) { return PAGE === file || (PAGE === '' && file === 'index.html'); }
 
   function mountHeaderAndFooter() {
-    // Aurora backdrop
+    // Hi-Tech Aurora + 3 Liquid Gradient Orbs
     if (!document.querySelector('.aurora')) {
       const a = document.createElement('div');
       a.className = 'aurora';
-      a.innerHTML = '<div class="orb orb-1"></div><div class="orb orb-2"></div>';
+      a.innerHTML = '<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>';
       document.body.prepend(a);
     }
 
@@ -84,17 +148,17 @@
     header.innerHTML = `
       <div class="utility-bar">
         <div class="utility-left">
-          <span><span class="pulse-dot"></span> <b>awadhiya.online</b> — ශ්‍රී ලංකා උරුමය, දර්ශනය හා සහජීවනය</span>
+          <span><span class="pulse-dot"></span> <b class="notranslate">awadhiya.online</b> — ශ්‍රී ලංකා උරුමය, දර්ශනය හා සහජීවනය</span>
           <span id="slClock" style="opacity:0.85;"></span>
         </div>
         <div class="utility-right">
           <a href="${waShareSite}" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:700;">📲 WhatsApp Share</a>
-          <div class="lang-group">
+          <div class="lang-group notranslate" title="Full-Site Language Switch">
             <button class="lang-opt" data-lang="si">සිංහල</button>
             <button class="lang-opt" data-lang="en">EN</button>
             <button class="lang-opt" data-lang="ta">தமிழ்</button>
           </div>
-          <button class="pill-btn theme-toggle-btn" style="padding:4px 11px;font-size:11.5px;">☀️ Light</button>
+          <button class="pill-btn theme-toggle-btn notranslate" style="padding:4px 11px;font-size:11.5px;">☀️ Light</button>
         </div>
       </div>
 
@@ -103,7 +167,7 @@
           <img src="assets/logo.jpg" alt="අවධිය ලෝගෝව" />
           <div>
             <span class="brand-name">අවධිය</span>
-            <span class="brand-sub">AWADHIYA.ONLINE</span>
+            <span class="brand-sub notranslate">AWADHIYA.ONLINE</span>
           </div>
         </a>
 
@@ -126,7 +190,7 @@
           <div class="nav-item">
             <button class="nav-link ${(isActive('map.html') || isActive('heritage-map.html') || isActive('economy.html')) ? 'active' : ''}" data-si="සිතියම් & දත්ත ▾" data-en="Maps & Data ▾" data-ta="வரைபடங்கள் ▾">සිතියම් & දත්ත ▾</button>
             <div class="dropdown-menu">
-              <a href="heritage-map.html"><span>🧭 Google Maps උරුම ස්ථාන</span><span class="badge gold">12</span></a>
+              <a href="heritage-map.html"><span>🧭 Google Maps පූජනීය ස්ථාන</span><span class="badge gold">30+</span></a>
               <a href="map.html"><span>🗺️ දිස්ත්‍රික් සාමාජික සිතියම</span><span class="badge violet">Live</span></a>
               <a href="economy.html"><span>📊 ආර්ථික දර්ශක (2022–2025)</span><span class="badge">ADB</span></a>
               <a href="timeline.html"><span>⏳ ඓතිහාසික කාලරේඛාව</span><span class="badge">Era</span></a>
@@ -136,7 +200,7 @@
           <div class="nav-item">
             <button class="nav-link ${(isActive('chat.html') || isActive('events.html') || isActive('quiz.html') || isActive('member-card.html')) ? 'active' : ''}" data-si="ප්‍රජාව & සේවා ▾" data-en="Community ▾" data-ta="சமூகம் ▾">ප්‍රජාව & සේවා ▾</button>
             <div class="dropdown-menu">
-              <a href="chat.html"><span>💬 ප්‍රජා සංවාද කුටි</span><span class="badge violet">5 Rooms</span></a>
+              <a href="chat.html"><span>💬 පොදු & 🔒 Private Chat</span><span class="badge violet">Live</span></a>
               <a href="events.html"><span>📅 උත්සව දින දර්ශනය</span><span class="badge gold">Live</span></a>
               <a href="member-card.html"><span>🪪 Digital සාමාජික කාඩ්පත</span><span class="badge">PNG</span></a>
               <a href="quiz.html"><span>🏆 ඉතිහාස ප්‍රශ්නාවලිය</span><span class="badge">Quiz</span></a>
@@ -195,8 +259,8 @@
           <button class="pill-btn" id="drawerCloseBtn">✕</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="pill-btn theme-toggle-btn">☀️ Light</button>
-          <div class="lang-group">
+          <button class="pill-btn theme-toggle-btn notranslate">☀️ Light</button>
+          <div class="lang-group notranslate">
             <button class="lang-opt" data-lang="si">සිං</button>
             <button class="lang-opt" data-lang="en">EN</button>
             <button class="lang-opt" data-lang="ta">தமி</button>
@@ -205,9 +269,9 @@
         <a href="index.html">🏠 මුල් පිටුව</a>
         <a href="index.html#vision">✨ දැක්ම, මෙහෙවර & අරමුණු</a>
         <a href="category.html?cat=buddhism">📚 ලිපි ප්‍රවර්ග 7 (මාතෘකා 700)</a>
-        <a href="heritage-map.html">🧭 Google Maps උරුම ස්ථාන</a>
+        <a href="heritage-map.html">🧭 Google Maps පූජනීය ස්ථාන (30+)</a>
         <a href="map.html">🗺️ දිස්ත්‍රික් සාමාජික සිතියම (Live)</a>
-        <a href="chat.html">💬 ප්‍රජා සංවාද කුටි (5 Rooms)</a>
+        <a href="chat.html">💬 පොදු & 🔒 Private Chat</a>
         <a href="events.html">📅 උත්සව දින දර්ශනය (Live)</a>
         <a href="economy.html">📊 ආර්ථික දර්ශක (2022–2025)</a>
         <a href="media.html">🎬 YouTube & මාධ්‍ය Hub</a>
@@ -224,7 +288,7 @@
     `;
     document.body.appendChild(drawerBg);
 
-    // Grand 4-Column Portal Footer (replace simple footer if any, or append)
+    // Grand 4-Column Portal Footer
     if (!document.querySelector('.mega-footer')) {
       const oldF = document.querySelector('footer.footer');
       if (oldF) oldF.remove();
@@ -237,7 +301,7 @@
               <img src="assets/logo.jpg" alt="අවධිය" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);" />
               <div>
                 <div style="font-size:20px;font-weight:800;">අවධිය</div>
-                <div style="font-size:11px;color:var(--gold-bright);letter-spacing:1px;font-weight:700;">AWADHIYA.ONLINE</div>
+                <div class="notranslate" style="font-size:11px;color:var(--gold-bright);letter-spacing:1px;font-weight:700;">AWADHIYA.ONLINE</div>
               </div>
             </div>
             <p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin:0 0 14px;">
@@ -263,9 +327,9 @@
           <div>
             <h4>සිතියම්, ප්‍රජාව & දත්ත</h4>
             <ul>
-              <li><a href="heritage-map.html">Google Maps උරුම ස්ථාන</a></li>
+              <li><a href="heritage-map.html">Google Maps පූජනීය ස්ථාන</a></li>
               <li><a href="map.html">දිස්ත්‍රික් සාමාජික සිතියම</a></li>
-              <li><a href="chat.html">ප්‍රජා සංවාද කුටි (5)</a></li>
+              <li><a href="chat.html">පොදු & 🔒 Private Chat</a></li>
               <li><a href="events.html">උත්සව හා සිදුවීම් දින දර්ශනය</a></li>
               <li><a href="economy.html">ආර්ථික දර්ශක (2022–2025)</a></li>
               <li><a href="timeline.html">ඓතිහාසික කාලරේඛාව</a></li>
@@ -287,7 +351,7 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026–2027 awadhiya.online — සියලු හිමිකම් ඇවිරිණි.</span>
-          <span>100% Free Open Knowledge Portal • Light & Dark Mode • SI / EN / TA</span>
+          <span class="notranslate">100% Free Open Knowledge Portal • Light & Dark Mode • SI / EN / TA</span>
         </div>
       `;
       document.body.appendChild(ft);
@@ -343,22 +407,26 @@
     `;
     document.body.appendChild(sModal);
 
-    // ===== REGISTRATION / MEMBER MODAL (Auto-Sync to Live Supabase Map) =====
+    // ===== 2-STEP REAL EMAIL OTP REGISTRATION / LOGIN MODAL =====
     const aModal = document.createElement('div');
     aModal.className = 'modal-bg';
     aModal.id = 'awAuthModal';
     aModal.innerHTML = `
       <div class="modal-card" style="max-width:480px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="margin:0;">👤 අවධිය සාමාජිකත්වය (නොමිලේ)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">🔐 අවධිය Email OTP පිවිසුම</h3>
+            <div style="font-size:11.5px;color:var(--cyan);font-weight:600;">Supabase Verified 6-Digit Email Code</div>
+          </div>
           <button class="pill-btn" id="authCloseBtn">✕</button>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6;">
-          ලියාපදිංචි වුණු ගමන් ඔබේ නම සහ දිස්ත්‍රික්කය <b>ලංකාවේ සජීවී සිතියමට</b> ඉබේම එකතු වන අතර Chat Rooms, Comments සහ Digital Member Card භාවිතා කළ හැක.
-        </p>
-        <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <div id="otpStep1" style="display:flex;flex-direction:column;gap:10px;">
+          <p style="font-size:13px;color:var(--muted);margin:0 0 4px;line-height:1.6;">
+            ඔබේ Email ලිපිනයට එන <b>අංක 6 ක OTP කේතය</b> තහවුරු කර ලියාපදිංචි වන්න. ඔබ <b>සජීවී දිස්ත්‍රික් සිතියමට</b> ඉබේම එක්වන අතර Private Chat, Comments & Digital Card භාවිතා කළ හැක.
+          </p>
           <input class="search-input" id="regName" placeholder="ඔබේ නම (උදා: අවිශ්ක)" />
-          <input class="search-input" id="regPhone" placeholder="WhatsApp අංකය (විකල්ප — දැනුම්දීම් සඳහා)" />
+          <input class="search-input" id="regEmail" type="email" placeholder="ඔබේ Email ලිපිනය (උදා: name@gmail.com)" />
           <select class="search-input" id="regDistrict">
             <option>කොළඹ (Colombo)</option><option>ගම්පහ (Gampaha)</option><option>මහනුවර (Kandy)</option>
             <option>කුරුණෑගල (Kurunegala)</option><option>මාතලේ (Matale)</option><option>දඹුල්ල (Dambulla)</option>
@@ -376,11 +444,25 @@
             <option>ස්වේච්ඡා සේවකයා</option>
             <option>ශිෂ්‍යයා</option>
           </select>
+          <div id="otpStatus1" style="font-size:12.5px;color:var(--gold-bright);display:none;"></div>
           <div style="display:flex;gap:8px;margin-top:4px;">
-            <button class="pill-btn primary" id="regSaveBtn" style="flex:1;justify-content:center;padding:12px;">✅ ලියාපදිංචි වන්න (Live Map)</button>
+            <button class="pill-btn primary" id="regSendOtpBtn" style="flex:1;justify-content:center;padding:12px;">📧 OTP කේතය යවන්න (Send Code)</button>
             <button class="pill-btn" id="regLogoutBtn" style="display:none;">ඉවත් වන්න</button>
           </div>
           <a class="pill-btn wa" id="regWaJoin" target="_blank" rel="noopener" href="${waShareSite}" style="justify-content:center;">📲 WhatsApp වලින් මිතුරන්ට දන්වන්න</a>
+        </div>
+
+        <div id="otpStep2" style="display:none;flex-direction:column;gap:12px;">
+          <div style="padding:12px;border-radius:14px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.35);font-size:13px;line-height:1.6;">
+            📨 <b id="otpSentEmailLabel"></b> වෙත අංක 6 ක OTP කේතයක් යැව්වා. Inbox හෝ Spam folder එක පරීක්ෂා කර කේතය පහළින් ඇතුළත් කරන්න.
+          </div>
+          <input class="search-input notranslate" id="regOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="text-align:center;font-size:26px;letter-spacing:10px;font-weight:800;font-family:monospace;" />
+          <div id="otpStatus2" style="font-size:12.5px;color:var(--sunset);display:none;"></div>
+          <button class="pill-btn gold" id="regVerifyOtpBtn" style="justify-content:center;padding:13px;">✅ OTP තහවුරු කර පිවිසෙන්න</button>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button class="pill-btn" id="otpBackBtn" style="flex:1;justify-content:center;">← ආපසු</button>
+            <button class="pill-btn" id="otpResendBtn" style="flex:1;justify-content:center;">🔄 නැවත යවන්න</button>
+          </div>
         </div>
       </div>
     `;
@@ -393,8 +475,9 @@
       awToast(next === 'light' ? '☀️ Light Mode සක්‍රීය කළා' : '🌙 Dark Mode සක්‍රීය කළා');
     }));
     document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => {
-      applyLang(b.dataset.lang);
-      awToast(b.dataset.lang === 'en' ? 'English Activated' : b.dataset.lang === 'ta' ? 'தமிழ் செயல்படுத்தப்பட்டது' : 'සිංහල භාෂාව සක්‍රීයයි');
+      const target = b.dataset.lang;
+      awToast(target === 'en' ? '🌐 Translating full site to English...' : target === 'ta' ? '🌐 முழு தளத்தையும் தமிழுக்கு மாற்றுகிறது...' : '🌐 සිංහල භාෂාවට මාරු වෙමින්...');
+      applyLang(target, true);
     }));
 
     // Mobile drawer
@@ -459,49 +542,116 @@
     sModal.addEventListener('click', e => { if (e.target === sModal) sModal.classList.remove('open'); });
     document.getElementById('awSearchInput').addEventListener('input', e => renderSearch(e.target.value));
 
-    // Auth modal
+    // ===== 2-STEP REAL EMAIL OTP AUTH FLOW =====
     window.__pendingAuthCb = null;
+    let pendingProfile = null;
+
     window.awRequireAuth = function (cb) {
       const u = getUser();
       if (u && u.name) { if (cb) cb(u); return true; }
       window.__pendingAuthCb = cb || null;
       openAuth();
-      awToast('මෙම පහසුකම සඳහා නොමිලේ Login / Sign Up වන්න');
+      awToast('මෙම පහසුකම සඳහා Email OTP හරහා Login / Sign Up වන්න');
       return false;
     };
+
+    const showOtpStep = (step) => {
+      document.getElementById('otpStep1').style.display = step === 1 ? 'flex' : 'none';
+      document.getElementById('otpStep2').style.display = step === 2 ? 'flex' : 'none';
+    };
+
     const openAuth = () => {
       const u = getUser();
       document.getElementById('regName').value = u ? u.name : '';
-      document.getElementById('regPhone').value = u ? (u.phone || '') : '';
+      document.getElementById('regEmail').value = u ? (u.email || '') : '';
       if (u && u.district) document.getElementById('regDistrict').value = u.district;
       if (u && u.role) document.getElementById('regRole').value = u.role;
       document.getElementById('regLogoutBtn').style.display = u ? 'inline-flex' : 'none';
+      document.getElementById('otpStatus1').style.display = 'none';
+      document.getElementById('otpStatus2').style.display = 'none';
+      showOtpStep(1);
       aModal.classList.add('open');
     };
     document.querySelectorAll('.auth-open-btn').forEach(b => b.addEventListener('click', openAuth));
     document.getElementById('authCloseBtn').addEventListener('click', () => aModal.classList.remove('open'));
     aModal.addEventListener('click', e => { if (e.target === aModal) aModal.classList.remove('open'); });
-    document.getElementById('regSaveBtn').addEventListener('click', () => {
+
+    async function sendOtpNow() {
       const name = (document.getElementById('regName').value || '').trim();
+      const email = (document.getElementById('regEmail').value || '').trim();
+      const st1 = document.getElementById('otpStatus1');
       if (!name) { awToast('කරුණාකර ඔබේ නම ඇතුළත් කරන්න'); return; }
-      const u = {
+      if (!email || !email.includes('@')) { awToast('කරුණාකර නිවැරදි Email ලිපිනයක් ඇතුළත් කරන්න'); return; }
+
+      pendingProfile = {
         name: name.slice(0, 26),
-        phone: (document.getElementById('regPhone').value || '').trim(),
+        email,
         district: document.getElementById('regDistrict').value,
         role: document.getElementById('regRole').value
       };
-      localStorage.setItem('aw_member', JSON.stringify(u));
-      localStorage.setItem('aw_chat_user', u.name);
-      localStorage.setItem('aw_chat_dist', u.district.split(' ')[0]);
-      if (window.awDB && window.awDB.addMember) {
-        const distEn = (u.district.match(/\(([^)]+)\)/) || [null, u.district.split(' ')[0]])[1];
-        window.awDB.addMember(u.name, distEn, u.role).catch(() => {});
+
+      const btn = document.getElementById('regSendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ OTP යවමින් පවතී...';
+      st1.style.display = 'none';
+
+      try {
+        if (!window.awDB || !window.awDB.sendEmailOtp) throw new Error('Database client loading...');
+        await window.awDB.sendEmailOtp(email, pendingProfile);
+        document.getElementById('otpSentEmailLabel').textContent = email;
+        document.getElementById('regOtpCode').value = '';
+        showOtpStep(2);
+        setTimeout(() => document.getElementById('regOtpCode').focus(), 80);
+        awToast('📨 අංක 6 ක OTP කේතය ඔබේ Email එකට යැව්වා!');
+      } catch (err) {
+        st1.textContent = '⚠️ ' + (err.message || 'OTP යැවීමේ දෝෂයක්. මොහොතකින් නැවත උත්සාහ කරන්න.');
+        st1.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📧 OTP කේතය යවන්න (Send Code)';
       }
-      updateAuthUI();
-      aModal.classList.remove('open');
-      awToast(`ආයුබෝවන් ${u.name}! ඔබ සජීවී සිතියමටත් එකතු වුණා!`);
-      if (window.__pendingAuthCb) { const fn = window.__pendingAuthCb; window.__pendingAuthCb = null; fn(u); }
+    }
+
+    document.getElementById('regSendOtpBtn').addEventListener('click', sendOtpNow);
+    document.getElementById('otpResendBtn').addEventListener('click', sendOtpNow);
+    document.getElementById('otpBackBtn').addEventListener('click', () => showOtpStep(1));
+
+    document.getElementById('regVerifyOtpBtn').addEventListener('click', async () => {
+      const code = (document.getElementById('regOtpCode').value || '').trim();
+      const st2 = document.getElementById('otpStatus2');
+      if (code.length < 6) {
+        st2.textContent = 'කරුණාකර අංක 6 ක OTP කේතය සම්පූර්ණයෙන් ඇතුළත් කරන්න.';
+        st2.style.display = 'block';
+        return;
+      }
+      const btn = document.getElementById('regVerifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ තහවුරු කරමින්...';
+      st2.style.display = 'none';
+
+      try {
+        await window.awDB.verifyEmailOtp(pendingProfile.email, code);
+        const u = { ...pendingProfile, verified: true, joinedAt: new Date().toISOString() };
+        localStorage.setItem('aw_member', JSON.stringify(u));
+        localStorage.setItem('aw_chat_user', u.name);
+        localStorage.setItem('aw_chat_dist', u.district.split(' ')[0]);
+        if (window.awDB && window.awDB.addMember) {
+          const distEn = (u.district.match(/\(([^)]+)\)/) || [null, u.district.split(' ')[0]])[1];
+          window.awDB.addMember(u.name, distEn, u.role).catch(() => {});
+        }
+        updateAuthUI();
+        aModal.classList.remove('open');
+        awToast(`✅ ආයුබෝවන් ${u.name}! Email තහවුරු වී සජීවී සිතියමට එක්වුණා!`);
+        if (window.__pendingAuthCb) { const fn = window.__pendingAuthCb; window.__pendingAuthCb = null; fn(u); }
+      } catch (err) {
+        st2.textContent = '❌ OTP කේතය වැරදියි හෝ කල් ඉකුත් වී ඇත. (' + (err.message || 'Invalid OTP') + ')';
+        st2.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✅ OTP තහවුරු කර පිවිසෙන්න';
+      }
     });
+
     document.getElementById('regLogoutBtn').addEventListener('click', () => {
       localStorage.removeItem('aw_member'); updateAuthUI(); aModal.classList.remove('open'); awToast('ඉවත් වුණා.');
     });
@@ -512,7 +662,7 @@
     });
 
     applyTheme(getTheme());
-    applyLang(getLang());
+    applyLang(getLang(), false);
     updateAuthUI();
   }
 
@@ -520,9 +670,9 @@
   async function loadSearchIndex() {
     if (__searchIndex) { renderSearch(document.getElementById('awSearchInput').value); return; }
     const items = [
-      { title: '🧭 Google Maps උරුම ස්ථාන (12)', sub: 'පිටුව', href: 'heritage-map.html', type: 'page' },
+      { title: '🧭 Google Maps පූජනීය ස්ථාන (30+)', sub: 'පිටුව', href: 'heritage-map.html', type: 'page' },
       { title: '🗺️ දිස්ත්‍රික් සාමාජික සිතියම (Live)', sub: 'පිටුව', href: 'map.html', type: 'page' },
-      { title: '💬 ප්‍රජා සංවාද කුටි (5 Rooms)', sub: 'පිටුව', href: 'chat.html', type: 'page' },
+      { title: '💬 පොදු & 🔒 Private Chat', sub: 'පිටුව', href: 'chat.html', type: 'page' },
       { title: '📅 උත්සව දින දර්ශනය', sub: 'පිටුව', href: 'events.html', type: 'page' },
       { title: '📊 ආර්ථික දර්ශක (2022–2025)', sub: 'පිටුව', href: 'economy.html', type: 'page' },
       { title: '⏳ ඓතිහාසික කාලරේඛාව', sub: 'පිටුව', href: 'timeline.html', type: 'page' },

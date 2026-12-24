@@ -3,159 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ප්‍රජා සංවාදය | අවධිය — awadhiya.online</title>
+  <title>ප්‍රජා & පෞද්ගලික සංවාදය | අවධිය — awadhiya.online</title>
   <link rel="stylesheet" href="assets/liquid.css" />
   <style>
-    .chat-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 18px;
-      margin-top: 16px;
-    }
-    .room-panel {
-      border-radius: 30px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      height: fit-content;
-    }
+    .chat-layout { display: grid; grid-template-columns: 310px 1fr; gap: 18px; margin-top: 16px; }
+    .room-panel { border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 8px; height: fit-content; }
     .room-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 16px;
-      border: 1px solid transparent;
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.25s var(--spring);
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 14px;
+      border: 1px solid transparent; background: var(--surface-soft); color: var(--text);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13.5px; font-weight: 600; transition: all 0.22s var(--spring);
     }
-    .room-btn:hover { background: rgba(255,255,255,0.1); transform: translateX(4px); }
-    .room-btn.active {
-      background: rgba(229,184,92,0.18);
-      border-color: rgba(229,184,92,0.45);
-      color: var(--gold-bright);
+    .room-btn:hover { border-color: var(--border-strong); transform: translateX(3px); }
+    .room-btn.active { background: rgba(147,51,234,0.22); border-color: var(--violet-soft); color: var(--gold-bright); }
+    .pvt-box {
+      margin-top: 10px; padding: 14px; border-radius: 18px;
+      background: rgba(240,190,99,0.09); border: 1px solid rgba(240,190,99,0.35);
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .chat-box {
-      border-radius: 30px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      height: 70vh;
-      min-height: 460px;
-    }
-    .chat-msgs {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 8px 4px;
-    }
-    .msg {
-      padding: 12px 16px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      max-width: 86%;
-      animation: popSpring 0.28s var(--spring);
-    }
-    .msg.mine {
-      align-self: flex-end;
-      background: rgba(229,184,92,0.16);
-      border-color: rgba(229,184,92,0.38);
-    }
+    .chat-box { border-radius: 26px; padding: 18px; display: flex; flex-direction: column; height: 72vh; min-height: 480px; }
+    .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 10px 4px; }
+    .msg { padding: 12px 16px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border); max-width: 84%; }
+    .msg.mine { align-self: flex-end; background: rgba(147,51,234,0.2); border-color: var(--violet-soft); }
     .msg-head { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--gold-bright); margin-bottom: 4px; flex-wrap: wrap; }
-    .msg-text { font-size: 14px; line-height: 1.6; color: var(--text); white-space: pre-wrap; }
-    .msg-reacts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .react-btn {
-      padding: 3px 9px;
-      border-radius: var(--r-pill);
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-      transition: transform 0.2s var(--spring);
-    }
-    .react-btn:hover { transform: scale(1.12); border-color: var(--gold); color: var(--text); }
-    .composer {
-      margin-top: 12px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    @media (max-width: 860px) {
-      .chat-layout { grid-template-columns: 1fr; }
-      .chat-box { height: 60vh; }
-    }
+    .msg-text { font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+    .composer { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    @media (max-width: 900px) { .chat-layout { grid-template-columns: 1fr; } .chat-box { height: 60vh; } }
   </style>
 </head>
 <body>
   <main class="container">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <div class="kicker"><span class="pulse-dot"></span> COMMUNITY DIALOGUE</div>
-        <h1 style="margin:0;font-size:clamp(24px,3.6vw,34px);" data-si="ප්‍රජා සංවාද කුටි" data-en="Community Chat Rooms">ප්‍රජා සංවාද කුටි</h1>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">සියලු ප්‍රජාවන්ට ගරු කරමින්, කරුණු මත පදනම්ව අදහස් හුවමාරු කරගන්න.</p>
+        <div class="kicker"><span class="pulse-dot"></span> PUBLIC & PRIVATE ENCRYPTED-CODE CHAT</div>
+        <h1 style="margin:0;font-size:clamp(24px,3.6vw,36px);">ප්‍රජා & පෞද්ගලික සංවාද කුටි</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">පොදු කුටි 5හේ කතා කරන්න — නැත්නම් <b>🔒 Private Room කේතයක්</b> හදා ඔබ කැමති අයට විතරක් WhatsApp එකෙන් ආරාධනා කරන්න.</p>
       </div>
-      <button class="pill-btn" id="chatSyncBtn">☁️ Free Global Chat Setup</button>
+      <span class="badge gold"><span class="pulse-dot"></span> LIVE SUPABASE CHAT</span>
     </div>
 
     <div class="chat-layout">
       <aside class="glass room-panel">
-        <div style="font-size:12px;color:var(--muted);padding:0 6px 4px;">සංවාද කුටි (5)</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">🌐 පොදු සංවාද කුටි (5)</div>
         <div id="roomList" style="display:flex;flex-direction:column;gap:6px;"></div>
-        <div style="margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:12px;font-weight:700;">ඔබේ පැතිකඩ</div>
-          <input class="search-input" id="userName" placeholder="නම (උදා: අවිශ්ක)" style="padding:8px 10px;font-size:13px;" />
-          <input class="search-input" id="userDistrict" placeholder="දිස්ත්‍රික්කය (උදා: කුරුණෑගල)" style="padding:8px 10px;font-size:13px;" />
+
+        <!-- Private Chat Room Creator & Joiner -->
+        <div class="pvt-box">
+          <div style="font-weight:800;font-size:13.5px;color:var(--gold-bright);">🔒 පෞද්ගලික සංවාදය (Private Chat)</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">කේතය දන්න අයට විතරක් පේන රහස් කුටියක් හදන්න හෝ join වෙන්න.</div>
+          <button class="pill-btn gold" id="createPvtBtn" style="justify-content:center;">🔑 නව Private කුටියක් හදන්න</button>
+          <div style="display:flex;gap:6px;">
+            <input class="search-input" id="joinPvtInput" placeholder="කේතය (උදා: PVT-4829)" style="padding:8px 10px;font-size:12.5px;" />
+            <button class="pill-btn primary" id="joinPvtBtn" style="padding:8px 12px;font-size:12px;">Join</button>
+          </div>
+          <div id="pvtShareBox" style="display:none;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border);">
+            <div style="font-size:12px;">සක්‍රීය Private කේතය: <b id="activePvtCode" style="color:var(--gold-bright);"></b></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="pill-btn" id="copyPvtBtn" style="padding:5px 10px;font-size:11px;">📋 Copy Link</button>
+              <a class="pill-btn wa" id="waPvtBtn" target="_blank" rel="noopener" style="padding:5px 10px;font-size:11px;">📲 WhatsApp Invite</a>
+            </div>
+          </div>
         </div>
       </aside>
 
       <section class="glass chat-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap;">
           <div>
-            <div id="roomTitle" style="font-weight:700;font-size:17px;">පොදු කතාබහ</div>
+            <div id="roomTitle" style="font-weight:800;font-size:18px;">🌐 පොදු කතාබහ</div>
             <div id="roomSub" style="font-size:12px;color:var(--muted);">සාමකාමී හා විවෘත සංවාදය</div>
           </div>
-          <span class="badge gold"><span class="pulse-dot"></span> LIVE DB</span>
+          <span class="badge violet" id="roomTypeBadge">Public Room</span>
         </div>
 
         <div class="chat-msgs" id="chatMsgs"></div>
 
         <div class="composer">
-          <input class="search-input" id="msgInput" placeholder="ඔබේ අදහස ලියන්න... (Enter ඔබන්න)" style="flex:1;min-width:200px;padding:12px 14px;" />
-          <button class="pill-btn gold" id="sendBtn" style="padding:12px 20px;">යවන්න ➤</button>
+          <input class="search-input" id="msgInput" placeholder="ඔබේ පණිවිඩය ලියන්න... (Login අවශ්‍යයි)" style="flex:1;min-width:200px;padding:12px 14px;" />
+          <button class="pill-btn primary" id="sendBtn" style="padding:12px 20px;">යවන්න ➤</button>
         </div>
       </section>
     </div>
   </main>
-
-  <div class="modal-bg" id="chatSyncModal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;">☁️ සැබෑ Multi-User Live Chat එක Connect කරන හැටි</h3>
-        <button class="pill-btn" id="chatSyncClose">✕</button>
-      </div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.7;">
-        Static GitHub + Cloudflare වෙබ් අඩවියක දැනට මේ chat එක ඔබේ browser එකේ (`localStorage`) save වෙනවා. හැමෝමට එකම chat එක live පේන්න හදන්න **Supabase Free Tier** (විනාඩි 2ක වැඩක්) connect කරන්න පුළුවන්:
-      </p>
-      <ol style="font-size:13px;color:rgba(245,245,247,0.85);line-height:1.8;padding-left:20px;">
-        <li>`supabase.com` එකේ නොමිලේ `awadhiya` project එකක් හදා `messages (id, room, author, district, body, created_at)` table එක හදන්න.</li>
-        <li>Project URL එකයි `anon key` එකයි මට එවන්න — එවෙලේම සැබෑ real-time global chat එක wire කරලා දෙන්නම්!</li>
-      </ol>
-    </div>
-  </div>
 
   <script src="assets/supa.js"></script>
   <script src="assets/app.js"></script>
@@ -168,116 +96,116 @@
       { id: 'economy', name: '📊 ආර්ථිකය & අනාගතය', sub: 'දත්ත, අධ්‍යාපනය සහ සංවර්ධනය' }
     ];
 
-    const SEED = {
-      general: [{ author: 'අවධිය කණ්ඩායම', district: 'ශ්‍රී ලංකාව', text: 'ආයුබෝවන්! awadhiya.online ප්‍රජා සංවාද කුටියට සාදරයෙන් පිළිගනිමු. ඔබට අවශ්‍ය අලුත් ලිපි මාතෘකා මෙතන යෝජනා කරන්න.', mine: false, reacts: { '🙏': 4, '❤️': 2 } }],
-      buddhism: [{ author: 'සංවාද පහසුකම්', district: 'අනුරාධපුර', text: 'අලුවිහාර ත්‍රිපිටක සංගායනාව හා බුදුදහමේ තාර්කික පදනම ගැන ඔබේ අදහස් මෙතන බෙදාගන්න.', mine: false, reacts: { '🙏': 6 } }],
-      history: [{ author: 'සංවාද පහසුකම්', district: 'මහනුවර', text: 'ඔබේ ගමේ හෝ දිස්ත්‍රික්කයේ ඇති අප්‍රකට ඓතිහාසික ස්ථාන මෙතන සඳහන් කරන්න.', mine: false, reacts: { '🔥': 3 } }],
-      coexistence: [{ author: 'සංවාද පහසුකම්', district: 'කොළඹ', text: 'සියලුම ශ්‍රී ලාංකිකයින් අතර අන්‍යෝන්‍ය ගෞරවය වර්ධනය කරන සැබෑ කතා මෙතන බෙදාගන්න.', mine: false, reacts: { '❤️': 5 } }],
-      economy: [{ author: 'සංවාද පහසුකම්', district: 'කොළඹ', text: '2022–2025 ආර්ථික ප්‍රවණතා සහ තරුණ ව්‍යවසායකත්වය ගැන අදහස් සාකච්ඡා කරමු.', mine: false, reacts: { '👍': 3 } }]
-    };
+    const urlParams = new URLSearchParams(location.search);
+    let currentRoom = urlParams.get('private') ? ('pvt_' + urlParams.get('private').trim().toUpperCase()) : 'general';
+    let localCache = {};
 
-    const STORE = 'aw_chat_msgs_v1';
-    let data = {};
-    try { data = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (_) {}
-    ROOMS.forEach(r => { if (!data[r.id]) data[r.id] = SEED[r.id] || []; });
-    function save() { localStorage.setItem(STORE, JSON.stringify(data)); }
-
-    let currentRoom = 'general';
-    const userNameEl = document.getElementById('userName');
-    const userDistEl = document.getElementById('userDistrict');
-    userNameEl.value = localStorage.getItem('aw_chat_user') || '';
-    userDistEl.value = localStorage.getItem('aw_chat_dist') || '';
+    function isPrivate(roomId) { return roomId.startsWith('pvt_'); }
 
     function renderRooms() {
       const box = document.getElementById('roomList');
       box.innerHTML = ROOMS.map(r => `
         <button class="room-btn ${r.id === currentRoom ? 'active' : ''}" data-room="${r.id}">
           <span>${r.name}</span>
-          <span class="badge">${(data[r.id] || []).length}</span>
-        </button>
-      `).join('');
-      box.querySelectorAll('.room-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          currentRoom = b.dataset.room;
-          renderRooms();
-          renderMsgs();
-        });
-      });
+          <span class="badge">${(localCache[r.id] || []).length}</span>
+        </button>`).join('');
+      box.querySelectorAll('.room-btn').forEach(b => b.addEventListener('click', () => {
+        currentRoom = b.dataset.room;
+        document.getElementById('pvtShareBox').style.display = 'none';
+        renderRooms();
+        syncLiveChat();
+      }));
     }
 
-    function renderMsgs() {
-      const r = ROOMS.find(x => x.id === currentRoom);
-      document.getElementById('roomTitle').textContent = r.name;
-      document.getElementById('roomSub').textContent = r.sub;
+    function updateHeader() {
+      if (isPrivate(currentRoom)) {
+        const code = currentRoom.replace('pvt_', '');
+        document.getElementById('roomTitle').textContent = `🔒 පෞද්ගලික කුටිය (${code})`;
+        document.getElementById('roomSub').textContent = 'මෙම රහස් කේතය ඇති සාමාජිකයින්ට පමණක් පෙනෙන පෞද්ගලික සංවාදය.';
+        document.getElementById('roomTypeBadge').textContent = '🔒 Private Room';
+        document.getElementById('pvtShareBox').style.display = 'flex';
+        document.getElementById('activePvtCode').textContent = code;
+        const link = `${location.origin}${location.pathname}?private=${encodeURIComponent(code)}`;
+        document.getElementById('waPvtBtn').href = 'https://wa.me/?text=' + encodeURIComponent(`🔒 අවධිය පෞද්ගලික සංවාද කුටියට එක්වන්න!\nකේතය: ${code}\nලින්ක් එක: ${link}`);
+        document.getElementById('copyPvtBtn').onclick = () => { navigator.clipboard.writeText(link); awToast('Private Chat Link එක Copy කළා!'); };
+      } else {
+        const r = ROOMS.find(x => x.id === currentRoom) || ROOMS[0];
+        document.getElementById('roomTitle').textContent = r.name;
+        document.getElementById('roomSub').textContent = r.sub;
+        document.getElementById('roomTypeBadge').textContent = '🌐 Public Room';
+      }
+    }
+
+    function renderMsgs(list) {
+      updateHeader();
       const box = document.getElementById('chatMsgs');
-      const list = data[currentRoom] || [];
-      box.innerHTML = list.map((m, idx) => `
-        <div class="msg ${m.mine ? 'mine' : ''}">
-          <div class="msg-head">
-            <b>${m.author}</b>
-            <span class="badge">${m.district || 'ශ්‍රී ලංකාව'}</span>
-          </div>
-          <div class="msg-text">${m.text.replace(/</g, '&lt;')}</div>
-          <div class="msg-reacts">
-            ${['🙏','❤️','🔥','👍'].map(emo => `
-              <button class="react-btn" data-idx="${idx}" data-emo="${emo}">${emo} ${(m.reacts && m.reacts[emo]) || 0}</button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-      box.querySelectorAll('.react-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.idx), emo = btn.dataset.emo;
-          if (!data[currentRoom][i].reacts) data[currentRoom][i].reacts = {};
-          data[currentRoom][i].reacts[emo] = (data[currentRoom][i].reacts[emo] || 0) + 1;
-          save();
-          renderMsgs();
-        });
-      });
+      let me = '';
+      try { const u = JSON.parse(localStorage.getItem('aw_member') || 'null'); if (u) me = u.name; } catch (_) {}
+      if (!list || !list.length) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:14px;padding:18px;text-align:center;">${isPrivate(currentRoom) ? '🔒 මෙම පෞද්ගලික කුටියේ තවම පණිවිඩ නැත. පළමු පණිවිඩය යවන්න!' : 'පළමු පණිවිඩය යවා සංවාදය අරඹන්න!'}</div>`;
+        return;
+      }
+      box.innerHTML = list.map(m => `
+        <div class="msg ${me && m.author === me ? 'mine' : ''}">
+          <div class="msg-head"><b>${m.author}</b><span class="badge">${m.district || 'ශ්‍රී ලංකාව'}</span></div>
+          <div class="msg-text">${String(m.body || m.text || '').replace(/</g, '&lt;')}</div>
+        </div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
-
-    function sendMsg() {
-      if (window.awRequireAuth && !window.awRequireAuth(() => sendMsg())) return;
-      const txt = (document.getElementById('msgInput').value || '').trim();
-      if (!txt) return;
-      const author = (userNameEl.value || '').trim() || 'සාමාජිකයෙක්';
-      const district = (userDistEl.value || '').trim() || 'ශ්‍රී ලංකාව';
-      localStorage.setItem('aw_chat_user', author);
-      localStorage.setItem('aw_chat_dist', district);
-      data[currentRoom].push({ author, district, text: txt, mine: true, reacts: {} });
-      if (window.awDB) { window.awDB.sendMessage(currentRoom, author, district, txt).catch(() => {}); }
-      save();
-      document.getElementById('msgInput').value = '';
-      renderRooms();
-      renderMsgs();
-    }
-
-    document.getElementById('sendBtn').addEventListener('click', sendMsg);
-    document.getElementById('msgInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
-
-    const csm = document.getElementById('chatSyncModal');
-    document.getElementById('chatSyncBtn').addEventListener('click', () => csm.classList.add('open'));
-    document.getElementById('chatSyncClose').addEventListener('click', () => csm.classList.remove('open'));
-    csm.addEventListener('click', e => { if (e.target === csm) csm.classList.remove('open'); });
 
     async function syncLiveChat() {
       if (!window.awDB) return;
       try {
         const rows = await window.awDB.getMessages(currentRoom);
-        if (Array.isArray(rows) && rows.length) {
-          const me = (userNameEl.value || localStorage.getItem('aw_chat_user') || '').trim();
-          data[currentRoom] = rows.map(r => ({ author: r.author, district: r.district, text: r.body, mine: me && r.author === me, reacts: {} }));
-          save();
-          renderRooms();
-          renderMsgs();
-        }
+        localCache[currentRoom] = Array.isArray(rows) ? rows : [];
+        renderRooms();
+        renderMsgs(localCache[currentRoom]);
       } catch (_) {}
     }
+
+    function sendMsg() {
+      if (window.awRequireAuth && !window.awRequireAuth(() => sendMsg())) return;
+      const inp = document.getElementById('msgInput');
+      const txt = (inp.value || '').trim();
+      if (!txt) return;
+      let author = 'සාමාජිකයෙක්', district = 'ශ්‍රී ලංකාව';
+      try {
+        const u = JSON.parse(localStorage.getItem('aw_member') || 'null');
+        if (u && u.name) { author = u.name; district = (u.district || 'ශ්‍රී ලංකාව').split(' ')[0]; }
+      } catch (_) {}
+      inp.value = '';
+      if (!localCache[currentRoom]) localCache[currentRoom] = [];
+      localCache[currentRoom].push({ author, district, body: txt });
+      renderMsgs(localCache[currentRoom]);
+      if (window.awDB) window.awDB.sendMessage(currentRoom, author, district, txt).then(syncLiveChat).catch(() => {});
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', sendMsg);
+    document.getElementById('msgInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+
+    document.getElementById('createPvtBtn').addEventListener('click', () => {
+      if (window.awRequireAuth && !window.awRequireAuth(() => document.getElementById('createPvtBtn').click())) return;
+      const code = 'PVT-' + Math.floor(1000 + Math.random() * 9000);
+      currentRoom = 'pvt_' + code;
+      renderRooms();
+      syncLiveChat();
+      awToast(`🔒 Private Room (${code}) සාදන ලදී! WhatsApp Invite යවන්න.`);
+    });
+
+    document.getElementById('joinPvtBtn').addEventListener('click', () => {
+      const raw = (document.getElementById('joinPvtInput').value || '').trim().toUpperCase();
+      if (!raw) { awToast('Private කේතය ඇතුළත් කරන්න (උදා: PVT-4829)'); return; }
+      const code = raw.startsWith('PVT-') ? raw : ('PVT-' + raw);
+      currentRoom = 'pvt_' + code;
+      document.getElementById('joinPvtInput').value = '';
+      renderRooms();
+      syncLiveChat();
+      awToast(`🔒 ${code} පෞද්ගලික කුටියට සම්බන්ධ වුණා!`);
+    });
+
     renderRooms();
-    renderMsgs();
     syncLiveChat();
-    setInterval(syncLiveChat, 5000);
+    setInterval(syncLiveChat, 4500);
   </script>
 </body>
 </html>
