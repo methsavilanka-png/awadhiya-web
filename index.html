@@ -3,56 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>අවධිය | awadhiya.online — Heritage, History & Civic Platform</title>
+  <title>අවධිය | awadhiya.online — Liquid Glass Edition</title>
   <meta name="description" content="බුද්ධ ශාසනය, ලංකාවේ ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, සංස්කෘතික උරුමය, සහජීවනය සහ නූතන දේශපාලනය." />
   <meta property="og:title" content="අවධිය | awadhiya.online" />
-  <meta property="og:description" content="ශ්‍රී ලංකාවේ උරුමය, ඉතිහාසය හා නූතන පුරවැසි වේදිකාව." />
   <meta property="og:image" content="https://awadhiya.online/assets/sigiriya.jpg" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { background:#060608; color:#f5f5f7; font-family:'Inter','Noto Sans Sinhala',sans-serif; }
-    .glass { background:rgba(17,17,22,.76); backdrop-filter:blur(22px); border:1px solid rgba(245,183,49,.16); }
-    .gold-text { background:linear-gradient(110deg,#ffe8a3,#f5b731,#e25420); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  </style>
+    :root {
+      --lg-blur: 28px;
+      --lg-sat: 195%;
+      --lg-bg: rgba(20, 20, 26, 0.48);
+      --lg-bg-strong: rgba(14, 14, 19, 0.66);
+      --lg-border: rgba(255, 255, 255, 0.18);
+      --lg-spec: rgba(255, 245, 214, 0.34);
+    }
+    body.frosted {
+      --lg-blur: 36px;
+      --lg-bg: rgba(18, 18, 24, 0.80);
+      --lg-bg-strong: rgba(14, 14, 19, 0.90);
+    }
+    html, body {
+      background: #050507;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Sinhala', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 20% 8%, rgba(245, 183, 49, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 42% at 85% 22%, rgba(226, 84, 32, 0.13), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 50% 92%, rgba(245, 183, 49, 0.10), transparent 65%);
+      z-index: 0;
+    }
+    .liquid-glass {
+      position: relative;
+      background: var(--lg-bg);
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+      border: 1px solid var(--lg-border);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 var(--lg-spec),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .liquid-dock {
+      background: var(--lg-bg-strong);
+      backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
+      -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .liquid-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(255, 214, 112, 0.48);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(245, 183, 49, 0.14),
+        inset 0 1px 0 rgba(255, 240, 195, 0.46);
+    }
+    .liquid-btn {
+      background: linear-gradient(135deg, rgba(255, 224, 130, 0.92), rgba(245, 183, 49, 0.92), rgba(226, 84, 32, 0.90));
+      color: #090705;
+      box-shadow: 0 12px 30px rgba(245, 183, 49, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .liquid-btn:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 16px 36px rgba(245, 183, 49, 0.42); }
+    .gold-text {
+      background: linear-gradient(110deg, #fff0b8 0%, #f5b731 48%, #ff7638 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+</style>
 </head>
-<body class="min-h-screen">
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/75 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <img src="assets/logo.jpg" alt="Awadhiya" class="w-10 h-10 object-contain rounded-xl border border-amber-400/30 bg-black" />
-        <div>
+<body class="min-h-screen pb-28">
+
+  <!-- Transparent iOS 27 Top Floating Bar -->
+  <header class="sticky top-3 z-40 px-4">
+    <div class="max-w-5xl mx-auto liquid-dock rounded-full px-3 py-2 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 pl-1">
+        <img src="assets/logo.jpg" alt="Awadhiya" class="w-9 h-9 object-contain rounded-full border border-amber-300/40 bg-black" />
+        <div class="leading-tight">
           <div class="font-bold text-sm gold-text">අවධිය</div>
-          <div class="text-[10px] text-zinc-400 uppercase tracking-wider">awadhiya.online</div>
+          <div class="text-[10px] text-zinc-300/80 tracking-wider uppercase">awadhiya.online</div>
         </div>
       </a>
-      <nav class="flex items-center gap-2 text-xs">
-        <a href="category.html?cat=buddhism" class="px-3 py-1.5 rounded-full bg-amber-400 text-black font-bold">ලේඛනාගාරය</a>
-        <a href="rti.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 font-semibold hidden sm:inline-block">RTI කවුළුව</a>
-        <a href="about.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 font-semibold">අප ගැන</a>
-      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Clear vs Frosted Liquid Glass Switch (iOS 27 style!) -->
+        <button id="glassModeBtn" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-zinc-100 transition" title="Toggle Clear / Frosted Liquid Glass">
+          Clear Glass
+        </button>
+        <a href="rti.html" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold transition">RTI</a>
+        <a href="about.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold transition">අප ගැන</a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-    <div class="relative rounded-3xl overflow-hidden border border-amber-400/25">
-      <img src="assets/sigiriya.jpg" alt="Sigiriya" class="w-full h-[390px] object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-transparent"></div>
-      <div class="absolute bottom-8 left-6 right-6 space-y-3">
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">අතීතයේ අභිමානයෙන්,<br /><span class="gold-text">අනාගතය දකින අවධිය</span></h1>
-        <p class="text-sm text-zinc-200 max-w-2xl">බුද්ධ ශාසනය, ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, උරුමය, සහජීවනය සහ නූතන දේශපාලනය — සෑම ක්ෂේත්‍රයකම වෙනම pages.</p>
-      </div>
-    </div>
+  <main class="relative z-10 max-w-6xl mx-auto px-4 pt-6 space-y-8">
+    <!-- Edge-to-Edge Concentric Liquid Glass Hero -->
+    <section class="relative rounded-[34px] overflow-hidden border border-white/20 shadow-2xl">
+      <img src="assets/sigiriya.jpg" alt="Sigiriya Sri Lanka" class="w-full h-[430px] sm:h-[500px] object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-black/15"></div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="catGrid"></div>
+      <div class="absolute inset-x-4 bottom-4 sm:inset-x-8 sm:bottom-8">
+        <div class="liquid-glass rounded-[28px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-white/20 text-[11px] font-semibold text-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              iOS 27 Liquid Glass • ශ්‍රී ලංකාවේ උරුමය
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+              අතීතයේ අභිමානයෙන්,<br /><span class="gold-text">අනාගතය දකින අවධිය</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-200/90 leading-relaxed">
+              බුද්ධ ශාසනය, ලංකාවේ ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, සංස්කෘතික උරුමය, සහජීවනය සහ නූතන දේශපාලනය එකම ස්වාධීන වේදිකාවකින්.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="category.html?cat=buddhism" class="liquid-btn px-5 py-2.5 rounded-full text-xs font-bold">ලේඛනාගාරය විවෘත කරන්න</a>
+            <button id="openOverviewBtn" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold backdrop-blur-xl transition">සාරාංශය</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concentric Liquid Glass Category Cards -->
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold px-1">විෂය ක්ෂේත්‍ර ගවේෂණය කරන්න</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="catGrid"></div>
+    </section>
   </main>
 
-  <footer class="border-t border-white/10 mt-12 py-6 px-4 text-center text-xs text-zinc-400">
-    <p>© 2026 <strong class="text-amber-300">අවධිය (awadhiya.online)</strong> • <a href="about.html" class="hover:text-amber-300">අප ගැන &amp; Privacy Policy</a> • <a href="rti.html" class="hover:text-amber-300">RTI ආකෘති</a></p>
-  </footer>
+  <!-- iOS 27 Floating Liquid Glass Bottom Dock -->
+  <nav class="fixed bottom-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+    <div class="pointer-events-auto liquid-dock rounded-full px-2.5 py-2 flex items-center gap-1.5 text-[11px] font-semibold">
+      <a href="index.html" class="px-3.5 py-1.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/40">මුල් පිටුව</a>
+      <a href="category.html?cat=buddhism" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">බුද්ධ ශාසනය</a>
+      <a href="category.html?cat=heroes" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">වීරයෝ</a>
+      <a href="category.html?cat=coexistence" class="hidden sm:inline-block px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">සහජීවනය</a>
+      <a href="category.html?cat=politics" class="px-3 py-1.5 rounded-full text-zinc-200 hover:bg-white/10 transition">දේශපාලනය</a>
+    </div>
+  </nav>
+
+  <!-- Sleek Liquid Glass Overview Modal -->
+  <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="liquid-dock rounded-[32px] max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base gold-text">අවධිය — සාරාංශය</h3>
+        <button id="closeOverviewBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="liquid-glass rounded-2xl p-4">
+          <div class="text-2xl font-extrabold text-white" id="totalArticlesCount">8</div>
+          <div class="text-[11px] text-zinc-300 mt-1">සම්පූර්ණ ලිපි</div>
+        </div>
+        <div class="liquid-glass rounded-2xl p-4">
+          <div class="text-2xl font-extrabold text-amber-300">7</div>
+          <div class="text-[11px] text-zinc-300 mt-1">ප්‍රධාන අංශ</div>
+        </div>
+        <div class="liquid-glass rounded-2xl p-4 col-span-2">
+          <div class="text-xl font-extrabold text-emerald-300">700 මාතෘකා සැලැස්ම</div>
+          <div class="text-[11px] text-zinc-300 mt-1">content-plan-700-titles.md</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
+    // Clear vs Frosted Liquid Glass toggle (mirrors iOS 26/27 setting)
+    const gBtn = document.getElementById('glassModeBtn');
+    gBtn.addEventListener('click', () => {
+      const frosted = document.body.classList.toggle('frosted');
+      gBtn.textContent = frosted ? 'Frosted Glass' : 'Clear Glass';
+    });
+
+    const om = document.getElementById('overviewModal');
+    document.getElementById('openOverviewBtn').addEventListener('click', () => om.classList.remove('hidden'));
+    document.getElementById('closeOverviewBtn').addEventListener('click', () => om.classList.add('hidden'));
+    om.addEventListener('click', e => { if (e.target === om) om.classList.add('hidden'); });
+
     const cats = [
       { id:'buddhism', si:'බුද්ධ ශාසනය හා දර්ශනය', img:'assets/temple.jpg' },
       { id:'history', si:'ලංකාවේ ඉතිහාසය', img:'assets/ruwanwelisaya.jpg' },
@@ -70,15 +210,18 @@
         return { ...c, count: d.articles.length };
       } catch { return { ...c, count: 0 }; }
     })).then(list => {
+      const sum = list.reduce((acc, x) => acc + x.count, 0);
+      document.getElementById('totalArticlesCount').textContent = sum;
       grid.innerHTML = list.map(c => `
-        <a href="category.html?cat=${c.id}" class="glass rounded-2xl overflow-hidden block hover:border-amber-400/50 transition group">
-          <div class="relative h-40 overflow-hidden">
+        <a href="category.html?cat=${c.id}" class="liquid-glass liquid-card rounded-[28px] overflow-hidden block group">
+          <div class="relative h-44 overflow-hidden">
             <img src="${c.img}" alt="${c.si}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/75 border border-amber-400/40 text-[11px] font-bold text-amber-300">${c.count} ලිපි</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/45 backdrop-blur-xl border border-white/25 text-[11px] font-bold text-amber-200">${c.count} ලිපි</span>
           </div>
-          <div class="p-4 flex items-center justify-between">
-            <span class="font-bold text-sm">${c.si}</span>
-            <span class="text-amber-400 text-xs">විවෘත කරන්න →</span>
+          <div class="p-5 flex items-center justify-between gap-2">
+            <span class="font-bold text-sm sm:text-base">${c.si}</span>
+            <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-amber-400 group-hover:text-black flex items-center justify-center text-xs font-bold transition">→</span>
           </div>
         </a>`).join('');
     });
