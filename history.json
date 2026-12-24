@@ -1,0 +1,22 @@
+{
+  "title_si": "ලංකාවේ ඉතිහාසය",
+  "title_en": "Sri Lankan History",
+  "cover": "assets/ruwanwelisaya.jpg",
+  "articles": [
+    {
+      "id": "anuradhapura-era",
+      "era": "377 BCE – 1017 CE",
+      "readMin": 8,
+      "image": "assets/ruwanwelisaya.jpg",
+      "title_si": "අනුරාධපුර රාජධානිය සහ ලෝකයේ විශිෂ්ටතම වාරි ශිෂ්ටාචාරය",
+      "title_en": "Anuradhapura Kingdom & Hydraulic Civilization",
+      "summary_si": "පණ්ඩුකාභය රජුගේ නගර සැලසුමේ සිට එල්ලංගා වැව් පද්ධතිය දක්වා.",
+      "paragraphs_si": [
+        "ක්‍රි.පූ. 377 දී පණ්ඩුකාභය රජු විසින් අනුරාධපුරය සැලසුම් සහගත අගනුවරක් ලෙස ස්ථාපිත කළ අතර නගර පරිපාලනය, සනීපාරක්ෂාව සහ වාණිජ කලාප වෙන් කිරීම අතින් එය ආසියාවේ පුරෝගාමී නගරයක් විය.",
+        "වසභ, මහසෙන් සහ ධාතුසේන වැනි රජවරුන් විසින් ඉදිකළ කලා වැව, මින්නේරිය සහ යෝධ ඇළ හරහා වියළි කලාපය ස්වයංපෝෂිත ධාන්‍යාගාරයක් බවට පත් විය."
+      ],
+      "image_ref": "assets/ruwanwelisaya.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}

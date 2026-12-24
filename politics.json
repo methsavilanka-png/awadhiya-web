@@ -1,0 +1,21 @@
+{
+  "title_si": "දේශපාලන ඉතිහාසය හා ආර්ථිකය",
+  "title_en": "Political History & Economy",
+  "cover": "assets/parliament.jpg",
+  "articles": [
+    {
+      "id": "constitutions-1948-1978",
+      "era": "1948 – 2026",
+      "readMin": 6,
+      "image": "assets/parliament.jpg",
+      "title_si": "1948 නිදහස, 1972/1978 ව්‍යවස්ථා සහ 2022න් පසු පුරවැසි වගවීම",
+      "title_en": "Constitutional Evolution & Post-2022 Accountability",
+      "summary_si": "විධායක ජනාධිපති ක්‍රමයේ සිට නූතන RTI විනිවිදභාවය සහ ආර්ථික ප්‍රකෘතිය දක්වා.",
+      "paragraphs_si": [
+        "2022 ආර්ථික අර්බුදයෙන් පසු රාජ්‍ය මූල්‍ය විනිවිදභාවය, දූෂණ විරෝධී නීති සහ තොරතුරු දැනගැනීමේ අයිතිය (RTI) පිළිබඳව නව පුරවැසි අවධියක් උදා විය."
+      ],
+      "image_ref": "assets/parliament.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}
