@@ -1,0 +1,21 @@
+{
+  "title_si": "ජාතික වීරයෝ",
+  "title_en": "National Heroes",
+  "cover": "assets/kandyan-lamp.jpg",
+  "articles": [
+    {
+      "id": "keppetipola-disawe",
+      "era": "1818",
+      "readMin": 6,
+      "image": "assets/kandyan-lamp.jpg",
+      "title_si": "මොනරවිල කැප්පෙටිපොළ දිසාවේ: ජාතික අභිමානයේ සදාකාලික සංකේතය",
+      "title_en": "Monarawila Keppetipola Disawe: Leader of the 1818 Struggle",
+      "summary_si": "බ්‍රිතාන්‍ය ආයුධ ආපසු භාර දී ජනතාවගේ නිදහස වෙනුවෙන් නැගී සිටි අභීත වීරයා.",
+      "paragraphs_si": [
+        "1818 ඌව වෙල්ලස්ස නිදහස් සටනේදී බ්‍රිතාන්‍යයන් දුන් ආයුධ ප්‍රතික්ෂේප කරමින් ජනතාවගේ නිදහස් අරගලයට නායකත්වය දුන් කැප්පෙටිපොළ දිසාවේ, මරණ දණ්ඩනය හමුවේ පවා අභීතව සිටියේය."
+      ],
+      "image_ref": "assets/kandyan-lamp.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}

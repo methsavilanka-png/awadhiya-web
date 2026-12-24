@@ -1,0 +1,21 @@
+{
+  "title_si": "යුද ඉතිහාසය",
+  "title_en": "War & Conflict History",
+  "cover": "assets/sigiriya.jpg",
+  "articles": [
+    {
+      "id": "mulleriyawa-battle",
+      "era": "1562 CE",
+      "readMin": 6,
+      "image": "assets/sigiriya.jpg",
+      "title_si": "මුල්ලේරියා මහා සටන සහ විදේශීය ආක්‍රමණවලට එරෙහි ආරක්ෂක උපායමාර්ග",
+      "title_en": "Battle of Mulleriyawa & Strategic Defense Against Colonial Rule",
+      "summary_si": "සීතාවක රාජසිංහ රජු විසින් පෘතුගීසි හමුදාව පරාජය කළ ආසියාවේ ඓතිහාසික සටන.",
+      "paragraphs_si": [
+        "1562 අගෝස්තු මාසයේ පැවති මුල්ලේරියා සටනේදී ටිකිරි කුමාරයා (පළමුවන රාජසිංහ රජු) ගේ නායකත්වයෙන් යුත් සේනාව, පෘතුගීසීන්ගේ නවීන ගිනි අවි බලය වගුරු බිමේදී අඩපණ කර දැවැන්ත ජයග්‍රහණයක් ලැබීය."
+      ],
+      "image_ref": "assets/sigiriya.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}

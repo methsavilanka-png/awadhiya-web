@@ -1,0 +1,21 @@
+{
+  "title_si": "සංස්කෘතික උරුමය",
+  "title_en": "Cultural Heritage",
+  "cover": "assets/ruwanwelisaya.jpg",
+  "articles": [
+    {
+      "id": "ruwanwelisaya-eng",
+      "era": "Architecture",
+      "readMin": 6,
+      "image": "assets/ruwanwelisaya.jpg",
+      "title_si": "රුවන්වැලි මහා සෑය සහ වැව-දාගැබ-ගම-පන්සල සංකල්පය",
+      "title_en": "Ruwanwelisaya & the Tank-Stupa-Village Model",
+      "summary_si": "දෙදහස් වසරක් නොසැලී පවතින භූමිකම්පා ඔරොත්තු දෙන ඉංජිනේරු තාක්ෂණය.",
+      "paragraphs_si": [
+        "කළුගල්, බොරළු, මැටි සහ තඹ තහඩු ස්ථර ලෙස තැන්පත් කර නිර්මාණය කළ රුවන්වැලි සෑයේ අත්තිවාරම සියවස් 21කට අධික කාලයක් නොසැලී පවතී."
+      ],
+      "image_ref": "assets/ruwanwelisaya.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title_si": "සහජීවනය හා සමගිය",
+  "title_en": "Coexistence & Harmony",
+  "cover": "assets/temple.jpg",
+  "articles": [
+    {
+      "id": "shared-heritage",
+      "era": "National Unity",
+      "readMin": 6,
+      "image": "assets/temple.jpg",
+      "title_si": "ශ්‍රී ලංකාවේ ඓතිහාසික සහජීවනය: සිංහල, දෙමළ, මුස්ලිම් සහ බර්ගර් උරුමය",
+      "title_en": "Historical Coexistence Across All Sri Lankan Communities",
+      "summary_si": "ශ්‍රී පාදස්ථානය, කතරගම සහ මහනුවර බහු-සංස්කෘතික සමාජය තුළ ගොඩනැගුණු සැබෑ සහජීවනය.",
+      "paragraphs_si": [
+        "බෞද්ධ, හින්දු, මුස්ලිම් සහ ක්‍රිස්තියානි යන සියලුම ජන කොටස් එකම කන්දකට වන්දනාමාන කරන ශ්‍රී පාදස්ථානය සහ මහනුවර රාජධානියේ බහු-සංස්කෘතික සමාජය ලෝකයටම ආදර්ශයකි."
+      ],
+      "image_ref": "assets/temple.jpg",
+      "source_note": "Awadhiya Heritage & Civic Research Archive"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>අවධිය | awadhiya.online — Heritage, History & Civic Platform</title>
+  <meta name="description" content="බුද්ධ ශාසනය, ලංකාවේ ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, සංස්කෘතික උරුමය, සහජීවනය සහ නූතන දේශපාලනය." />
+  <meta property="og:title" content="අවධිය | awadhiya.online" />
+  <meta property="og:description" content="ශ්‍රී ලංකාවේ උරුමය, ඉතිහාසය හා නූතන පුරවැසි වේදිකාව." />
+  <meta property="og:image" content="https://awadhiya.online/assets/sigiriya.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background:#060608; color:#f5f5f7; font-family:'Inter','Noto Sans Sinhala',sans-serif; }
+    .glass { background:rgba(17,17,22,.76); backdrop-filter:blur(22px); border:1px solid rgba(245,183,49,.16); }
+    .gold-text { background:linear-gradient(110deg,#ffe8a3,#f5b731,#e25420); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/75 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/logo.jpg" alt="Awadhiya" class="w-10 h-10 object-contain rounded-xl border border-amber-400/30 bg-black" />
+        <div>
+          <div class="font-bold text-sm gold-text">අවධිය</div>
+          <div class="text-[10px] text-zinc-400 uppercase tracking-wider">awadhiya.online</div>
+        </div>
+      </a>
+      <nav class="flex items-center gap-2 text-xs">
+        <a href="category.html?cat=buddhism" class="px-3 py-1.5 rounded-full bg-amber-400 text-black font-bold">ලේඛනාගාරය</a>
+        <a href="rti.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 font-semibold hidden sm:inline-block">RTI කවුළුව</a>
+        <a href="about.html" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 font-semibold">අප ගැන</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div class="relative rounded-3xl overflow-hidden border border-amber-400/25">
+      <img src="assets/sigiriya.jpg" alt="Sigiriya" class="w-full h-[390px] object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-transparent"></div>
+      <div class="absolute bottom-8 left-6 right-6 space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">අතීතයේ අභිමානයෙන්,<br /><span class="gold-text">අනාගතය දකින අවධිය</span></h1>
+        <p class="text-sm text-zinc-200 max-w-2xl">බුද්ධ ශාසනය, ඉතිහාසය, යුද ඉතිහාසය, ජාතික වීරයෝ, උරුමය, සහජීවනය සහ නූතන දේශපාලනය — සෑම ක්ෂේත්‍රයකම වෙනම pages.</p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="catGrid"></div>
+  </main>
+
+  <footer class="border-t border-white/10 mt-12 py-6 px-4 text-center text-xs text-zinc-400">
+    <p>© 2026 <strong class="text-amber-300">අවධිය (awadhiya.online)</strong> • <a href="about.html" class="hover:text-amber-300">අප ගැන &amp; Privacy Policy</a> • <a href="rti.html" class="hover:text-amber-300">RTI ආකෘති</a></p>
+  </footer>
+
+  <script>
+    const cats = [
+      { id:'buddhism', si:'බුද්ධ ශාසනය හා දර්ශනය', img:'assets/temple.jpg' },
+      { id:'history', si:'ලංකාවේ ඉතිහාසය', img:'assets/ruwanwelisaya.jpg' },
+      { id:'war', si:'යුද ඉතිහාසය', img:'assets/sigiriya.jpg' },
+      { id:'heroes', si:'ජාතික වීරයෝ', img:'assets/kandyan-lamp.jpg' },
+      { id:'heritage', si:'සංස්කෘතික උරුමය', img:'assets/ola-manuscript.jpg' },
+      { id:'coexistence', si:'සහජීවනය හා සමගිය', img:'assets/temple.jpg' },
+      { id:'politics', si:'දේශපාලන ඉතිහාසය හා ආර්ථිකය', img:'assets/parliament.jpg' }
+    ];
+    const grid = document.getElementById('catGrid');
+    Promise.all(cats.map(async c => {
+      try {
+        const res = await fetch(`data/${c.id}.json`);
+        const d = await res.json();
+        return { ...c, count: d.articles.length };
+      } catch { return { ...c, count: 0 }; }
+    })).then(list => {
+      grid.innerHTML = list.map(c => `
+        <a href="category.html?cat=${c.id}" class="glass rounded-2xl overflow-hidden block hover:border-amber-400/50 transition group">
+          <div class="relative h-40 overflow-hidden">
+            <img src="${c.img}" alt="${c.si}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/75 border border-amber-400/40 text-[11px] font-bold text-amber-300">${c.count} ලිපි</span>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <span class="font-bold text-sm">${c.si}</span>
+            <span class="text-amber-400 text-xs">විවෘත කරන්න →</span>
+          </div>
+        </a>`).join('');
+    });
+  </script>
+</body>
+</html>
