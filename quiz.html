@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ඉතිහාස & දර්ශන ප්‍රශ්නාවලිය (Quiz) | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .qz-wrap { max-width: 760px; margin: 24px auto; }
+    .qz-card { padding: 28px; border-radius: 30px; }
+    .qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 18px; }
+    .qz-fill { height: 100%; background: linear-gradient(90deg, #a855f7, #f0be63); transition: width 0.4s var(--ease); }
+    .qz-opt {
+      width: 100%; text-align: left; padding: 14px 18px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer;
+      margin-top: 10px; transition: all 0.22s var(--spring);
+    }
+    .qz-opt:hover:not(:disabled) { background: rgba(168,85,247,0.22); border-color: rgba(192,132,252,0.55); transform: translateX(4px); }
+    .qz-opt.correct { background: rgba(52,211,153,0.22); border-color: var(--emerald); color: #d1fae5; }
+    .qz-opt.wrong { background: rgba(251,113,133,0.22); border-color: var(--sunset); color: #ffe4e6; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="text-align:center;">
+      <div class="kicker"><span class="pulse-dot"></span> INTERACTIVE KNOWLEDGE QUIZ</div>
+      <h1 style="margin:0;font-size:clamp(26px,3.8vw,40px);">ශ්‍රී ලංකා ඉතිහාස & දර්ශන ප්‍රශ්නාවලිය</h1>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:14px;">ඔබේ දැනුම පරීක්ෂා කර ලකුණු WhatsApp හරහා මිතුරන් සමඟ බෙදාගන්න!</p>
+    </div>
+
+    <div class="qz-wrap">
+      <div class="glass ribbed qz-card" id="qzBox"></div>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const QS = [
+      { q: 'බුදු දහම ලෝකයේ පළමු වරට පුස්කොළපොත්වල ලේඛනගත කළේ කුමන ස්ථානයේද?', opts: ['මිහින්තලේ', 'මාතලේ අලුවිහාරය', 'සීගිරිය', 'රුවන්වැලිසෑය'], a: 1, exp: 'ක්‍රි.පූ. 1 වන සියවසේ වළගම්බා රජු දවස මාතලේ අලුවිහාරයේදී ත්‍රිපිටකය ලේඛනගත විය.' },
+      { q: '“අහසින් වැටෙන එකදු දිය බිඳක්වත් ප්‍රයෝජනයට නොගෙන මුහුදට යාමට ඉඩ නොදෙමු” යැයි ප්‍රකාශ කළේ කවුද?', opts: ['දුටුගැමුණු රජු', 'කාශ්‍යප රජු', 'මහා පරාක්‍රමබාහු රජු', 'විජයබාහු රජු'], a: 2, exp: 'පොළොන්නරු යුගයේ මහා පරාක්‍රමබාහු රජතුමා පරාක්‍රම සමුද්‍රය ඇතුළු විශාල වාරි පද්ධති ගොඩනැගීය.' },
+      { q: 'සීගිරිය රාජධානිය ගොඩනැගූ රජතුමා කවුද?', opts: ['පළමුවන කාශ්‍යප රජු', 'දේවානම්පියතිස්ස රජු', 'මහසෙන් රජු', 'සද්ධාතිස්ස රජු'], a: 0, exp: 'ක්‍රි.ව. 5 වන සියවසේදී පළමුවන කාශ්‍යප රජතුමා සීගිරිය ඉදිකළේය.' },
+      { q: '1818 ඌව වෙල්ලස්ස නිදහස් අරගලයේ ප්‍රමුඛ නායකයෙකු වූයේ කවුද?', opts: ['මොණරවිල කැප්පෙටිපොළ දිසාව', 'මහාසේන', 'මාඝ', 'එළාර'], a: 0, exp: 'කැප්පෙටිපොළ දිසාව මව්බිමේ ස්වාධීනත්වය වෙනුවෙන් 1818 අරගලයට නායකත්වය දුන්නේය.' },
+      { q: '2024 වසරේ ශ්‍රී ලංකාවේ GDP වර්ධන වේගය (ADB වාර්තා අනුව) කීයද?', opts: ['-2.0%', '+1.5%', '+5.0%', '+9.2%'], a: 2, exp: 'ADB දත්ත අනුව 2022 (-7.3%) සහ 2023 (-2.0%) පසුව 2024 දී +5.0% ක වර්ධනයක් වාර්තා විය.' },
+      { q: 'අනුබුදු මිහිඳු මාහිමියන්ගේ ආගමනය සිදු වූ පූජනීය ස්ථානය කුමක්ද?', opts: ['ශ්‍රී පාදය', 'මිහින්තලේ', 'දඹුල්ල', 'කතරගම'], a: 1, exp: 'ක්‍රි.පූ. 3 වන සියවසේ මිහින්තලේදී දේවානම්පියතිස්ස රජුට මිහිඳු මාහිමියන් හමුවිය.' },
+      { q: '1562 මුල්ලේරියා සටනේදී ශ්‍රී ලාංකේය පාර්ශ්වය නියෝජනය කළේ කුමන රාජධානියද?', opts: ['සීතාවක රාජධානිය', 'යාපනය රාජධානිය', 'රුහුණු රාජධානිය', 'දඹදෙණිය'], a: 0, exp: 'ටිකිරි බණ්ඩාර කුමරු (පළමුවන රාජසිංහ) යටතේ සීතාවක හමුදා පෘතුගීසීන්ට එරෙහිව සටන් කළහ.' },
+      { q: '2024 වසරේ ශ්‍රී ලංකාවට පැමිණි සංචාරකයින් සංඛ්‍යාව (SLTDA) ආසන්න වශයෙන් කීයද?', opts: ['850,000', '1,200,000', '2,053,465', '4,500,000'], a: 2, exp: 'SLTDA දත්ත අනුව 2024 සංචාරක පැමිණීම් 2,053,465 කි (+38.07%).' }
+    ];
+    let idx = 0, score = 0, answered = false;
+
+    function render() {
+      const box = document.getElementById('qzBox');
+      if (idx >= QS.length) {
+        const msg = `මම අවධිය (awadhiya.online) ශ්‍රී ලංකා ඉතිහාස ප්‍රශ්නාවලියෙන් ${score}/${QS.length} ක් ගත්තා! ඔයත් try කරන්න: https://awadhiya.online/quiz.html`;
+        box.innerHTML = `
+          <div style="text-align:center;">
+            <div style="font-size:46px;">🏆</div>
+            <h2 style="margin:10px 0;">ඔබේ ලකුණු: <span style="color:var(--gold-bright);">${score} / ${QS.length}</span></h2>
+            <p style="color:var(--muted);">${score >= 6 ? 'විශිෂ්ටයි! ඔබට ශ්‍රී ලාංකේය ඉතිහාසය ගැන හොඳ දැනුමක් තියෙනවා.' : 'හොඳ උත්සාහයක්! ලිපි කියවලා නැවත උත්සාහ කරන්න.'}</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+              <button class="pill-btn primary" id="qzRestart">↻ නැවත උත්සාහ කරන්න</button>
+              <a class="pill-btn gold" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">📲 WhatsApp Share</a>
+            </div>
+          </div>`;
+        document.getElementById('qzRestart').addEventListener('click', () => { idx = 0; score = 0; answered = false; render(); });
+        return;
+      }
+      const q = QS[idx];
+      const pct = Math.round(((idx) / QS.length) * 100);
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;">
+          <span>ප්‍රශ්නය ${idx + 1} / ${QS.length}</span>
+          <span style="color:var(--gold-bright);font-weight:700;">ලකුණු: ${score}</span>
+        </div>
+        <div class="qz-bar"><div class="qz-fill" style="width:${pct}%"></div></div>
+        <h3 style="margin:0 0 10px;font-size:20px;line-height:1.45;">${q.q}</h3>
+        <div id="qzOpts">${q.opts.map((o, i) => `<button class="qz-opt" data-i="${i}">${o}</button>`).join('')}</div>
+        <div id="qzExp" style="margin-top:14px;font-size:13.5px;color:var(--muted);display:none;line-height:1.6;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.05);"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="pill-btn gold" id="qzNext" style="display:none;">ඊළඟ ප්‍රශ්නය →</button>
+        </div>
+      `;
+      answered = false;
+      box.querySelectorAll('.qz-opt').forEach(btn => btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const pick = Number(btn.dataset.i);
+        box.querySelectorAll('.qz-opt').forEach(b => b.disabled = true);
+        if (pick === q.a) { score++; btn.classList.add('correct'); }
+        else { btn.classList.add('wrong'); box.querySelectorAll('.qz-opt')[q.a].classList.add('correct'); }
+        const exp = document.getElementById('qzExp');
+        exp.textContent = '💡 ' + q.exp; exp.style.display = 'block';
+        document.getElementById('qzNext').style.display = 'inline-flex';
+      }));
+      document.getElementById('qzNext').addEventListener('click', () => { idx++; render(); });
+    }
+    render();
+  </script>
+</body>
+</html>

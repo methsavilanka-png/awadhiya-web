@@ -238,6 +238,7 @@
     }
 
     function sendMsg() {
+      if (window.awRequireAuth && !window.awRequireAuth(() => sendMsg())) return;
       const txt = (document.getElementById('msgInput').value || '').trim();
       if (!txt) return;
       const author = (userNameEl.value || '').trim() || 'සාමාජිකයෙක්';

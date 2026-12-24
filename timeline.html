@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ඓතිහාසික කාලරේඛාව (Timeline) | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .tl-wrap { position: relative; max-width: 960px; margin: 32px auto; padding: 10px 0; }
+    .tl-wrap::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, rgba(168,85,247,0.8), rgba(240,190,99,0.85), rgba(56,189,248,0.8));
+      transform: translateX(-50%); border-radius: 4px;
+      box-shadow: 0 0 18px rgba(168,85,247,0.5);
+    }
+    .tl-item { position: relative; width: 50%; padding: 0 34px 36px; }
+    .tl-item:nth-child(odd) { left: 0; text-align: right; }
+    .tl-item:nth-child(even) { left: 50%; text-align: left; }
+    .tl-dot {
+      position: absolute; top: 14px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold-bright); border: 3px solid #0b0718;
+      box-shadow: 0 0 16px var(--gold), 0 0 30px rgba(168,85,247,0.6);
+    }
+    .tl-item:nth-child(odd) .tl-dot { right: -9px; }
+    .tl-item:nth-child(even) .tl-dot { left: -9px; }
+    .tl-card { padding: 20px 22px; border-radius: 24px; }
+    .tl-card h3 { margin: 8px 0 6px; font-size: 19px; }
+    .tl-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 780px) {
+      .tl-wrap::before { left: 18px; }
+      .tl-item { width: 100%; left: 0 !important; text-align: left !important; padding: 0 0 24px 46px; }
+      .tl-item .tl-dot { left: 9px !important; right: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="text-align:center;max-width:740px;margin:0 auto;">
+      <div class="kicker"><span class="pulse-dot"></span> INTERACTIVE HISTORICAL TIMELINE</div>
+      <h1 style="margin:0;font-size:clamp(28px,4vw,42px);">ශ්‍රී ලංකා ඓතිහාසික කාලරේඛාව</h1>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:15px;">අනුරාධපුර ශිෂ්ටාචාරයේ සිට නූතන ශ්‍රී ලංකාව දක්වා ප්‍රධාන සන්ධිස්ථාන.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;" id="tlFilters"></div>
+    </div>
+
+    <section class="tl-wrap" id="tlWrap"></section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const ERA_EVENTS = [
+      { era: 'පුරාණ යුගය', year: 'ක්‍රි.පූ. 3 වන සියවස', title: 'මහින්දාගමනය සහ මිහින්තලේ', desc: 'අනුබුදු මිහිඳු මාහිමියන්ගේ ආගමනය සමඟ බුද්ධ දර්ශනය, අක්ෂර කලාව, වාස්තු විද්‍යාව සහ සදාචාර පදනම ශ්‍රී ලංකාවේ ස්ථාපිත වීම.' },
+      { era: 'පුරාණ යුගය', year: 'ක්‍රි.පූ. 2 වන සියවස', title: 'රුවන්වැලි මහා සෑය ඉදිකිරීම', desc: 'දුටුගැමුණු රජුගේ නායකත්වයෙන් අනුරාධපුරයේ ඉදි වූ ඓතිහාසික චෛත්‍ය වාස්තු විද්‍යාත්මක විශිෂ්ටත්වය.' },
+      { era: 'පුරාණ යුගය', year: 'ක්‍රි.පූ. 1 වන සියවස', title: 'අලුවිහාර ත්‍රිපිටක සංගායනාව', desc: 'මාතලේ අලුවිහාරයේදී මුඛ පරම්පරාවෙන් පැවත ආ ත්‍රිපිටකය ලෝකයේ පළමු වරට පුස්කොළපොත්වල ලේඛනගත කිරීම.' },
+      { era: 'පුරාණ යුගය', year: 'ක්‍රි.ව. 5 වන සියවස', title: 'සීගිරිය රාජධානිය', desc: 'කාශ්‍යප රජුගේ නාගරික සැලසුම්, ජල තාක්ෂණය සහ ලෝක ප්‍රසිද්ධ බිතුසිතුවම් නිර්මාණය.' },
+      { era: 'මධ්‍යකාලීන යුගය', year: 'ක්‍රි.ව. 12 වන සියවස', title: 'පොළොන්නරු ස්වර්ණමය යුගය', desc: 'මහා පරාක්‍රමබාහු රජු යටතේ පරාක්‍රම සමුද්‍රය ඇතුළු වාරි පද්ධති සහ ගල් විහාර කලා නිර්මාණ.' },
+      { era: 'මධ්‍යකාලීන යුගය', year: 'ක්‍රි.ව. 1562', title: 'මුල්ලේරියා සටන', desc: 'විදේශ ආක්‍රමණවලට එරෙහිව ශ්‍රී ලාංකේය රාජධානි දැක්වූ ඓතිහාසික යුද ප්‍රතිරෝධය.' },
+      { era: 'මහනුවර & යටත් විජිත යුගය', year: 'ක්‍රි.ව. 1818', title: 'ඌව වෙල්ලස්ස නිදහස් අරගලය', desc: 'මොණරවිල කැප්පෙටිපොළ දිසාව ඇතුළු වීරයන් මව්බිමේ ස්වාධීනත්වය වෙනුවෙන් කළ කැපවීම.' },
+      { era: 'නූතන යුගය', year: 'ක්‍රි.ව. 1948', title: 'නිදහස් ශ්‍රී ලංකාව', desc: 'නූතන ආණ්ඩුක්‍රම ව්‍යවස්ථා, ප්‍රජාතන්ත්‍රවාදී ආයතන සහ නිදහස් අධ්‍යාපන පද්ධතියේ වර්ධනය.' },
+      { era: 'නූතන යුගය', year: '2022–2026', title: 'ආර්ථික ප්‍රතිසංස්කරණ & ඩිජිටල් අනාගතය', desc: 'සියලු ප්‍රජාවන් අතර සහජීවනය, විවෘත දැනුම සහ තාක්ෂණික දියුණුව කරා යන නව ගමන.' }
+    ];
+    let activeEra = 'සියල්ල';
+    function renderFilters() {
+      const eras = ['සියල්ල', ...new Set(ERA_EVENTS.map(e => e.era))];
+      const box = document.getElementById('tlFilters');
+      box.innerHTML = eras.map(e => `<button class="pill-btn ${e === activeEra ? 'gold' : ''}" data-e="${e}">${e}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeEra = b.dataset.e; renderFilters(); renderTL(); }));
+    }
+    function renderTL() {
+      const list = activeEra === 'සියල්ල' ? ERA_EVENTS : ERA_EVENTS.filter(e => e.era === activeEra);
+      document.getElementById('tlWrap').innerHTML = list.map(e => `
+        <article class="tl-item reveal in-view">
+          <div class="tl-dot"></div>
+          <div class="glass card ribbed tl-card">
+            <span class="badge gold">${e.year}</span>
+            <span class="badge violet" style="margin-left:6px;">${e.era}</span>
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+          </div>
+        </article>`).join('');
+    }
+    renderFilters(); renderTL();
+  </script>
+</body>
+</html>

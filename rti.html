@@ -1,58 +1,28 @@
 <!DOCTYPE html>
-<html lang="si" class="dark">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RTI කවුළුව | අවධිය</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body { background:#060608; color:#f5f5f7; font-family:'Inter','Noto Sans Sinhala',sans-serif; }
-    .glass { background:rgba(17,17,22,.78); backdrop-filter:blur(22px); border:1px solid rgba(245,183,49,.16); }
-    .gold-text { background:linear-gradient(110deg,#ffe8a3,#f5b731,#e25420); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  </style>
+  <title>තොරතුරු දැනගැනීමේ පනත (RTI) | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
 </head>
-<body class="min-h-screen">
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/75 backdrop-blur-xl">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="index.html" class="text-sm font-bold gold-text">← අවධිය මුල් පිටුව</a>
-      <span class="text-xs text-amber-300 font-semibold">Right to Information (RTI)</span>
+<body>
+  <main class="container" style="max-width:980px;">
+    <div class="kicker"><span class="pulse-dot"></span> RIGHT TO INFORMATION • SRI LANKA</div>
+    <h1 style="margin:0 0 12px;font-size:clamp(28px,4vw,42px);">තොරතුරු දැනගැනීමේ අයිතිවාසිකම (RTI Act No. 12 of 2016)</h1>
+    <p style="font-size:15.5px;color:var(--muted);line-height:1.75;margin:0 0 24px;">
+      ශ්‍රී ලංකාවේ 2016 අංක 12 දරන තොරතුරු දැනගැනීමේ අයිතිවාසිකම පිළිබඳ පනත යටතේ සෑම පුරවැසියෙකුටම පොදු අධිකාරීන් සතු නිල තොරතුරු ඉල්ලා සිටීමට නීතිමය අයිතියක් ඇත.
+    </p>
+    <div class="glass ribbed" style="padding:26px;border-radius:26px;display:flex;flex-direction:column;gap:14px;">
+      <h3 style="margin:0;color:var(--gold-bright);">📋 RTI ඉල්ලීමක් කරන පියවර</h3>
+      <ol style="margin:0;padding-left:20px;line-height:1.9;color:var(--muted);font-size:14.5px;">
+        <li>අදාළ රාජ්‍ය ආයතනයේ <b>තොරතුරු නිලධාරියා (Information Officer)</b> හඳුනාගන්න.</li>
+        <li>RTI 01 ආකෘති පත්‍රය හෝ සරල ලිපියක් මගින් අවශ්‍ය තොරතුරු පැහැදිලිව සඳහන් කර භාර දෙන්න (හෝ ලියාපදිංචි තැපෑලෙන් / විද්‍යුත් තැපෑලෙන් යවන්න).</li>
+        <li>දින 14ක් ඇතුළත තොරතුරු ලබා දීම පිළිබඳ තීරණය දැනුම් දිය යුතුය.</li>
+        <li>ප්‍රතික්ෂේප කළහොත් නම් කළ නිලධාරියාට (Designated Officer) සහ අවසානයේ තොරතුරු දැනගැනීමේ කොමිෂන් සභාවට අභියාචනා කළ හැක.</li>
+      </ol>
     </div>
-  </header>
-  <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
-    <section class="glass rounded-3xl p-6 sm:p-8 space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-extrabold gold-text">තොරතුරු දැනගැනීමේ අයිතිය (RTI) — සිංහල ලිපි ආකෘතිය</h1>
-        <button id="copyBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-black text-xs font-bold shrink-0">Copy කරන්න</button>
-      </div>
-      <pre id="rtiText" class="whitespace-pre-wrap text-xs sm:text-sm bg-black/60 border border-white/10 rounded-2xl p-5 text-zinc-200 leading-relaxed font-sans">දිනය: 2026-__-__
-
-තොරතුරු නිලධාරී,
-[ආයතනයේ නම — උදා: ප්‍රාදේශීය සභාව / දිස්ත්‍රික් ලේකම් කාර්යාලය],
-[ලිපිනය].
-
-2016 අංක 12 දරන තොරතුරු දැනගැනීමේ අයිතිවාසිකම පිළිබඳ පනත යටතේ තොරතුරු ඉල්ලීම (RTI 01)
-
-1. ඉල්ලුම්කරුගේ නම: [ඔබේ නම]
-2. ලිපිනය: [ඔබේ ලිපිනය]
-3. දුරකථන / විද්‍යුත් තැපෑල: [විස්තර]
-4. අවශ්‍ය තොරතුරු විස්තරය:
-   [උදා: 2025/2026 වර්ෂය තුළ අප ප්‍රදේශයේ ________ මාර්ගය / වැව ප්‍රතිසංස්කරණය සඳහා වෙන් කළ මුළු මුදල, කොන්ත්‍රාත්කරුගේ නම සහ වැය වූ මුදල පිළිබඳ සහතික කළ පිටපත් ලබා දෙන මෙන් කාරුණිකව ඉල්ලමි.]
-
-මෙයට විශ්වාසී,
-[අත්සන]</pre>
-      <div id="copyStatus" class="text-xs text-emerald-400 hidden">Copied to clipboard!</div>
-    </section>
   </main>
-  <script>
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const txt = document.getElementById('rtiText').textContent;
-      navigator.clipboard?.writeText(txt).catch(() => {
-        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-      });
-      const st = document.getElementById('copyStatus'); st.classList.remove('hidden');
-      setTimeout(() => st.classList.add('hidden'), 2000);
-    });
-  </script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>දිනපතා ප්‍රඥා වදන් | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; margin-top: 22px; }
+    .q-card { padding: 26px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+    .q-text { font-size: 18px; font-weight: 600; line-height: 1.65; margin: 12px 0; color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="kicker"><span class="pulse-dot"></span> DAILY WISDOM & SHARE STUDIO</div>
+      <h1 style="margin:0;font-size:clamp(26px,3.8vw,40px);">ප්‍රඥා වදන් හා ආභාසය</h1>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:14px;">බුද්ධ දර්ශනය, උරුමය සහ සහජීවනය පිළිබඳ වටිනා අදහස් එක click එකකින් WhatsApp හරහා බෙදාගන්න.</p>
+    </div>
+
+    <section class="q-grid" id="qGrid"></section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const QUOTES = [
+      { cat: 'බුද්ධ දර්ශනය', text: 'වෛරයෙන් වෛරය කිසිදා නොසන්සිඳේ; අවෛරයෙන්ම වෛරය සන්සිඳේ.', src: 'ධම්මපදය' },
+      { cat: 'ප්‍රඥාව', text: 'තමාගේම ආලෝකය තමාම වන්න — කරුණු විමසා, අවබෝධයෙන් පිළිගන්න.', src: 'කාලාම සූත්‍රයේ හරය' },
+      { cat: 'සහජීවනය', text: 'එකිනෙකාගේ භාෂාවට, සංස්කෘතියට සහ ගෞරවයට ඉඩ දෙන තැනම සැබෑ ශිෂ්ටාචාරය ඇත.', src: 'අවධිය චින්තනය' },
+      { cat: 'ඉතිහාසය', text: 'තම ඉතිහාසය නිවැරදිව හඳුනාගත් ජාතියක් කිසිදා අනාගතයේදී අතරමං නොවේ.', src: 'අවධිය උරුම සටහන' },
+      { cat: 'වාරි ශිෂ්ටාචාරය', text: 'අහසින් වැටෙන එකදු දිය බිඳක්වත් ප්‍රයෝජනයට නොගෙන මුහුදට යාමට ඉඩ නොදෙමු.', src: 'මහා පරාක්‍රමබාහු රජතුමා' },
+      { cat: 'අභිමානය', text: 'සැබෑ දේශාභිමානය යනු අන් අය පහත් කිරීම නොව, තම දැනුමින් හා ගුණයෙන් මව්බිම ඔසවා තැබීමයි.', src: 'අවධිය සංවාදය' }
+    ];
+
+    document.getElementById('qGrid').innerHTML = QUOTES.map((q, i) => `
+      <article class="glass card ribbed q-card reveal in-view">
+        <div>
+          <span class="badge gold">${q.cat}</span>
+          <div class="q-text">“${q.text}”</div>
+          <div style="font-size:12px;color:var(--violet-soft);">— ${q.src}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+          <button class="pill-btn" data-copy="${i}">📋 Copy</button>
+          <a class="pill-btn gold" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('“' + q.text + '” — ' + q.src + '\n\nawadhiya.online')}">📲 WhatsApp</a>
+        </div>
+      </article>`).join('');
+
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+      const q = QUOTES[Number(b.dataset.copy)];
+      navigator.clipboard.writeText(`“${q.text}” — ${q.src} | awadhiya.online`);
+      awToast('Copy කළා!');
+    }));
+  </script>
+</body>
+</html>

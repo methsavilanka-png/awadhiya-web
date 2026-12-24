@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital සාමාජික කාඩ්පත | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .mc-layout { display: grid; grid-template-columns: 360px 1fr; gap: 22px; margin-top: 22px; align-items: start; }
+    .mc-form { padding: 22px; border-radius: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .mc-stage { padding: 24px; border-radius: 30px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    canvas#memberCanvas { width: 100%; max-width: 600px; border-radius: 22px; box-shadow: 0 28px 80px rgba(0,0,0,0.7), 0 0 40px rgba(168,85,247,0.22); }
+    @media (max-width: 900px) { .mc-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div>
+      <div class="kicker"><span class="pulse-dot"></span> DIGITAL MEMBER CARD GENERATOR</div>
+      <h1 style="margin:0;font-size:clamp(24px,3.6vw,36px);">අවධිය Digital සාමාජික කාඩ්පත</h1>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">ඔබේ නම සහ දිස්ත්‍රික්කය ඇතුළත් කර, ලස්සන **PNG සාමාජික කාඩ්පතක්** download කරලා WhatsApp / Facebook වල share කරන්න.</p>
+    </div>
+
+    <div class="mc-layout">
+      <div class="glass ribbed mc-form">
+        <input class="search-input" id="mcName" placeholder="ඔබේ නම (උදා: අවිශ්ක මධුරංග)" />
+        <input class="search-input" id="mcDist" placeholder="දිස්ත්‍රික්කය (උදා: කුරුණෑගල)" />
+        <select class="search-input" id="mcRole">
+          <option>ගවේෂක සාමාජික</option>
+          <option>ලේඛකයා / පර්යේෂකයා</option>
+          <option>ස්වේච්ඡා සේවකයා</option>
+          <option>ශිෂ්‍ය සාමාජික</option>
+        </select>
+        <button class="pill-btn gold" id="mcRenderBtn" style="justify-content:center;padding:12px;">✨ කාඩ්පත යාවත්කාලීන කරන්න</button>
+        <button class="pill-btn primary" id="mcDownloadBtn" style="justify-content:center;padding:12px;">⬇️ PNG ලෙස Download කරන්න</button>
+        <a class="pill-btn" id="mcWaBtn" target="_blank" rel="noopener" style="justify-content:center;padding:12px;">📲 WhatsApp වල Share කරන්න</a>
+      </div>
+
+      <div class="glass mc-stage">
+        <canvas id="memberCanvas" width="900" height="520"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const cv = document.getElementById('memberCanvas');
+    const ctx = cv.getContext('2d');
+    const logo = new Image();
+    logo.src = 'assets/logo.jpg';
+
+    function loadProfile() {
+      try {
+        const m = JSON.parse(localStorage.getItem('aw_member') || 'null');
+        if (m) {
+          document.getElementById('mcName').value = m.name || '';
+          document.getElementById('mcDist').value = (m.district || '').split(' ')[0];
+          if (m.role) document.getElementById('mcRole').value = m.role;
+        }
+      } catch (_) {}
+    }
+
+    function drawCard() {
+      const name = (document.getElementById('mcName').value || '').trim() || 'අවධිය සාමාජික';
+      const dist = (document.getElementById('mcDist').value || '').trim() || 'ශ්‍රී ලංකාව';
+      const role = document.getElementById('mcRole').value;
+      const idCode = 'AW-' + String((name.length * 137 + dist.length * 53) % 9000 + 1000);
+
+      // Deep cosmic obsidian + violet + gold backdrop
+      const bg = ctx.createLinearGradient(0, 0, 900, 520);
+      bg.addColorStop(0, '#0c061d');
+      bg.addColorStop(0.52, '#1d1040');
+      bg.addColorStop(1, '#2b180e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 900, 520);
+
+      // Glow orbs
+      const g1 = ctx.createRadialGradient(740, 110, 20, 740, 110, 260);
+      g1.addColorStop(0, 'rgba(240,190,99,0.42)'); g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, 900, 520);
+      const g2 = ctx.createRadialGradient(180, 420, 20, 180, 420, 280);
+      g2.addColorStop(0, 'rgba(168,85,247,0.42)'); g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, 900, 520);
+
+      // Fluted vertical glass ribs
+      for (let x = 0; x < 900; x += 22) {
+        ctx.fillStyle = 'rgba(255,255,255,0.028)';
+        ctx.fillRect(x, 0, 2, 520);
+      }
+
+      // Inner border
+      ctx.strokeStyle = 'rgba(240,190,99,0.55)';
+      ctx.lineWidth = 3;
+      ctx.roundRect ? (ctx.beginPath(), ctx.roundRect(24, 24, 852, 472, 28), ctx.stroke()) : ctx.strokeRect(24, 24, 852, 472);
+
+      // Logo circle
+      if (logo.complete && logo.naturalWidth) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(106, 108, 46, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(logo, 60, 62, 92, 92);
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#f0be63'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(106, 108, 47, 0, Math.PI * 2); ctx.stroke();
+
+      // Brand header
+      ctx.fillStyle = '#ffe199'; ctx.font = 'bold 34px "Noto Sans Sinhala", Inter, sans-serif';
+      ctx.fillText('අවධිය — AWADHIYA.ONLINE', 176, 104);
+      ctx.fillStyle = 'rgba(236,232,255,0.75)'; ctx.font = '500 18px Inter, sans-serif';
+      ctx.fillText('DIGITAL HERITAGE & COEXISTENCE MEMBER', 176, 134);
+
+      // Member Info
+      ctx.fillStyle = 'rgba(192,132,252,0.95)'; ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('MEMBER NAME', 68, 250);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px "Noto Sans Sinhala", Inter, sans-serif';
+      ctx.fillText(name, 68, 304);
+
+      ctx.fillStyle = 'rgba(240,190,99,0.95)'; ctx.font = 'bold 17px Inter, sans-serif';
+      ctx.fillText('DISTRICT', 68, 378);
+      ctx.fillStyle = '#f5f2ff'; ctx.font = 'bold 26px "Noto Sans Sinhala", Inter, sans-serif';
+      ctx.fillText(dist, 68, 414);
+
+      ctx.fillStyle = 'rgba(56,189,248,0.95)'; ctx.font = 'bold 17px Inter, sans-serif';
+      ctx.fillText('ROLE', 410, 378);
+      ctx.fillStyle = '#f5f2ff'; ctx.font = 'bold 24px "Noto Sans Sinhala", Inter, sans-serif';
+      ctx.fillText(role, 410, 414);
+
+      ctx.fillStyle = 'rgba(255,225,153,0.9)'; ctx.font = 'bold 22px Inter, monospace';
+      ctx.fillText(idCode, 710, 456);
+      ctx.fillStyle = 'rgba(236,232,255,0.6)'; ctx.font = '500 16px Inter, sans-serif';
+      ctx.fillText('awadhiya.online • Verified Local Card', 68, 456);
+
+      const waMsg = `මම අවධිය (awadhiya.online) ඩිජිටල් උරුම හා සහජීවන වේදිකාවේ සාමාජිකයෙක්! (${dist} • ${idCode}) — එන්න එකතු වෙන්න: https://awadhiya.online`;
+      document.getElementById('mcWaBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+    }
+
+    logo.onload = drawCard;
+    loadProfile();
+    drawCard();
+    document.getElementById('mcRenderBtn').addEventListener('click', drawCard);
+    document.getElementById('mcDownloadBtn').addEventListener('click', () => {
+      if (window.awRequireAuth && !window.awRequireAuth(() => document.getElementById('mcDownloadBtn').click())) return;
+      const a = document.createElement('a');
+      a.download = 'awadhiya-member-card.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+      awToast('Digital Member Card එක PNG ලෙස download වුණා!');
+    });
+  </script>
+</body>
+</html>

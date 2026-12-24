@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ඡායාරූප ගැලරිය (11) | අවධිය — awadhiya.online</title>
+  <link rel="stylesheet" href="assets/liquid.css" />
+  <style>
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; margin-top: 22px; }
+    .gal-card { height: 270px; cursor: pointer; overflow: hidden; display: flex; align-items: flex-end; color: #fff; }
+    .gal-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+    .gal-card:hover img { transform: scale(1.08); }
+    .gal-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(5,3,13,0.92) 100%); }
+    .gal-cap { position: relative; z-index: 2; padding: 18px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="kicker"><span class="pulse-dot"></span> DOCUMENTARY PHOTO ARCHIVE (11 PHOTOS)</div>
+        <h1 style="margin:0;font-size:clamp(26px,3.8vw,40px);">ශ්‍රී ලාංකේය උරුම ඡායාරූප ගැලරිය</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">35mm වාර්තාමය ඡායාරූප එකතුව — click කරලා full-screen නරඹන්න.</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="galFilters"></div>
+    </div>
+
+    <section class="gal-grid" id="galGrid"></section>
+  </main>
+
+  <div class="modal-bg" id="lbModal">
+    <div class="modal-card" style="max-width:900px;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div id="lbTitle" style="font-weight:700;font-size:18px;"></div>
+        <button class="pill-btn" id="lbClose">✕</button>
+      </div>
+      <img id="lbImg" src="" alt="" style="width:100%;max-height:72vh;object-fit:contain;border-radius:16px;background:#000;" />
+      <p id="lbDesc" style="margin:10px 0 0;font-size:13.5px;color:var(--muted);"></p>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const PHOTOS = [
+      { img: 'assets/dalada-maligawa.jpg', title: 'ශ්‍රී දළදා මාලිගාව — මහනුවර', cat: 'බෞද්ධ උරුමය', desc: 'මහනුවර වැව් තාවුල්ලේ සිට සැන්දෑ ආලෝකයේ දිස්වන ශ්‍රී දළදා මාලිගාව.' },
+      { img: 'assets/mihintale.jpg', title: 'මිහින්තලේ පුරාණ ගල් පඩිපෙළ', cat: 'බෞද්ධ උරුමය', desc: 'අරලිය මල් සෙවණේ උදෑසන මීදුම අතරින් මිහින්තලේ පූජා භූමිය.' },
+      { img: 'assets/gal-vihara.jpg', title: 'ගල් විහාරය — පොළොන්නරුව', cat: 'බෞද්ධ උරුමය', desc: 'පොළොන්නරු යුගයේ විශිෂ්ටතම ශෛලමය බුද්ධ ප්‍රතිමා කලාව.' },
+      { img: 'assets/sri-pada.jpg', title: 'ශ්‍රී පාද කඳු මුදුන — උදෑසන', cat: 'බෞද්ධ උරුමය', desc: 'වළාකුළු සයුරට ඉහළින් දිස්වන පූජනීය ශ්‍රී පාදස්ථානය.' },
+      { img: 'assets/ruwanwelisaya.jpg', title: 'රුවන්වැලි මහා සෑය — අනුරාධපුර', cat: 'බෞද්ධ උරුමය', desc: 'අනුරාධපුරයේ ශ්‍රී ලාංකේය චෛත්‍ය නිර්මාණ ශිල්පයේ මුදුන්මල්කඩ.' },
+      { img: 'assets/temple.jpg', title: 'විහාර මළුව — උදෑසන', cat: 'බෞද්ධ උරුමය', desc: 'නිහඬ භාවනාමය පරිසරය හා පුරාණ ගල් කැටයම්.' },
+      { img: 'assets/sigiriya.jpg', title: 'සීගිරිය — උදෑසන මීදුම', cat: 'ලෝක උරුමය', desc: 'පුරාණ නාගරික සැලසුම් සහ ජල තාක්ෂණයේ විශිෂ්ටත්වය.' },
+      { img: 'assets/ola-manuscript.jpg', title: 'පුරාණ පුස්කොළපොත්', cat: 'ලේඛන උරුමය', desc: 'අලුවිහාර ත්‍රිපිටක සංගායනාවෙන් ආරම්භ වූ ලේඛන සම්ප්‍රදාය.' },
+      { img: 'assets/kandyan-lamp.jpg', title: 'මහනුවර පිත්තල පහන', cat: 'සංස්කෘතික කලා', desc: 'පාරම්පරික ශ්‍රී ලාංකේය ලෝහ කැටයම් ශිල්පය.' },
+      { img: 'assets/parliament.jpg', title: 'ශ්‍රී ලංකා පාර්ලිමේන්තුව', cat: 'නූතන ශ්‍රී ලංකාව', desc: 'ප්‍රජාතන්ත්‍රවාදී පාලනය සහ ආණ්ඩුක්‍රම ව්‍යුහය.' },
+      { img: 'assets/colombo.jpg', title: 'කොළඹ රාත්‍රී දර්ශනය', cat: 'නූතන ශ්‍රී ලංකාව', desc: 'නූතන ශ්‍රී ලංකාවේ ආර්ථික හා වාණිජ කේන්ද්‍රය.' }
+    ];
+    let active = 'සියල්ල';
+    function renderFilters() {
+      const cats = ['සියල්ල', ...new Set(PHOTOS.map(p => p.cat))];
+      const box = document.getElementById('galFilters');
+      box.innerHTML = cats.map(c => `<button class="pill-btn ${c === active ? 'gold' : ''}" data-c="${c}">${c}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { active = b.dataset.c; renderFilters(); renderGrid(); }));
+    }
+    function renderGrid() {
+      const list = active === 'සියල්ල' ? PHOTOS : PHOTOS.filter(p => p.cat === active);
+      const grid = document.getElementById('galGrid');
+      grid.innerHTML = list.map((p, i) => `
+        <article class="glass card gal-card reveal in-view" data-i="${i}">
+          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="gal-shade"></div>
+          <div class="gal-cap"><span class="badge gold">${p.cat}</span><h3 style="margin:6px 0 2px;font-size:17px;">${p.title}</h3></div>
+        </article>`).join('');
+      grid.querySelectorAll('.gal-card').forEach(c => c.addEventListener('click', () => {
+        const p = list[Number(c.dataset.i)];
+        document.getElementById('lbTitle').textContent = p.title;
+        document.getElementById('lbImg').src = p.img;
+        document.getElementById('lbDesc').textContent = p.desc;
+        document.getElementById('lbModal').classList.add('open');
+      }));
+    }
+    const lb = document.getElementById('lbModal');
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+    renderFilters(); renderGrid();
+  </script>
+</body>
+</html>

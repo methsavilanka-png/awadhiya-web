@@ -3,71 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>සංචාරක හා උරුම ස්ථාන (Google Maps) | අවධිය — awadhiya.online</title>
+  <title>ශ්‍රී ලංකාවේ සියලු බෞද්ධ හා උරුම ස්ථාන (Google Maps) | අවධිය — awadhiya.online</title>
   <link rel="stylesheet" href="assets/liquid.css" />
   <style>
+    .live-search-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding: 16px; border-radius: 22px; margin: 18px 0;
+      align-items: center;
+    }
     .hm-layout {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 18px;
-      margin-top: 20px;
-      align-items: start;
+      display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start;
     }
     .place-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 76vh;
-      overflow-y: auto;
-      padding-right: 4px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: 76vh; overflow-y: auto; padding-right: 4px;
     }
     .place-card {
-      padding: 15px 16px;
-      border-radius: 20px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(18,13,36,0.52);
-      transition: all 0.25s var(--spring);
+      padding: 14px 16px; border-radius: 18px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 5px;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: all 0.24s var(--spring);
     }
     .place-card:hover, .place-card.active {
-      background: linear-gradient(135deg, rgba(168,85,247,0.24), rgba(240,190,99,0.14));
-      border-color: rgba(240,190,99,0.52);
-      transform: translateX(4px);
+      border-color: var(--gold); transform: translateX(4px);
+      background: rgba(240,190,99,0.12);
     }
-    .place-card h3 { margin: 0; font-size: 16px; }
+    .place-card h3 { margin: 0; font-size: 15.5px; }
     .place-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
     .viewer-panel {
-      border-radius: 30px;
-      overflow: hidden;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 90px;
+      border-radius: 28px; overflow: hidden; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+      position: sticky; top: 112px;
     }
-    .gmap-frame {
-      width: 100%;
-      height: 430px;
-      border: 0;
-      border-radius: 22px;
-      background: #0d1016;
-    }
-    .place-detail {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 960px) {
+    .gmap-frame { width: 100%; height: 470px; border: 0; border-radius: 20px; background: #0d1016; }
+    @media (max-width: 980px) {
       .hm-layout { grid-template-columns: 1fr; }
       .viewer-panel { position: static; }
-      .place-list { max-height: 420px; }
-      .gmap-frame { height: 340px; }
+      .place-list { max-height: 400px; }
+      .gmap-frame { height: 350px; }
     }
   </style>
 </head>
@@ -75,29 +48,37 @@
   <main class="container">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
       <div>
-        <div class="kicker"><span class="pulse-dot"></span> GOOGLE MAPS • HERITAGE & TOURISM</div>
-        <h1 style="margin:0;font-size:clamp(24px,3.6vw,36px);" data-si="ශ්‍රී ලංකාවේ සංචාරක හා උරුම ස්ථාන" data-en="Sri Lanka Heritage & Tourism Sites" data-ta="இலங்கை பாரம்பரிய & சுற்றுலா தளங்கள்">ශ්‍රී ලංකාවේ සංචාරක හා උරුම ස්ථාන</h1>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">API key එකක් නැතිව නොමිලේම Google Maps හරහා ස්ථාන නරඹන්න සහ කෙලින්ම මඟපෙන්වීම් (Directions) ලබාගන්න.</p>
+        <div class="kicker"><span class="pulse-dot"></span> GOOGLE MAPS • ALL SACRED BUDDHIST & HERITAGE SITES</div>
+        <h1 style="margin:0;font-size:clamp(24px,3.6vw,38px);">ශ්‍රී ලංකාවේ සොළොස්මස්ථාන, බෞද්ධ පූජනීය ස්ථාන & උරුමයන්</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px;">සොළොස්මස්ථාන 16, අටමස්ථාන සහ ශ්‍රී ලංකාවේ ඕනෑම විහාරස්ථානයක් කෙලින්ම Google Maps හරහා නරඹා මඟපෙන්වීම් ලබාගන්න.</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="hmFilters"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="hmFilters"></div>
+    </div>
+
+    <!-- Live Search ANY Buddhist Temple in Sri Lanka on Google Maps -->
+    <div class="glass live-search-bar">
+      <b style="font-size:13.5px;white-space:nowrap;">🔎 ඕනෑම පන්සලක් Google Maps හි සොයන්න:</b>
+      <input class="search-input" id="anyTempleInput" placeholder="උදා: Bellanwila Temple, Gangaramaya, Ridi Viharaya, Katharagama..." style="flex:1;min-width:220px;" />
+      <button class="pill-btn gold" id="anyTempleBtn">🧭 සිතියමේ පෙන්වන්න</button>
     </div>
 
     <div class="hm-layout">
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <input class="search-input" id="hmSearch" placeholder="ස්ථානයක් සොයන්න (උදා: සීගිරිය, මහනුවර, ගාල්ල)..." />
+        <input class="search-input" id="hmSearch" placeholder="පහළ ලැයිස්තුවෙන් පෙරහන් කරන්න (උදා: කැලණිය, අනුරාධපුර)..." />
         <div class="place-list" id="placeList"></div>
       </div>
 
       <section class="glass ribbed viewer-panel">
-        <div class="place-detail">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
           <div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;" id="vBadges"></div>
-            <h2 id="vTitle" style="margin:0;font-size:24px;"></h2>
-            <p id="vDesc" style="margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.65;max-width:620px;"></p>
+            <h2 id="vTitle" style="margin:0;font-size:23px;"></h2>
+            <p id="vDesc" style="margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65;max-width:620px;"></p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="pill-btn gold" id="vDirections" href="#" target="_blank" rel="noopener">🧭 Google Maps මඟපෙන්වීම</a>
-            <button class="pill-btn" id="vSatellite">🛰️ Satellite / Map</button>
+            <a class="pill-btn gold" id="vDirections" href="#" target="_blank" rel="noopener">🧭 මඟපෙන්වීම</a>
+            <a class="pill-btn wa" id="vWa" href="#" target="_blank" rel="noopener">📲 WhatsApp</a>
+            <button class="pill-btn" id="vSatellite">🛰️ Satellite</button>
           </div>
         </div>
         <iframe id="gmapFrame" class="gmap-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -108,46 +89,63 @@
   <script src="assets/app.js"></script>
   <script>
     const PLACES = [
-      { id: 'sigiriya', name: 'සීගිරිය රාජධානිය', en: 'Sigiriya Rock Fortress', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Sigiriya Lion Rock, Sri Lanka', desc: 'කාශ්‍යප රජුගේ සුප්‍රකට බලකොටුව, වාස්තු විද්‍යාත්මක ජල උද්‍යාන සහ ලෝක ප්‍රසිද්ධ බිතුසිතුවම් සහිත ඓතිහාසික ස්ථානය.' },
-      { id: 'anuradhapura', name: 'අනුරාධපුර පූජනීය නගරය', en: 'Sacred City of Anuradhapura', cat: 'UNESCO ලෝක උරුම', province: 'උතුරු මැද පළාත', query: 'Ruwanwelisaya, Anuradhapura, Sri Lanka', desc: 'ශ්‍රී මහා බෝධිය, රුවන්වැලි මහා සෑය, ජේතවනාරාමය සහ පුරාණ වාරි ශිෂ්ටාචාරයේ කේන්ද්‍රස්ථානය.' },
-      { id: 'kandy', name: 'ශ්‍රී දළදා මාලිගාව — මහනුවර', en: 'Temple of the Tooth, Kandy', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Temple of the Sacred Tooth Relic, Kandy, Sri Lanka', desc: 'ශ්‍රී ලංකාවේ අවසන් රාජධානිය, බුදුන් වහන්සේගේ දන්ත ධාතූන් වහන්සේ වැඩ සිටින පූජනීය උරුමය.' },
-      { id: 'polonnaruwa', name: 'පොළොන්නරුව පුරාණ නගරය', en: 'Ancient City of Polonnaruwa', cat: 'UNESCO ලෝක උරුම', province: 'උතුරු මැද පළාත', query: 'Gal Vihara, Polonnaruwa, Sri Lanka', desc: 'ගල් විහාරය, පරාක්‍රම සමුද්‍රය සහ මධ්‍යකාලීන ශ්‍රී ලාංකේය කලා විශිෂ්ටත්වයේ මධ්‍යස්ථානය.' },
-      { id: 'dambulla', name: 'රංගිරි දඹුල්ල රජමහා විහාරය', en: 'Dambulla Cave Temple', cat: 'UNESCO ලෝක උරුම', province: 'මධ්‍යම පළාත', query: 'Dambulla Cave Temple, Sri Lanka', desc: 'පුරාණ ගල් ලෙන් බිතුසිතුවම් සහ බුද්ධ ප්‍රතිමා 150කට අධික සංඛ්‍යාවක් ඇති විශාලතම ලෙන් විහාර සංකීර්ණය.' },
-      { id: 'galle', name: 'ගාල්ල කොටුව', en: 'Galle Dutch Fort', cat: 'UNESCO ලෝක උරුම', province: 'දකුණු පළාත', query: 'Galle Fort, Sri Lanka', desc: 'යුරෝපීය හා දකුණු ආසියානු වාස්තු විද්‍යාව මුසු වූ ඓතිහාසික වරාය නගරය සහ බලකොටුව.' },
-      { id: 'mihintale', name: 'මිහින්තලේ පූජා භූමිය', en: 'Mihintale', cat: 'බෞද්ධ උරුමය', province: 'උතුරු මැද පළාත', query: 'Mihintale, Sri Lanka', desc: 'අනුබුදු මිහිඳු මාහිමියන්ගේ ආගමනය සිදු වූ, ශ්‍රී ලාංකේය බෞද්ධ ශිෂ්ටාචාරයේ ආරම්භක පූජා භූමිය.' },
-      { id: 'adamspeak', name: 'ශ්‍රී පාදස්ථානය', en: 'Adam\'s Peak / Sri Pada', cat: 'සහජීවන & උරුමය', province: 'සබරගමුව පළාත', query: 'Sri Pada, Adam\'s Peak, Sri Lanka', desc: 'සියලු ආගමික හා ජන කොටස් ගෞරවයෙන් වන්දනා කරන, ස්වාභාවික සෞන්දර්යයෙන් අනූන පූජනීය කඳු මුදුන.' },
-      { id: 'nallur', name: 'නල්ලූර් කෝවිල — යාපනය', en: 'Nallur Kandaswamy Kovil', cat: 'සහජීවන & උරුමය', province: 'උතුරු පළාත', query: 'Nallur Kandaswamy Kovil, Jaffna, Sri Lanka', desc: 'උතුරු පළාතේ සංස්කෘතික හා ආගමික උරුමය විදහා දක්වන සුවිශේෂී කෝවිල් නිර්මාණය.' },
-      { id: 'aluvihara', name: 'අලුවිහාර රජමහා විහාරය', en: 'Aluvihara Rock Temple', cat: 'බෞද්ධ උරුමය', province: 'මධ්‍යම පළාත', query: 'Aluvihare Rock Temple, Matale, Sri Lanka', desc: 'බුදු දහම පළමු වරට පුස්කොළපොත්වල ලේඛනගත කළ සිව්වන ධර්ම සංගායනාව පැවති ඓතිහාසික ස්ථානය.' },
-      { id: 'koneswaram', name: 'කෝනේශ්වරම් — ත්‍රිකුණාමලය', en: 'Koneswaram Temple', cat: 'සහජීවන & උරුමය', province: 'නැගෙනහිර පළාත', query: 'Koneswaram Temple, Trincomalee, Sri Lanka', desc: 'ත්‍රිකුණාමල වෙරළ තීරයේ ස්වාමි රොක් මුදුනේ පිහිටි ඓතිහාසික හා සංස්කෘතික ස්ථානය.' },
-      { id: 'ella', name: 'ඇල්ල — නයි ආරුක්කු පාලම', en: 'Nine Arch Bridge, Ella', cat: 'සංචාරක ස්ථාන', province: 'ඌව පළාත', query: 'Nine Arch Bridge, Ella, Sri Lanka', desc: 'කඳුකර සුන්දරත්වය සහ ඓතිහාසික දුම්රිය ඉංජිනේරු නිර්මාණයක් එක් කළ ජනප්‍රිය සංචාරක ආකර්ෂණය.' }
+      // සොළොස්මස්ථාන (16 Sacred Buddhist Sites)
+      { id: 'mahiyangana', name: '1. මහියංගන රජමහා විහාරය', en: 'Mahiyangana Raja Maha Vihara', cat: 'සොළොස්මස්ථාන (16)', province: 'ඌව පළාත', query: 'Mahiyangana Raja Maha Vihara, Sri Lanka', desc: 'බුදුන් වහන්සේගේ පළමු ලංකාගමනය සිදු වූ පූජනීය සොළොස්මස්ථානය.' },
+      { id: 'nagadeepa', name: '2. නාගදීප පුරාණ විහාරය', en: 'Nagadeepa Purana Viharaya', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු පළාත', query: 'Nagadeepa Purana Vihara, Jaffna, Sri Lanka', desc: 'බුදුන් වහන්සේගේ දෙවන ලංකාගමනයෙන් පූජනීය වූ යාපනයේ නාගදීප පුදබිම.' },
+      { id: 'kelaniya', name: '3. කැලණිය රජමහා විහාරය', en: 'Kelaniya Raja Maha Vihara', cat: 'සොළොස්මස්ථාන (16)', province: 'බස්නාහිර පළාත', query: 'Kelaniya Raja Maha Vihara, Sri Lanka', desc: 'බුදුන් වහන්සේගේ තෙවන ලංකාගමනයෙන් පූජනීය වූ ඓතිහාසික කැලණි පුදබිම.' },
+      { id: 'sripada', name: '4. ශ්‍රී පාදස්ථානය', en: 'Sri Pada / Adam\'s Peak', cat: 'සොළොස්මස්ථාන (16)', province: 'සබරගමුව පළාත', query: 'Sri Pada, Adam\'s Peak, Sri Lanka', desc: 'බුදුන් වහන්සේගේ වම් ශ්‍රී පාද ලාංඡනය පිහිටි, සියලු ප්‍රජාවන් ගරු කරන පූජනීය කඳු මුදුන.' },
+      { id: 'divaguhawa', name: '5. දිවාගුහාව (බටතොට ලෙන)', en: 'Divaguhawa', cat: 'සොළොස්මස්ථාන (16)', province: 'සබරගමුව පළාත', query: 'Divaguhawa, Kuruvita, Sri Lanka', desc: 'ශ්‍රී පාදය වන්දනා කොට බුදුන් වහන්සේ දිවා විහරණය කළ පූජනීය ලෙන.' },
+      { id: 'deegavapi', name: '6. දීඝවාපී චෛත්‍යය', en: 'Deegavapiya', cat: 'සොළොස්මස්ථාන (16)', province: 'නැගෙනහිර පළාත', query: 'Deegavapiya Raja Maha Viharaya, Ampara, Sri Lanka', desc: 'නැගෙනහිර පළාතේ අම්පාර දිස්ත්‍රික්කයේ පිහිටි ඓතිහාසික පූජා භූමිය.' },
+      { id: 'muthiyangana', name: '7. මුතියංගණ රජමහා විහාරය', en: 'Muthiyangana Vihara', cat: 'සොළොස්මස්ථාන (16)', province: 'ඌව පළාත', query: 'Muthiyangana Raja Maha Viharaya, Badulla, Sri Lanka', desc: 'බදුල්ල නගර මධ්‍යයේ පිහිටි ඓතිහාසික සොළොස්මස්ථාන පුදබිම.' },
+      { id: 'tissamaharama', name: '8. තිස්සමහාරාම රජමහා විහාරය', en: 'Tissamaharama', cat: 'සොළොස්මස්ථාන (16)', province: 'දකුණු පළාත', query: 'Tissamaharama Raja Maha Vihara, Sri Lanka', desc: 'රුහුණු රාජධානියේ ප්‍රමුඛතම බෞද්ධ සංස්කෘතික හා ආගමික කේන්ද්‍රස්ථානය.' },
+      { id: 'srimahabodhi', name: '9. ජය ශ්‍රී මහා බෝධිය', en: 'Jaya Sri Maha Bodhi', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Jaya Sri Maha Bodhi, Anuradhapura, Sri Lanka', desc: 'ලොව ලිඛිත ඉතිහාසයක් ඇති පැරණිතම ජීවමාන වෘක්ෂය — අටමස්ථාන ප්‍රමුඛය.' },
+      { id: 'mirisawetiya', name: '10. මිරිසවැටිය මහා සෑය', en: 'Mirisawetiya Stupa', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Mirisawetiya Stupa, Anuradhapura, Sri Lanka', desc: 'දුටුගැමුණු රජු විසින් අනුරාධපුරයේ ඉදිකළ ප්‍රථම මහා චෛත්‍යය.' },
+      { id: 'ruwanwelisaya', name: '11. රුවන්වැලි මහා සෑය', en: 'Ruwanwelisaya', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Ruwanwelisaya, Anuradhapura, Sri Lanka', desc: 'ශ්‍රී ලාංකේය චෛත්‍ය වාස්තු විද්‍යාවේ මුදුන්මල්කඩ.' },
+      { id: 'thuparamaya', name: '12. ථූපාරාමය', en: 'Thuparamaya', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Thuparamaya, Anuradhapura, Sri Lanka', desc: 'මහින්දාගමනයෙන් පසු ශ්‍රී ලංකාවේ ඉදි වූ ප්‍රථම දාගැබ.' },
+      { id: 'abhayagiriya', name: '13. අභයගිරි මහා විහාරය', en: 'Abhayagiri Vihara', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Abhayagiri Vihara, Anuradhapura, Sri Lanka', desc: 'පුරාණ ශ්‍රී ලංකාවේ ජාත්‍යන්තර බෞද්ධ විශ්වවිද්‍යාල මධ්‍යස්ථානය.' },
+      { id: 'jetavanaramaya', name: '14. ජේතවනාරාමය', en: 'Jetavanaramaya', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Jetavanaramaya, Anuradhapura, Sri Lanka', desc: 'පුරාණ ලෝකයේ විශාලතම ගඩොල් නිර්මාණවලින් එකක් වූ මහා සෑය.' },
+      { id: 'selachaithya', name: '15. සේල චෛත්‍යය (මිහින්තලේ)', en: 'Sela Chaithya, Mihintale', cat: 'සොළොස්මස්ථාන (16)', province: 'උතුරු මැද පළාත', query: 'Sela Cetiya, Mihintale, Sri Lanka', desc: 'මිහින්තලේ කඳු මුදුනේ පිහිටි පූජනීය සොළොස්මස්ථාන චෛත්‍යය.' },
+      { id: 'kirivehera', name: '16. කිරිවෙහෙර — කතරගම', en: 'Kiri Vehera, Kataragama', cat: 'සොළොස්මස්ථාන (16)', province: 'ඌව පළාත', query: 'Kiri Vehera, Kataragama, Sri Lanka', desc: 'කතරගම පූජා භූමියේ පිහිටි ඓතිහාසික සොළොස්මස්ථාන ස්තූපය.' },
+
+      // ප්‍රමුඛ බෞද්ධ ස්ථාන
+      { id: 'dalada', name: 'ශ්‍රී දළදා මාලිගාව — මහනුවර', en: 'Temple of the Sacred Tooth Relic', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'මධ්‍යම පළාත', query: 'Temple of the Sacred Tooth Relic, Kandy, Sri Lanka', desc: 'බුදුන් වහන්සේගේ දන්ත ධාතූන් වහන්සේ වැඩ සිටින UNESCO ලෝක උරුම පුදබිම.' },
+      { id: 'mihintale', name: 'මිහින්තලේ පූජා භූමිය', en: 'Mihintale', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'උතුරු මැද පළාත', query: 'Mihintale, Sri Lanka', desc: 'අනුබුදු මිහිඳු මාහිමියන්ගේ ආගමනය සිදු වූ ශ්‍රී ලාංකේය බෞද්ධ ශිෂ්ටාචාරයේ උපත.' },
+      { id: 'dambulla', name: 'රංගිරි දඹුල්ල රජමහා විහාරය', en: 'Dambulla Cave Temple', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'මධ්‍යම පළාත', query: 'Dambulla Cave Temple, Sri Lanka', desc: 'ලෙන් බිතුසිතුවම් හා බුද්ධ ප්‍රතිමා 150කට අධික UNESCO ලෝක උරුම ලෙන් විහාරය.' },
+      { id: 'aluvihara', name: 'අලුවිහාර රජමහා විහාරය', en: 'Aluvihare Rock Temple', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'මධ්‍යම පළාත', query: 'Aluvihare Rock Temple, Matale, Sri Lanka', desc: 'ත්‍රිපිටකය ලෝකයේ පළමු වරට පුස්කොළපොත්වල ලේඛනගත කළ ඓතිහාසික ස්ථානය.' },
+      { id: 'galvihara', name: 'ගල් විහාරය — පොළොන්නරුව', en: 'Gal Vihara, Polonnaruwa', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'උතුරු මැද පළාත', query: 'Gal Vihara, Polonnaruwa, Sri Lanka', desc: 'පොළොන්නරු යුගයේ ශෛලමය බුද්ධ ප්‍රතිමා කලාවේ විශිෂ්ටතම නිර්මාණය.' },
+      { id: 'aukana', name: 'අවුකන බුද්ධ ප්‍රතිමාව', en: 'Avukana Buddha Statue', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'උතුරු මැද පළාත', query: 'Avukana Buddha Statue, Sri Lanka', desc: 'ධාතුසේන රජු දවස නිමවන ලද උසින් අඩි 40කට වැඩි විශිෂ්ට හිටි බුද්ධ ප්‍රතිමාව.' },
+      { id: 'somawathiya', name: 'සෝමාවතිය චෛත්‍යය', en: 'Somawathiya Chaitya', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'උතුරු මැද පළාත', query: 'Somawathiya Chaitya, Sri Lanka', desc: 'බුදුන් වහන්සේගේ දකුණු දළදා වහන්සේ තැන්පත් කර ඇති පූජනීය චෛත්‍යය.' },
+      { id: 'seruwawila', name: 'සේරුවාවිල මංගල රජමහා විහාරය', en: 'Seruwila Mangala Raja Maha Vihara', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'නැගෙනහිර පළාත', query: 'Seruwila Mangala Raja Maha Vihara, Sri Lanka', desc: 'බුදුන් වහන්සේගේ ලලාට ධාතූන් වහන්සේ තැන්පත් කර ඇති ත්‍රිකුණාමලයේ පුදබිම.' },
+      { id: 'yapahuwa', name: 'යාපහුව රාජධානිය & විහාරය', en: 'Yapahuwa Rock Fortress', cat: 'ප්‍රමුඛ බෞද්ධ ස්ථාන', province: 'වයඹ පළාත', query: 'Yapahuwa Rock Fortress, Sri Lanka', desc: 'කුරුණෑගල දිස්ත්‍රික්කයේ පිහිටි ඓතිහාසික දළදා මාලිගා සෝපානය සහ රාජධානිය.' },
+
+      // UNESCO & සහජීවන සංචාරක උරුම
+      { id: 'sigiriya', name: 'සීගිරිය රාජධානිය', en: 'Sigiriya Lion Rock', cat: 'UNESCO & සංචාරක', province: 'මධ්‍යම පළාත', query: 'Sigiriya Lion Rock, Sri Lanka', desc: 'කාශ්‍යප රජුගේ බලකොටුව, ජල උද්‍යාන හා බිතුසිතුවම් සහිත ලෝක උරුමය.' },
+      { id: 'galle', name: 'ගාල්ල කොටුව', en: 'Galle Dutch Fort', cat: 'UNESCO & සංචාරක', province: 'දකුණු පළාත', query: 'Galle Fort, Sri Lanka', desc: 'ඓතිහාසික වරාය නගරය සහ UNESCO ලෝක උරුම බලකොටුව.' },
+      { id: 'nallur', name: 'නල්ලූර් කෝවිල — යාපනය', en: 'Nallur Kandaswamy Kovil', cat: 'UNESCO & සංචාරක', province: 'උතුරු පළාත', query: 'Nallur Kandaswamy Kovil, Jaffna, Sri Lanka', desc: 'උතුරු පළාතේ සංස්කෘතික හා ආගමික උරුමය විදහා දක්වන ප්‍රමුඛ කෝවිල.' },
+      { id: 'koneswaram', name: 'කෝනේශ්වරම් — ත්‍රිකුණාමලය', en: 'Koneswaram Temple', cat: 'UNESCO & සංචාරක', province: 'නැගෙනහිර පළාත', query: 'Koneswaram Temple, Trincomalee, Sri Lanka', desc: 'ස්වාමි රොක් මුදුනේ පිහිටි ඓතිහාසික සංස්කෘතික ස්ථානය.' },
+      { id: 'ella', name: 'ඇල්ල — ආරුක්කු නවයේ පාලම', en: 'Nine Arch Bridge, Ella', cat: 'UNESCO & සංචාරක', province: 'ඌව පළාත', query: 'Nine Arch Bridge, Ella, Sri Lanka', desc: 'කඳුකර සුන්දරත්වය සහ ඓතිහාසික දුම්රිය ඉංජිනේරු නිර්මාණය.' }
     ];
 
     let activeCat = 'සියල්ල';
     let selected = PLACES[0];
-    let mapMode = 'm'; // m = standard map, k = satellite
+    let mapMode = 'm';
 
     function renderFilters() {
       const cats = ['සියල්ල', ...new Set(PLACES.map(p => p.cat))];
       const box = document.getElementById('hmFilters');
       box.innerHTML = cats.map(c => `<button class="pill-btn ${c === activeCat ? 'gold' : ''}" data-c="${c}">${c}</button>`).join('');
-      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-        activeCat = b.dataset.c;
-        renderFilters();
-        renderList();
-      }));
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.c; renderFilters(); renderList(); }));
     }
 
     function selectPlace(p) {
       selected = p;
       document.getElementById('vTitle').textContent = p.name;
       document.getElementById('vDesc').textContent = p.desc;
-      document.getElementById('vBadges').innerHTML = `
-        <span class="badge gold">${p.cat}</span>
-        <span class="badge violet">${p.province}</span>
-        <span class="badge">${p.en}</span>
-      `;
-      document.getElementById('vDirections').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}`;
-      document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(p.query)}&t=${mapMode}&z=13&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('vBadges').innerHTML = `<span class="badge gold">${p.cat}</span><span class="badge violet">${p.province}</span>`;
+      const dirUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}`;
+      document.getElementById('vDirections').href = dirUrl;
+      document.getElementById('vWa').href = 'https://wa.me/?text=' + encodeURIComponent(`🧭 ${p.name}\n${p.desc}\nGoogle Maps: ${dirUrl}\n\nawadhiya.online`);
+      document.getElementById('gmapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent(p.query)}&t=${mapMode}&z=14&ie=UTF8&iwloc=&output=embed`;
       document.querySelectorAll('.place-card').forEach(c => c.classList.toggle('active', c.dataset.id === p.id));
     }
 
@@ -163,18 +161,34 @@
           </div>
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
-        </article>`).join('') || '<div class="glass" style="padding:18px;border-radius:18px;color:var(--muted);">ගැළපෙන ස්ථාන හමු නොවීය.</div>';
+        </article>`).join('') || '<div class="glass" style="padding:18px;border-radius:16px;color:var(--muted);">ගැළපෙන ස්ථාන නැත. උඩ තියෙන Live Google Maps සෙවුමෙන් ඕනෑම පන්සලක් සොයන්න!</div>';
       box.querySelectorAll('.place-card').forEach(el => el.addEventListener('click', () => {
         const p = PLACES.find(x => x.id === el.dataset.id);
         if (p) selectPlace(p);
       }));
     }
 
+    function searchAnyTemple() {
+      const q = (document.getElementById('anyTempleInput').value || '').trim();
+      if (!q) { awToast('පන්සලේ හෝ ස්ථානයේ නම ඇතුළත් කරන්න'); return; }
+      selectPlace({
+        id: 'custom',
+        name: q,
+        en: q,
+        cat: 'Google Maps Live Search',
+        province: 'ශ්‍රී ලංකාව',
+        query: q + ', Sri Lanka',
+        desc: `“${q}” සඳහා සජීවී Google Maps පිහිටීම සහ මඟපෙන්වීම්.`
+      });
+    }
+
     document.getElementById('hmSearch').addEventListener('input', renderList);
+    document.getElementById('anyTempleBtn').addEventListener('click', searchAnyTemple);
+    document.getElementById('anyTempleInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchAnyTemple(); });
     document.getElementById('vSatellite').addEventListener('click', () => {
       mapMode = mapMode === 'm' ? 'k' : 'm';
       selectPlace(selected);
-      awToast(mapMode === 'k' ? 'Google Maps Satellite View' : 'Google Maps Standard View');
+      awToast(mapMode === 'k' ? 'Satellite View' : 'Standard Map View');
     });
 
     renderFilters();
